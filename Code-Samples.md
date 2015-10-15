@@ -126,5 +126,6 @@ Once this two initialization steps has been performed, the resulting resource ca
 
 NeoEMF can handle backend specific options using the standard option mechanism (a Map containing options as key-value pairs provided as a parameter at Resource loading and saving).
 See backend specific pages to have the list of available options.
+ - [Blueprints](Blueprints Backend Options)
  - [Neo4j under Blueprints](Neo4j Backend Options)
  - [MapDB](https://github.com/atlanmod/NeoEMF/tree/master/map)
