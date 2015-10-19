@@ -21,6 +21,8 @@ information loading (**All the backends**)
  - __Auto-commit__: For the backend having restrictions on transaction sizes it is possible to use the Auto-commit feature to split large transaction into several small ones (**Blueprints backend**)
  - __Dirty saving__: handle large models that haven't been persisted to avoid memory overhead (**Blueprints backend**)
 
+See [Resource Configuration](Resource-Configuration) page to have more information about generic options and backend specific ones.
+
 ## Why should I use NeoEMF?
 
 NeoEMF is fully EMF compliant, that means there is no modification to do to use it with existing EMF based applications.
