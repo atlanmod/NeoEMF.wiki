@@ -29,6 +29,10 @@ auto-commit ...).
 
 In addition, NeoEMF provides a query API to perform optimized OCL queries over models and reify the results as navigable models.
 
+## Installation
+
+See the [dedicated wiki page](Installation).
+
 ## Contributions
 
 If you experience issues installing or using NeoEMF, you can [submit an issue on github](https://github.com/atlanmod/NeoEMF/issues) or contact us at contact@neoemf.com
