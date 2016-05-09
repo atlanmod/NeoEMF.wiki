@@ -161,7 +161,7 @@ When you create a new project that need code generation, you need to add some pl
 ```
 
 #### Known problems
-**[Eclipse] - The code generation cannot be executed with the automatic build** (#26)
+**[Eclipse] - The code generation cannot be executed with the automatic build** (atlanmod/NeoEMF#26)
 
 In Eclipse, Maven is integrated with the m2e plugin, which required additional connectors to recognized Maven plugins in a _pom.xml_ file.
 
