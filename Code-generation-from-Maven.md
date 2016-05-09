@@ -1,4 +1,4 @@
-# Xcore code generation
+# Code generation from Maven
 
 >Xcore is an extended concrete syntax for Ecore that, in combination with [Xbase](https://www.eclipse.org/Xtext/#xbase), transforms it into a fully fledged programming language with high quality tools reminiscent of the Java Development Tools.
 >You can use it not only to specify the structure of your model, but also the behavior of your operations and derived features as well as the conversion logic of your data types.
