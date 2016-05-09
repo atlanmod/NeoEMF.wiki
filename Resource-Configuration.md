@@ -21,21 +21,26 @@ General store options are available for all the supported backend. They are list
 * **LOADED_OBJECT_COUNTER_LOGGING**: logs the number of objects loaded from the database during the execution (used for benchmarking)
 
 **Important**: Store options (general and backend-specific) are only taken into account for a loaded or saved resource. For example, if you want to use an LOGGING store to create a model with massive insertions, you will first need to save the empty resource with the LOGGING option.
+```java
+// [...]
 
-    // [...]
-    // Create a new resource
-    Resource r = resourceSet.createResource(myURI);
-    // Create the map holding the options
-    Map<Object,Object> options = new HashMap<Object,Object>();
-    List<Object> storeOptions = new ArrayList<Object>();
-    storeOptions.add(PersistentResourceOptions.LOGGING);
-    options.put(PersistentResourceOptions.STORE_OPTIONS,storeOptions);
-    // Give the options to the resource
-    r.save(options);
-    // [Perform the massive insertion here]
-    // Commit the modifications (if necessary)
-    r.save(options);
+// Create a new resource
+Resource r = resourceSet.createResource(myURI);
 
+// Create the map holding the options
+Map<Object,Object> options = new HashMap<Object,Object>();
+List<Object> storeOptions = new ArrayList<Object>();
+storeOptions.add(PersistentResourceOptions.LOGGING);
+options.put(PersistentResourceOptions.STORE_OPTIONS,storeOptions);
+
+// Give the options to the resource
+r.save(options);
+
+// [Perform the massive insertion here]
+
+// Commit the modifications (if necessary)
+r.save(options);
+```
 ### Blueprints Store Options
 
 Blueprints implementation provides additional store options, which are only supported for Blueprints backends.
@@ -68,7 +73,7 @@ This option is passed to the resource using the _options_ map with the key **OPT
 * **OPTIONS_BLUEPRINTS_TYPE_NEO4J** ([BlueprintsNeo4jResourceOptions](https://github.com/atlanmod/NeoEMF/blob/master/graph/blueprints-neo4j/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/neo4j/resources/BlueprintsNeo4jResourceOptions.java)): Neo4j implementation. It is for the moment the only Blueprints implementation available, and should be used to manage large models.
 
 The example below shows how these parameters can be passed to the resource. As store options, Blueprints graph types are taken into account only after a `save` or `load` call. Note that it is not possible to load a model which has been persisted in a given implementation to another one.
-
+```java
     // [...]
     // Create a new resource
     Resource r = resourceSet.createResource(myURI);
@@ -82,7 +87,7 @@ The example below shows how these parameters can be passed to the resource. As s
     // Give the options to the resource
     r.save(options);
     // [Use the resource with Neo4j backend enabled]
-
+```
 ### Neo4j Options (Blueprints Implementation)
 
 [BlueprintsNeo4jResourceOptions interface](https://github.com/atlanmod/NeoEMF/blob/master/graph/blueprints-neo4j/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/neo4j/resources/BlueprintsNeo4jResourceOptions.java) lists several options to customize Neo4j database (accessed under the blueprints backend). They are passed to the resource through the _options_ map. The table below describes the keys and the values of the available options:

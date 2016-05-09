@@ -37,9 +37,8 @@ See the [dedicated wiki page](Installation).
 
 ## Contributions
 
-If you experience issues installing or using NeoEMF, you can [submit an issue on github](https://github.com/atlanmod/NeoEMF/issues) or contact us at contact@neoemf.com
+If you experience issues installing or using NeoEMF, you can [submit an issue on github](https://github.com/atlanmod/NeoEMF/issues) or contact us at neoemf@googlegroups.com
 
 ### Develop Your Backend Implementation
-If you have developped a specific backend implementation that is not covered by the actual release of NeoEMF, you can submit it as a pull request and/or contact us at contact@neoemf.com.
+If you have developped a specific backend implementation that is not covered by the actual release of NeoEMF, you can submit it as a pull request and/or contact us at neoemf@googlegroups.com.
 (More informations to come about custom backend implementations).
- 
