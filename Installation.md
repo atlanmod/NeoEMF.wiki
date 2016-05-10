@@ -39,7 +39,7 @@ The projects **project**, **parent**, **core**, **graph**, **graph.blueprints** 
 If you want to import the projects generating eclipse specific plugins (features, update site), you have to import them by
 hand using File->import->maven->Existing Maven Projects, and select the projects under the "plugins" folder in your local repository.
 
-### Known Issues:
+### Known issues
  - Only Luna plugins are fetched (the compatibility is not ensured for previous eclipse versions)
  - The Eclipse plugins can not be built if maven can not access internet (it is needed to fetch Luna p2 repositories) 
  - Sometimes the plugin build crashes and/or freezes during p2 index fetching from Luna repositories. It is generally sufficient to cancel the build (`ctrl-c`) and to relaunch it.
