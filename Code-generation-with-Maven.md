@@ -168,3 +168,5 @@ In Eclipse, Maven is integrated with the m2e plugin, which required additional c
 Unfortunatly, there is no connector for the `xtext-maven-plugin` and it must be added to the "ignore-list" of m2e, according to the [m2e official website](https://www.eclipse.org/m2e/documentation/m2e-execution-not-covered.html#ignore-plugin-goal) (There is a quick-fix in Eclipse).
 
 In this case, goals that depend on this plugin aren't executed automaticaly. **You need to build manually to generate the code, each time you edit the targetted Xcore model**. Only code generation is concerned : when code is generated, you should have no problem with it.
+
+Use the following command : `mvn clean compile`.
