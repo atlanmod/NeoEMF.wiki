@@ -18,7 +18,7 @@ See all procedures on the [Xcore official website](https://wiki.eclipse.org/Xcor
 
 **WARNING** :
 When you generate an Xcore model, `pluginID` and `pluginKey` parameters are added to the `@GenModel` annotation in Xcore header.
-**You must remove these parameters when they are include in a Maven project**, otherwise an `IOException` will be thrown during the build : they identify Eclipse plugin files (_build.properties_, _plugin.properties_ and _plugin.xml_) which are not usefull for code generation, and cannot be found in the project root if you don't insert them.
+**You must remove these parameters when they are included in a Maven project**, otherwise an `IOException` will be thrown during the build : they identify Eclipse plugin files (_build.properties_, _plugin.properties_ and _plugin.xml_) which are not useful for code generation, and cannot be found in the project root if you don't insert them.
 
 
 ## Create a project using Xcore code generation
@@ -39,9 +39,9 @@ These properties are used on this wiki.
 ```
 
 ### Dependencies
-You need to ensure that all dependencies used in your Xcore file are presents in the _pom.xml_.
+You need to ensure that all dependencies used in your Xcore file are included in the _pom.xml_.
 
-For a simple Xcore generated file, you need just one reference to ensure that `@Ecore` and `@GenModel` annotations are well known by compiler.
+For a simple Xcore generated file, you just need one dependency which ensures that `@Ecore` and `@GenModel` annotations are well known by compiler.
 
 ```xml
 <dependency>
@@ -52,7 +52,7 @@ For a simple Xcore generated file, you need just one reference to ensure that `@
 
 ### Plugins
 
-When you create a new project that need code generation, you need to add some plugins in your _pom.xml_
+When you create a new project that needs code generation, you need to add some plugins in your _pom.xml_
 
 1) Cleaning the previously generated code
 ```xml
@@ -163,10 +163,10 @@ When you create a new project that need code generation, you need to add some pl
 #### Known issues
 **[Eclipse] - The code generation cannot be executed with the automatic build** (Issue #26)
 
-In Eclipse, Maven is integrated with the m2e plugin, which required additional connectors to recognized Maven plugins in a _pom.xml_ file.
+In Eclipse, Maven is integrated with the m2e plugin, which required additional connectors to recognize Maven plugins in a _pom.xml_ file.
 
-Unfortunatly, there is no connector for the `xtext-maven-plugin` and it must be added to the "ignore-list" of m2e, according to the [m2e official website](https://www.eclipse.org/m2e/documentation/m2e-execution-not-covered.html#ignore-plugin-goal) (There is a quick-fix in Eclipse).
+Unfortunately, there is no connector for the `xtext-maven-plugin` and it must be added to the "ignore-list" of m2e, according to the [m2e official website](https://www.eclipse.org/m2e/documentation/m2e-execution-not-covered.html#ignore-plugin-goal) (There is a quick-fix in Eclipse).
 
-In this case, goals that depend on this plugin aren't executed automaticaly. **You need to build manually to generate the code, each time you edit the targetted Xcore model**. Only code generation is concerned : when code is generated, you should have no problem with it.
+In this case, goals that depend on this plugin aren't executed automatically. **You need to invoke the build manually to generate the code, everytime you edit the targetted Xcore model**. Only code generation is concerned : when code is generated, you should have no problem with it.
 
 Use the following command : `mvn clean compile`.
