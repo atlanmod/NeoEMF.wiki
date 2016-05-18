@@ -25,6 +25,15 @@ When you generate an Xcore model, `pluginID` and `pluginKey` parameters are adde
 
 Some lines must be added to the _pom.xml_.
 
+### Generate at a specific JDK level
+
+The code generation can be configured to follow a specific JDK level:
+- Your Xcore model must have a `complianceLevel` parameter in the `@GenModel` annotation. Its value must be greater or equal to the targetted JDK.
+
+   For example, if you want to generate a Java 7 code, you have to ensure that this parameter is `complianceLevel="7.0"` ou `complianceLevel="8.0"`.
+
+- The level of generated sources is defined according to the global properties `maven.compiler.source` and `maven.compiler.target`. However, if you want to generate code in a different version, you can add the `compilerSourceLevel` and `compilerTargetLevel` parameters in the plugin configuration. An example is shown above.
+
 ### Properties
 These properties are used on this wiki.
 
@@ -33,7 +42,6 @@ These properties are used on this wiki.
     ...
     <generated-sources.location>${project.basedir}/src/main/java-gen/</generated-sources.location>
     <models.location>${project.basedir}/src/main/resources</models.location>
-    <source-target.version>1.7</source-target.version>
     ...
 </properties>
 ```
@@ -85,6 +93,9 @@ When you create a new project that needs code generation, you need to add some p
         </execution>
     </executions>
     <configuration>
+        <encoding>${project.build.sourceEncoding}</encoding> <!-- Default value -->
+        <compilerSourceLevel>${maven.compiler.source}</compilerSourceLevel> <!-- Default value -->
+        <compilerTargetLevel>${maven.compiler.target}</compilerTargetLevel> <!-- Default value -->
         <languages>
             <language>
                 <setup>org.eclipse.xtext.ecore.EcoreSupport</setup>
@@ -153,10 +164,6 @@ When you create a new project that needs code generation, you need to add some p
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
-    <configuration>
-        <source>${source-target.version}</source>
-        <target>${source-target.version}</target>
-    </configuration>
 </plugin>
 ```
 
