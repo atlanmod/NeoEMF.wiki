@@ -40,6 +40,9 @@ These properties are used on this wiki.
 ```xml
 <properties>
     ...
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.7</maven.compiler.source>
+    <maven.compiler.target>1.7</maven.compiler.target>
     <generated-sources.location>${project.basedir}/src/main/java-gen/</generated-sources.location>
     <models.location>${project.basedir}/src/main/resources</models.location>
     ...
