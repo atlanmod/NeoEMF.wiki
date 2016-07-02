@@ -1,5 +1,4 @@
-NeoEMF Wiki
-===========
+# NeoEMF Wiki
 
 ## What is NeoEMF?
 
