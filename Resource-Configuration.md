@@ -1,5 +1,3 @@
-# Resource Configuration
-
 NeoEMF allows a fine customization of persistence backends and stores through the standard EMF `save` and `load` methods.
 Core component provides generic store options, while backend-specific component provide additionnal store and database configuration.
 
