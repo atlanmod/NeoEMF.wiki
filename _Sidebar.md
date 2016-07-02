@@ -6,7 +6,7 @@
  * [[Code generation|Code-generation]]
    * [[Create or update existing models|Code-generation#create-or-update-existing-models]]
    * [[Create a project using Xcore code generation|Code-generation#create-a-project-using-xcore-code-generation]]
- * [[Samples|Examples]]
+ * [[Examples|Examples]]
    * [[Initialize|Examples#initialize-neoemf]]
    * [[Save|Examples#save-a-resource]]
    * [[Load|Examples#load-an-existing-resource]]
