@@ -1,5 +1,3 @@
-# Code Samples
-
 ## Initialize NeoEMF
 
 ### Add a Persistence Backend Factory
