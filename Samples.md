@@ -63,7 +63,8 @@ try {
     e.printStackTrace();
 }
 ```
-## Neo4j Blueprints Complete Example: modify an existing Resource
+## Modify an existing Resource
+### Neo4j under Blueprints API
 ```java
 PersistenceBackendFactoryRegistry.getFactories()
     .put(NeoBlueprintsURI.NEO_GRAPH_SCHEME, new BlueprintsPersistenceBackendFactory());
@@ -93,7 +94,7 @@ try {
 // Unload the resource and shutdown the database engine
 resource.unload();
 ```
-## MapDB Complete Example: modify an existing Resource
+### MapDB 
 ```java
 PersistenceBackendFactoryRegistry.getFactories()
     .put(NeoMapURI.NEO_MAP_SCHEME, new MapPersistenceBackendFactory());
