@@ -1,5 +1,3 @@
-# Installation
-
 ## Update Site
 The simplest way to install NeoEMF is to use the update site that is available [here](http://atlanmod.github.io/NeoEMF/).
 Install the **Base** compenent, which provides NeoEMF core classes and utils.
