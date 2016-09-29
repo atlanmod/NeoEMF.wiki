@@ -9,17 +9,23 @@ the model storage.
 Persistence backend factories bundled with NeoEMF are
  - Neo4j under the Blueprints API (dedicated page [here](https://github.com/atlanmod/NeoEMF/tree/master/graph/blueprints-neo4j))
  - MapDB (dedicated page [here](https://github.com/atlanmod/NeoEMF/tree/master/map))
+ - HBase (dedicated page [here](https://github.com/atlanmod/NeoEMF/tree/master/hbase))
 
 #### Neo4j under Blueprints API
 
 ```java
-PersistenceBackendFactoryRegistry.getFactories().put(NeoBlueprintsURI.NEO_GRAPH_SCHEME,
-    new BlueprintsPersistenceBackendFactory());
+PersistenceBackendFactoryRegistry.register(NeoBlueprintsURI.NEO_GRAPH_SCHEME,
+    BlueprintsPersistenceBackendFactory.getInstance());
 ```
 #### MapDB
 ```java
-PersistenceBackendFactoryRegistry.getFactories().put(NeoMapURI.NEO_MAP_SCHEME,
-    new MapPersistenceBackendFactory());
+PersistenceBackendFactoryRegistry.register(NeoMapURI.NEO_MAP_SCHEME,
+    MapPersistenceBackendFactory.getInstance());
+```
+#### HBase
+```java
+PersistenceBackendFactoryRegistry.register(NeoHBaseURI.NEO_HBASE_SCHEME,
+    HBasePersistenceBackendFactory.getInstance());
 ```
 ### Register the Persistent Resource Factory
 
@@ -31,15 +37,22 @@ Note that the associated [PersistentResourceFactoryImpl](https://github.com/atla
 ```java
 ResourceSet resSet = new ResourceSetImpl();
 resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
-    .put(NeoBlueprintsURI.NEO_GRAPH_SCHEME, new PersistentResourceFactoryImpl());
+    .put(NeoBlueprintsURI.NEO_GRAPH_SCHEME, PersistentResourceFactory.eINSTANCE);
 Resource resource = resSet.createResource(NeoBlueprintsURI.createNeoGraphURI(new File("path_to_neodb")));
 ```
 #### MapDB
 ```java
 ResourceSet resSet = new ResourceSetImpl();
 resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
-    .put(NeoMapURI.NEO_MAP_SCHEME, new PersistentResourceFactoryImpl());
+    .put(NeoMapURI.NEO_MAP_SCHEME, PersistentResourceFactory.eINSTANCE);
 Resource resource = resSet.createResource(NeoMapURI.createNeoMapURI(new File("path_to_mapdb")));
+```
+#### HBase
+```java
+ResourceSet resSet = new ResourceSetImpl();
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
+    .put(NeoHBaseURI.NEO_HBASE_SCHEME, PersistentResourceFactory.eINSTANCE);
+Resource resource = resSet.createResource(NeoHBaseURI.createNeoHBaseURI("hbaseHost","hbasePort","modelURI")));
 ```
 
 Once this two initialization steps has been performed, the resulting resource can be used as a regular EMF [Resource](http://download.eclipse.org/modeling/emf/emf/javadoc/2.4.3/org/eclipse/emf/ecore/resource/Resource.html).
