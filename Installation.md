@@ -1,6 +1,6 @@
-# Installation
+## Installation
 
-## Update site
+### Update site
 The simplest way to install NeoEMF is to use the update-site that is available [here](http://atlanmod.github.io/NeoEMF/).
 Install the **Base** component, which provides NeoEMF core classes and utils.
 Select the backend specific implementation(s) you want to plug in NeoEMF (currently Blueprints and MapDB are available).
@@ -9,13 +9,13 @@ Select the backend specific implementation(s) you want to plug in NeoEMF (curren
 Backend specific implementations may need configuration files or require other plugins to work properly.
 These requirements are available in the root of the related subprojects.
 
-## Local build
+### Local build
 You can build locally NeoEMF by following the instructions in the Build section.
 It is then possible to install NeoEMF from the local built update-site, or by importing the generated plugins.
 
-# Build
+## Build
 
-## NeoEMF
+### NeoEMF
 Download the latest release [here](https://github.com/atlanmod/NeoEMF/archive/master.zip) and unzip it.
 Go to the root of the extracted directory and run the following command:
     
@@ -27,16 +27,16 @@ _(optional)_ You can also run the tests by using :
 
     mvn test (-pl <core|map|graph>)
 
-## NeoEMF : Eclipse plugin
+### NeoEMF : Eclipse plugin
 To build NeoEMF Eclipse plugin, you need to run the following command:
 
     mvn clean install -f plugins/eclipse
 
 NeoEMF plugins and update-site are built and stored in your local m2 repository at (`.m2/fr/inria/atlanmod/neoemf`).
 
-# Opening in your IDE
+## Opening in your IDE
 
-## Eclipse
+### Eclipse
 In order to import NeoEMF Git repository in Eclipse, you will need the following plugins in your installation (installable from the software repository of your Eclipse release):
 
  - __EGit__ : v3.4.2 or later
@@ -58,11 +58,11 @@ The projects **project**, **parent**, **core**, **graph**, **graph.blueprints** 
 If you want to import the projects generating Eclipse specific plugins (features, update-site), you have to import them by
 hand using `File > Import > Maven > Existing Maven Projects`, and select the projects under the "plugins" folder in your local repository.
 
-# Issues
+## Issues
 
 If you experience issues installing or using NeoEMF, you can [submit an issue on github](https://github.com/atlanmod/NeoEMF/issues) or contact us at neoemf@googlegroups.com
 
-## Known issues:
+### Known issues:
  - Only Luna plugins are fetched (the compatibility is not ensured for previous Eclipse versions)
  - The Eclipse plugins can not be built if maven can not access internet (it is needed to fetch Luna p2 repositories) 
  - Sometimes the plugin build crashes and/or freezes during p2 index fetching from Luna repositories. It is generally sufficient to cancel the build (`ctrl-c`) and to relaunch it.
