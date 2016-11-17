@@ -1,4 +1,4 @@
- * [[Introduction|NeoEMF]]
+ * [[Introduction|Home]]
  * [[Installation|Installation]]
  * [[Get started|Get-Started]]
    * [[Initialize|Get-Started#initialize-neoemf]]
