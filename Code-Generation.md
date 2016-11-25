@@ -168,7 +168,7 @@ When you create a new project that needs code generation, you need to add some p
 </plugin>
 ```
 
-#### Known issues
+## Known issues
 **[Eclipse] - The code generation cannot be executed with the automatic build** (Issue #26)
 
 In Eclipse, Maven is integrated with the m2e plugin, which required additional connectors to recognize Maven plugins in a _pom.xml_ file.
