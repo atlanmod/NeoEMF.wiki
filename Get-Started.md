@@ -2,145 +2,130 @@
 
 ### Add a Persistence Backend Factory
 
-In order to use NeoEMF, you first need to register a persistence backend factory (concrete subclass of [AbstractPersistenceBackendFactory](https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/datastore/AbstractPersistenceBackendFactory.java)).
-This factory is responsible of the creation of the persistence backend (concrete subclass of [PersistenceBackend](https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/datastore/PersistenceBackend.java)) that is in charge of
+In order to use NeoEMF, you first need to register a persistence backend factory (concrete subclass of [PersistenceBackendFactory][persistenceBackendFactory-link]).
+This factory is responsible of the creation of the persistence backend (concrete subclass of [PersistenceBackend][persistenceBackend-link]) that is in charge of
 the model storage.
 
-Persistence backend factories bundled with NeoEMF are
- - Neo4j under the Blueprints API (dedicated page [here](https://github.com/atlanmod/NeoEMF/tree/master/graph/blueprints-neo4j))
- - MapDB (dedicated page [here](https://github.com/atlanmod/NeoEMF/tree/master/map))
- - HBase (dedicated page [here](https://github.com/atlanmod/NeoEMF/tree/master/hbase))
+Persistence backend factories bundled with NeoEMF are:
+ - Neo4j under the Blueprints API (dedicated page [here][neo4j-link])
+ - MapDB (dedicated page [here][mapdb-link])
+ - HBase (dedicated page [here][hbase-link])
 
 #### Neo4j under Blueprints API
 
 ```java
-PersistenceBackendFactoryRegistry.register(NeoBlueprintsURI.NEO_GRAPH_SCHEME,
-    BlueprintsPersistenceBackendFactory.getInstance());
+PersistenceBackendFactoryRegistry.register(BlueprintsURI.SCHEME, BlueprintsPersistenceBackendFactory.getInstance());
 ```
 #### MapDB
 ```java
-PersistenceBackendFactoryRegistry.register(NeoMapURI.NEO_MAP_SCHEME,
-    MapPersistenceBackendFactory.getInstance());
+PersistenceBackendFactoryRegistry.register(MapURI.SCHEME, MapPersistenceBackendFactory.getInstance());
 ```
 #### HBase
 ```java
-PersistenceBackendFactoryRegistry.register(NeoHBaseURI.NEO_HBASE_SCHEME,
-    HBasePersistenceBackendFactory.getInstance());
+PersistenceBackendFactoryRegistry.register(HBaseURI.SCHEME, HBasePersistenceBackendFactory.getInstance());
 ```
 ### Register the Persistent Resource Factory
 
-As regular EMF initialization, you need to register the [PersistentResourceFactory](https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/PersistentResourceFactory.java) implementation in the resource set
-specifying the URI protocol. Each backend implementation provides a subclass of [NeoURI](https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/util/NeoURI.java) to ease protocol definition.
-Note that the associated [PersistentResourceFactoryImpl](https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/impl/PersistentResourceFactoryImpl.java) and the created [PersistentResource](https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/impl/PersistentResourceImpl.java) do not depend on the selected backend.
+As regular EMF initialization, you need to register the [PersistentResourceFactory][persistentResourceFactory-link] implementation in the resource set
+specifying the URI protocol. Each backend implementation provides a subclass of [NeoURI][neoUri-link] to ease protocol definition.
+Note that the associated [PersistentResourceFactory][persistentResourceFactory-link] and the created [PersistentResource][persistentResource-link] do not depend on the selected backend.
 
 #### Neo4j under Blueprints API
 ```java
 ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
-    .put(NeoBlueprintsURI.NEO_GRAPH_SCHEME, PersistentResourceFactory.eINSTANCE);
-Resource resource = resSet.createResource(NeoBlueprintsURI.createNeoGraphURI(new File("path_to_neodb")));
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(BlueprintsURI.SCHEME, PersistentResourceFactory.getInstance());
+Resource resource = resSet.createResource(BlueprintsURI.createFileURI(new File("path_to_neodb")));
 ```
 #### MapDB
 ```java
 ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
-    .put(NeoMapURI.NEO_MAP_SCHEME, PersistentResourceFactory.eINSTANCE);
-Resource resource = resSet.createResource(NeoMapURI.createNeoMapURI(new File("path_to_mapdb")));
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(MapURI.SCHEME, PersistentResourceFactory.getInstance());
+Resource resource = resSet.createResource(MapURI.createFileURI(new File("path_to_mapdb")));
 ```
 #### HBase
 ```java
 ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
-    .put(NeoHBaseURI.NEO_HBASE_SCHEME, PersistentResourceFactory.eINSTANCE);
-Resource resource = resSet.createResource(NeoHBaseURI.createNeoHBaseURI("hbaseHost","hbasePort","modelURI")));
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(HBaseURI.SCHEME, PersistentResourceFactory.getInstance());
+Resource resource = resSet.createResource(HBaseURI.createURI("hbaseHost", "hbasePort", "modelURI"));
 ```
 
-Once this two initialization steps has been performed, the resulting resource can be used as a regular EMF [Resource](http://download.eclipse.org/modeling/emf/emf/javadoc/2.4.3/org/eclipse/emf/ecore/resource/Resource.html).
+Once this two initialization steps has been performed, the resulting resource can be used as a regular EMF [Resource][resource-link].
 
 ## Save a Resource
 ```java
-/* Initialization depending on the backend */
-try {
-    resource.save(Collections.EMPTY_MAP);
-} catch(IOException e) {
-    e.printStackTrace();
-}
+/* Saving depending on the backend */
+resource.save(PersistenceOptionsBuilder.noOption());
 ```
 ## Load an existing Resource
 ```java
-/* Initialization depending on the backend */
-Resource resource = resSet.createResource(createURI);
-try {
-    resource.load(Collections.EMPTY_MAP);
-} catch(IOExceptio e) {
-    e.printStackTrace();
-}
+/* Loading depending on the backend */
+resource.load(PersistenceOptionsBuilder.noOption());
 ```
 ## Modify an existing Resource
 ### Neo4j under Blueprints API
 ```java
-PersistenceBackendFactoryRegistry.getFactories()
-    .put(NeoBlueprintsURI.NEO_GRAPH_SCHEME, new BlueprintsPersistenceBackendFactory());
+PersistenceBackendFactoryRegistry.register(BlueprintsURI.SCHEME, BlueprintsPersistenceBackendFactory.getInstance());
 ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
-    .put(NeoBlueprintsURI.NEO_GRAPH_SCHEME, new PersistentResourceFactoryImpl());
-Resource resource = resSet.createResource(NeoBlueprintsURI.createNeoGraphURI(new File("path_to_neodb")));
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(BlueprintsURI.SCHEME, PersistentResourceFactory.getInstance());
+Resource resource = resSet.createResource(BlueprintsURI.createFileURI(new File("path_to_neodb")));
 
 // Load the resource
-try {
-    resource.load(Collections.EMPTY_MAP);
-} catch (IOException e) {
-    e.printStackTrace();
-}
+resource.load(BlueprintsOptionsBuilder.noOption());
 
 // Perform modifications
-MyClass myClass = (MyClass)r.getContents().get(0);
+MyClass myClass = (MyClass) resource.getContents().get(0);
 myClass.setName("NewName");
 
 // Save the modifications
-try {
-    resource.save(Collections.EMPTY_MAP);
-} catch (IOException e) {
-    e.printStackTrace();
-}
+resource.save(BlueprintsOptionsBuilder.noOption());
 
 // Unload the resource and shutdown the database engine
-resource.unload();
+if (resource instanceof PersistentResource) ((PersistentResource) resource).close();
+else resource.unload();
 ```
 ### MapDB 
 ```java
-PersistenceBackendFactoryRegistry.getFactories()
-    .put(NeoMapURI.NEO_MAP_SCHEME, new MapPersistenceBackendFactory());
+PersistenceBackendFactoryRegistry.register(MapURI.SCHEME, MapPersistenceBackendFactory.getInstance());
 ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
-    .put(NeoMapURI.NEO_MAP_SCHEME, new PersistentResourceFactoryImpl());
-Resource resource = resSet.createResource(NeoMapURI.createNeoMapURI(new File("path_to_mapdb")));
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(MapURI.SCHEME, PersistentResourceFactory.getInstance());
+Resource resource = resSet.createResource(MapURI.createFileURI(new File("path_to_neodb")));
 
 // Load the resource
-try {
-    resource.load(Collections.EMPTY_MAP);
-} catch (IOException e) {
-    e.printStackTrace();
-}
+resource.load(MapOptionsBuilder.noOption());
 
 // Perform modifications
-MyClass myClass = (MyClass)r.getContents().get(0);
+MyClass myClass = (MyClass) resource.getContents().get(0);
 myClass.setName("NewName");
 
 // Save the modifications
-try {
-    resource.save(Collections.EMPTY_MAP);
-} catch (IOException e) {
-    e.printStackTrace();
-}
+resource.save(MapOptionsBuilder.noOption());
 
 // Unload the resource and shutdown the database engine
-resource.unload();
+if (resource instanceof PersistentResource) ((PersistentResource) resource).close();
+else resource.unload();
 ```
 ## Backend Specific Options
 
 NeoEMF can handle backend specific options using the standard option mechanism (a Map containing options as key-value pairs provided as a parameter at Resource loading and saving).
 See backend specific pages to have the list of available options.
- - [Blueprints](Blueprints Backend Options)
- - [Neo4j under Blueprints](Neo4j Backend Options)
- - [MapDB](https://github.com/atlanmod/NeoEMF/tree/master/map)
+ - [Common][commonOptions-link]
+ - [Blueprints][blueprintsOptions-link]
+ - [Neo4j under Blueprints][neo4jOptions-link]
+ - [MapDB][mapdbOptions-link]
+ - [HBase][hbaseOptions-link]
+
+
+[persistenceBackendFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/datastore/PersistenceBackendFactory.java
+[persistenceBackend-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/datastore/PersistenceBackend.java
+[persistentResourceFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/PersistentResourceFactory.java
+[persistentResource-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/impl/PersistentResourceImpl.java
+[resource-link]: http://download.eclipse.org/modeling/emf/emf/javadoc/2.10.0/org/eclipse/emf/ecore/resource/Resource.html
+[neoUri-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/util/NeoURI.java
+[commonOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/PersistentResourceOptions.java
+[blueprintsOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/graph/blueprints/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/resources/BlueprintsResourceOptions.java
+[neo4jOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/graph/blueprints-neo4j/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/neo4j/resources/BlueprintsNeo4jResourceOptions.java
+[mapdbOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/map/src/main/java/fr/inria/atlanmod/neoemf/map/resources/MapResourceOptions.java
+[hbaseOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/hbase/src/main/java/fr/inria/atlanmod/neoemf/hbase/resources/HBaseResourceOptions.java
+[neo4j-link]: https://github.com/atlanmod/NeoEMF/tree/master/graph/blueprints-neo4j
+[mapdb-link]: https://github.com/atlanmod/NeoEMF/tree/master/map
+[hbase-link]: https://github.com/atlanmod/NeoEMF/tree/master/hbase
