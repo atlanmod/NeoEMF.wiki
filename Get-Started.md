@@ -27,7 +27,7 @@ PersistenceBackendFactoryRegistry.register(HBaseURI.SCHEME, HBasePersistenceBack
 ### Register the Persistent Resource Factory
 
 As regular EMF initialization, you need to register the [PersistentResourceFactory][persistentResourceFactory-link] implementation in the resource set
-specifying the URI protocol. Each backend implementation provides a subclass of [NeoURI][neoUri-link] to ease protocol definition.
+specifying the URI protocol. Each backend implementation provides a subclass of [PersistenceURI][neoUri-link] to ease protocol definition.
 Note that the associated [PersistentResourceFactory][persistentResourceFactory-link] and the created [PersistentResource][persistentResource-link] do not depend on the selected backend.
 
 #### Neo4j under Blueprints API
@@ -108,24 +108,29 @@ else resource.unload();
 
 NeoEMF can handle backend specific options using the standard option mechanism (a Map containing options as key-value pairs provided as a parameter at Resource loading and saving).
 See backend specific pages to have the list of available options.
- - [Common][commonOptions-link]
- - [Blueprints][blueprintsOptions-link]
- - [Neo4j under Blueprints][neo4jOptions-link]
- - [MapDB][mapdbOptions-link]
- - [HBase][hbaseOptions-link]
+
+| Module      | Resources options                          | Store options                        |
+|-------------|:------------------------------------------:|:------------------------------------:|
+| Common      | [Resource][commonResourceOptions-link]     | [Store][commonStoreOptions-link]     |
+| Blueprints  | [Resource][blueprintsResourceOptions-link] | [Store][blueprintsStoreOptions-link] |
+| Neo4j       | [Resource][neo4jResourceOptions-link]      |                                      |
+| MapDB       |                                            | [Store][mapdbStoreOptions-link]      |
+| HBase       | [Resource][hbaseResourceOptions-link]      |                                      |
 
 
-[persistenceBackendFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/datastore/PersistenceBackendFactory.java
-[persistenceBackend-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/datastore/PersistenceBackend.java
-[persistentResourceFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/PersistentResourceFactory.java
-[persistentResource-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/impl/PersistentResourceImpl.java
+[persistenceBackendFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/datastore/PersistenceBackendFactory.java
+[persistenceBackend-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/datastore/PersistenceBackend.java
+[persistentResourceFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/resource/PersistentResourceFactory.java
+[persistentResource-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/resource/DefaultPersistentResource.java
 [resource-link]: http://download.eclipse.org/modeling/emf/emf/javadoc/2.10.0/org/eclipse/emf/ecore/resource/Resource.html
-[neoUri-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/util/NeoURI.java
-[commonOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/core/src/main/java/fr/inria/atlanmod/neoemf/resources/PersistentResourceOptions.java
-[blueprintsOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/graph/blueprints/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/resources/BlueprintsResourceOptions.java
-[neo4jOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/graph/blueprints-neo4j/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/neo4j/resources/BlueprintsNeo4jResourceOptions.java
-[mapdbOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/map/src/main/java/fr/inria/atlanmod/neoemf/map/resources/MapResourceOptions.java
-[hbaseOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/hbase/src/main/java/fr/inria/atlanmod/neoemf/hbase/resources/HBaseResourceOptions.java
-[neo4j-link]: https://github.com/atlanmod/NeoEMF/tree/master/graph/blueprints-neo4j
-[mapdb-link]: https://github.com/atlanmod/NeoEMF/tree/master/map
-[hbase-link]: https://github.com/atlanmod/NeoEMF/tree/master/hbase
+[neoUri-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/util/PersistenceURI.java
+[commonResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/option/PersistentResourceOptions.java
+[commonStoreOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/option/CommonStoreOptions.java
+[blueprintsResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-graph/neoemf-blueprints/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/option/BlueprintsResourceOptions.java
+[blueprintsStoreOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-graph/neoemf-blueprints/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/option/BlueprintsStoreOptions.java
+[neo4jResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-graph/neoemf-blueprints-neo4j/src/main/java/fr/inria/atlanmod/neoemf/graph/blueprints/neo4j/option/BlueprintsNeo4jResourceOptions.java
+[mapdbStoreOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-map/src/main/java/fr/inria/atlanmod/neoemf/map/option/MapStoreOptions.java
+[hbaseResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-hbase/src/main/java/fr/inria/atlanmod/neoemf/hbase/option/HBaseResourceOptions.java
+[neo4j-link]: https://github.com/atlanmod/NeoEMF/tree/master/neoemf-graph/neoemf-blueprints-neo4j
+[mapdb-link]: https://github.com/atlanmod/NeoEMF/tree/master/neoemf-map
+[hbase-link]: https://github.com/atlanmod/NeoEMF/tree/master/neoemf-hbase
