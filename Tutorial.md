@@ -1,10 +1,10 @@
 ## NeoEMF Tutorial
 
-The goals of this tutorial is to present NeoEMF through a simple example.
-
-In this tutorial you will create a persistent EMF resource using the Neo4j database as a backend. To do so, you will define a simple Ecore model, create instances of this model and then store these instances in the persistent EMF resource.
+The goal of this tutorial is to present NeoEMF through a simple example.
 
 ## Introduction
+
+In this tutorial you will create a persistent EMF resource using the Neo4j database as a backend. To do so, you will define a simple Ecore model, create instances of this model and then store these instances in the persistent EMF resource.
 
 ### Audience
 
@@ -175,4 +175,4 @@ for (Edge each : graph.getEdges()) {
 
 ## Conclusion
 
-
+In this tutorial, you have learned how to create a persistent EMF resource with NeoEMF and how to store this resource in a Neo4j database.
