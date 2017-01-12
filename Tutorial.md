@@ -28,7 +28,7 @@ Select and install all items.
 
 Now create a new EMF project by choosing *File → New → Project…* from the main menu. The dialog offers a couple of different project types. Select *Empty EMF Project* from the category *Eclipse Modeling Framework* and continue via *Next*.
 
-![](./NewEMFProject.png)
+![](http://neoemf.com/img/tutorial/NewEMFProject.png)
 
 Feel free to use any name for youy project ("NeoEMF Tutorial" would be great), and finish the wizard.
 
@@ -67,33 +67,33 @@ Once the Emfatic file is ready, you need to generate a *.ecore* file. From the c
 
 
 
-![](GenerateEcoreModel.png)
+![](http://neoemf.com/img/tutorial/GenerateEcoreModel.png)
 
 ### Creating an EMF Generator Model
 
 Now create a new EMF Generator Model by choosing *File → New → Other…* from the main menu. The dialog offers a couple of different wizards. Select *EMF Generator Model* from the category *Eclipse Modeling Framework* and continue via *Next*.
 
-![](NewEMFGeneratorModel.png)
+![](http://neoemf.com/img/tutorial/NewEMFGeneratorModel.png)
 
 ## Migrating the Generator Model
 
 After generating the `graph.genmodel` file, you need to migrate it to NeoEMF. From the contextual menu, choose *NeoEMF → Migrate EMF Generator Model*.
 
-![](./MigrateEMFGeneratorModel.png)
+![](http://neoemf.com/img/tutorial/MigrateEMFGeneratorModel.png)
 
 The migration will modify several properties in the `graph.genmodel` file. Basically, it will set the root Class and the root Interface of EMF Classes and Interfaces to use the NeoEMF persistent implementations.
 
-![](./NeoEMFMigrator.png)
+![](http://neoemf.com/img/tutorial/NeoEMFMigrator.png)
 
 ### Generating EMF Model Code
 
 After generating the `graph.genmodel` file, you will be able to generate the Java underlying code for this model. Select *Generate Model Code* from the Project Explorer contextual menu (right click the `graph.genmodel` file)
 
-![](./GenerateModelCode.png)
+![](http://neoemf.com/img/tutorial/GenerateModelCode.png)
 
 The generation will add three new packages to your project. If you are familiar to the EMF generated code, you can browse the generated code to observe the differences between the defaut generated code and the NeoEMF one.
 
-![](AfterCodeGeneration.png)
+![](http://neoemf.com/img/tutorial/AfterCodeGeneration.png)
 
 ## Creating a new NeoEMF resource
 
