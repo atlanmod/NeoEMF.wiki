@@ -28,7 +28,7 @@ Select and install all items.
 
 Now create a new EMF project by choosing *File → New → Project…* from the main menu. The dialog offers a couple of different project types. Select *Empty EMF Project* from the category *Eclipse Modeling Framework* and continue via *Next*.
 
-![](https://neoemf.com/img/tutorial/NewEMFProject.png)
+![](http://www.neoemf.com/img/tutorial/NewEMFProject.png)
 
 Feel free to use any name for youy project ("NeoEMF Tutorial" would be great), and finish the wizard.
 
