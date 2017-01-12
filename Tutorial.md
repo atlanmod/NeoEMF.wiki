@@ -1,14 +1,18 @@
 ## NeoEMF Tutorial
 
-Goal
+The goals of this tutorial is to present NeoEMF through a simple example.
 
-## Audience
+In this tutorial you will create a persistent EMF resource using the Neo4j database as a backend. To do so, you will define a simple Ecore model, create instances of this model and then store these instances in the persistent EMF resource.
+
+## Introduction
+
+### Audience
 
 This tutorial is designed for the Eclipse Modeling Framework ([EMF](https://eclipse.org/modeling/emf/)) users with a need to handle large-scale models in Java programs.
 
  This tutorial will bring at intermediate level of expertise, where you will be able to use the [Neo4j](https://neo4j.com) graph database to store EMF models. From this level, you can take yourself at higher level of expertise, understanding how to use NeoEMF with different databases.
 
-## Prerequisites
+### Prerequisites
 
 Before proceeding with this tutorial you should have a good understanding of EMF. If you need more information about EMF, please follow the tutorial available [here](http://eclipsesource.com/blogs/tutorials/emf-tutorial/). 
 
@@ -16,11 +20,19 @@ A basic understanding of Eclipse IDE is also required because the examples have 
 
 There is no need to understand Neo4j not graph databases to follow this tutorial. However, a basic understanding of Neo4j may help you to manipulate your models directly from the database.
 
-## Installing NeoEMF
+### Installing NeoEMF
 
 NeoEMF is available as an Eclipse plugin. Install it by choosing *Help → Install New Software…*. You will need to add the following software site: 
 
 https://atlanmod.github.io/NeoEMF/releases/latest/plugin/
+
+Select and install all items. 
+
+### Installing Emfatic
+
+Emfatic will be used as a text editor to create a simple Ecore model. It is also available as an Eclipse plugin.  Install it by choosing *Help → Install New Software…*. You will also need to add the following software site: 
+
+[http://download.eclipse.org/emfatic/update](http://download.eclipse.org/emfatic/update)
 
 Select and install all items. 
 
