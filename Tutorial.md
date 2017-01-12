@@ -1,0 +1,166 @@
+## NeoEMF Tutorial
+
+Goal
+
+## Audience
+
+This tutorial is designed for the Eclipse Modeling Framework ([EMF](https://eclipse.org/modeling/emf/)) users with a need to handle large-scale models in Java programs.
+
+ This tutorial will bring at intermediate level of expertise, where you will be able to use the [Neo4j](https://neo4j.com) graph database to store EMF models. From this level, you can take yourself at higher level of expertise, understanding how to use NeoEMF with different databases.
+
+## Prerequisites
+
+Before proceeding with this tutorial you should have a good understanding of EMF. If you need more information about EMF, please follow the tutorial available [here](http://eclipsesource.com/blogs/tutorials/emf-tutorial/). 
+
+A basic understanding of Eclipse IDE is also required because the examples have been compiled using Eclipse IDE.
+
+There is no need to understand Neo4j not graph databases to follow this tutorial. However, a basic understanding of Neo4j may help you to manipulate your models directly from the database.
+
+## Installing NeoEMF
+
+NeoEMF is available as an Eclipse plugin. Install it by choosing *Help → Install New Software…*. You will need to add the following software site: 
+
+https://atlanmod.github.io/NeoEMF/releases/latest/plugin/
+
+Select and install all items. 
+
+## Creating a new EMF Project
+
+Now create a new EMF project by choosing *File → New → Project…* from the main menu. The dialog offers a couple of different project types. Select *Empty EMF Project* from the category *Eclipse Modeling Framework* and continue via *Next*.
+
+![](./NewEMFProject.png)
+
+Feel free to use any name for youy project ("NeoEMF Tutorial" would be great), and finish the wizard.
+
+### Creating a Simple Ecore Model
+
+To create and save an EMF resource, you first need an ECore Model. There are several ways to create an Ecore Model, here we use [EMFatic](https://www.eclipse.org/emfatic/), a textual syntax for ECore models.
+
+From the main menu, choose *File→ New → Other…* and select *Emfatic file* from the category *Example EMF Creation Wizard*. Name your file "graph.emf".
+
+Edit your file to create a simple model specifying a simple graph structure, containing Edges and Vertices, and described below:
+
+```java
+@namespace(uri="http://atlanmod.neoemf.tutorial", prefix="graph")
+package graph;
+
+class Graph {
+	val Vertice[*] vertices;
+	val Edge[*] edges;
+}
+
+class Vertice {
+	attr String label;
+}
+
+class Edge {
+	ref Vertice from;
+	ref Vertice to;
+}
+```
+
+An alternative textual syntax to create an Ecore Model is [OclInEcore](https://wiki.eclipse.org/OCL/OCLinEcore), which is quite similar to EMFatic.
+
+### Creating an Ecore File
+
+Once the Emfatic file is ready, you need to generate a *.ecore* file. From the contextual menu (righ-click on the *graph.emf* file), choose *Generate Ecore Model*.
+
+
+
+![](GenerateEcoreModel.png)
+
+### Creating an EMF Generator Model
+
+Now create a new EMF Generator Model by choosing *File → New → Other…* from the main menu. The dialog offers a couple of different wizards. Select *EMF Generator Model* from the category *Eclipse Modeling Framework* and continue via *Next*.
+
+![](NewEMFGeneratorModel.png)
+
+## Migrating the Generator Model
+
+After generating the `graph.genmodel` file, you need to migrate it to NeoEMF. From the contextual menu, choose *NeoEMF → Migrate EMF Generator Model*.
+
+![](./MigrateEMFGeneratorModel.png)
+
+The migration will modify several properties in the `graph.genmodel` file. Basically, it will set the root Class and the root Interface of EMF Classes and Interfaces to use the NeoEMF persistent implementations.
+
+![](./NeoEMFMigrator.png)
+
+### Generating EMF Model Code
+
+After generating the `graph.genmodel` file, you will be able to generate the Java underlying code for this model. Select *Generate Model Code* from the Project Explorer contextual menu (right click the `graph.genmodel` file)
+
+![](./GenerateModelCode.png)
+
+The generation will add three new packages to your project. If you are familiar to the EMF generated code, you can browse the generated code to observe the differences between the defaut generated code and the NeoEMF one.
+
+![](AfterCodeGeneration.png)
+
+## Creating a new NeoEMF resource
+
+Once the Ecore model is ready, we can create instances of this model and store them in a NeoEMF persistent resource. 
+
+Since NeoEMF can use different backends,  you first need to register a persistence backend factory, which is responsible of the creation of the persistence backend that is in charge of the model storage.
+
+Write down the following line to use the Neo4j database under the Blueprints API:
+
+```java
+java PersistenceBackendFactoryRegistry.register(BlueprintsURI.SCHEME,
+                      BlueprintsPersistenceBackendFactory.getInstance());
+```
+
+
+
+**Registering the Persistent Resource Factory**
+
+As for regular EMF initialization, you need to register a `ResourceFactory` implementation in the resource set specifying the URI protocol. This is done in two steps:
+
+1. Create a new `ResourceSet`.
+2. Register a `ResourceFactory`with the corresponding URI protocol.
+
+In NeoEMF, each backend implementation provides a subclass of URI to ease protocol definition. Note that the associated `PersistentResourceFactory` and the created `PersistentResource` do not depend on the selected backend.
+
+```java
+ResourceSet resSet = new ResourceSetImpl();
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(BlueprintsURI.SCHEME, PersistentResourceFactory.getInstance());
+```
+
+**Populating the resource**
+
+Now, write a simple code to create instances of the Graph model and to save the resource:
+
+```java
+        GraphFactory factory = GraphFactory.eINSTANCE;
+        Graph graph = factory.createGraph();
+        for (int i = 0; i < 100; i++) {
+			Vertice v1 = factory.createVertice();
+			v1.setLabel("Vertice " + i + "a");
+			Vertice v2 = factory.createVertice();
+			v2.setLabel("Vertice " + i + "b");
+			Edge e = factory.createEdge();
+			e.setFrom(v1);
+			e.setTo(v2);
+			graph.getEdges().add(e);
+			graph.getVertices().add(v1);
+			graph.getVertices().add(v2);
+		}
+        resource.getContents().add(graph);
+        resource.save(PersistenceOptionsBuilder.noOption());
+```
+
+
+
+**Reading the resource**
+
+```java
+resource.load(PersistenceOptionsBuilder.noOption());
+Graph graph = (Graph) resource.getContents().get(0);
+for (Edge each : graph.getEdges()) {
+	System.out.println(each.getFrom().getLabel() + "--->" + each.getTo().getLabel());
+}
+```
+
+
+
+## Conclusion
+
+
