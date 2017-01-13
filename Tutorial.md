@@ -107,7 +107,7 @@ The generation will add three new packages to your project. If you are familiar 
 
 ![](http://www.neoemf.com/img/tutorial/AfterCodeGeneration.png)
 
-## Creating a new NeoEMF resource
+## Creating a new Neo4j EMF resource
 
 Once the Ecore model is ready, we can create instances of this model and store them in a NeoEMF persistent resource. 
 
@@ -116,7 +116,7 @@ Since NeoEMF can use different backends,  you first need to register a persisten
 Write down the following line to use the Neo4j database under the Blueprints API:
 
 ```java
-java PersistenceBackendFactoryRegistry.register(BlueprintsURI.SCHEME,
+PersistenceBackendFactoryRegistry.register(BlueprintsURI.SCHEME,
                       BlueprintsPersistenceBackendFactory.getInstance());
 ```
 
@@ -136,27 +136,35 @@ ResourceSet resSet = new ResourceSetImpl();
 resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(BlueprintsURI.SCHEME, PersistentResourceFactory.getInstance());
 ```
 
+**Creating a resource**
+
+Creating a resource in NeoEMF is similar to standard EMF.  Write down the following line to create a resource named "models/myGraph.graphdb" in your current Eclipse project.
+
+```java
+Resource resource = resSet.createResource(BlueprintsURI.createFileURI(new File("models/myGraph.graphdb")));
+```
+
 **Populating the resource**
 
 Now, write a simple code to create instances of the Graph model and to save the resource:
 
 ```java
-        GraphFactory factory = GraphFactory.eINSTANCE;
-        Graph graph = factory.createGraph();
-        for (int i = 0; i < 100; i++) {
-			Vertice v1 = factory.createVertice();
-			v1.setLabel("Vertice " + i + "a");
-			Vertice v2 = factory.createVertice();
-			v2.setLabel("Vertice " + i + "b");
-			Edge e = factory.createEdge();
-			e.setFrom(v1);
-			e.setTo(v2);
-			graph.getEdges().add(e);
-			graph.getVertices().add(v1);
-			graph.getVertices().add(v2);
-		}
-        resource.getContents().add(graph);
-        resource.save(PersistenceOptionsBuilder.noOption());
+GraphFactory factory = GraphFactory.eINSTANCE;
+Graph graph = factory.createGraph();
+for (int i = 0; i < 100; i++) {
+	Vertice v1 = factory.createVertice();
+	v1.setLabel("Vertice " + i + "a");
+	Vertice v2 = factory.createVertice();
+	v2.setLabel("Vertice " + i + "b");
+	Edge e = factory.createEdge();
+	e.setFrom(v1);
+	e.setTo(v2);
+	graph.getEdges().add(e);
+	graph.getVertices().add(v1);
+	graph.getVertices().add(v2);
+}
+resource.getContents().add(graph);
+resource.save(PersistenceOptionsBuilder.noOption());
 ```
 
 
@@ -172,6 +180,24 @@ for (Edge each : graph.getEdges()) {
 ```
 
 
+
+## Creating EMF Resources on a MapDB Database
+
+The process for registering a MapDB persistence backend is similar the one presented above. 
+
+Write down the following code to create a persistent EMF resource using MapDB:
+
+```java
+PersistenceBackendFactoryRegistry.register(MapDbURI.SCHEME,
+                                           MapDbPersistenceBackendFactory.getInstance());
+
+resSet.getResourceFactoryRegistry().getProtocolToFactoryMap()
+  .put(MapDbURI.SCHEME,PersistentResourceFactory.getInstance());
+Resource mapResource = resSet.createResource(MapDbURI
+ .createFileURI(new File("models/myGraph.madb")));
+```
+
+First, an instance of the MapDB factory is registered in NeoEMF.  Then, NeoEMF factory is registered in the EMF Resource Set. Finally, a resource named "myGraph.mapdb" is created in folder "models" of the current Eclipse project.
 
 ## Conclusion
 
