@@ -5,6 +5,7 @@
    * [[Save|Get-Started#save-a-resource]]
    * [[Load|Get-Started#load-an-existing-resource]]
    * [[Modify|Get-Started#modify-an-existing-resource]]
+ * [[Tutorial|Tutorial]]
  * [[Configuration|Resource-Configuration]]
    * [[Store options|Resource-Configuration#store-options]]
    * [[Database options|Resource-Configuration#database-options]]
