@@ -1,5 +1,5 @@
  * [[Introduction|Home]]
- * [[Installation|Installation]]
+ * [[Use and Installation|UseAndInstallation]]
  * [[Get started|Get-Started]]
    * [[Initialize|Get-Started#initialize-neoemf]]
    * [[Save|Get-Started#save-a-resource]]
