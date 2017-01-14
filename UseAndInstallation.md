@@ -1,7 +1,30 @@
+## Use
+
+### Latest release
+
+The most recent release is NeoEMF 1.0.0, released December 06, 2016.
+- Javadoc: [neoemf](https://atlanmod.github.io/NeoEMF/releases/latest/doc/)
+- Eclipse Plugin: [neoemf](https://atlanmod.github.io/NeoEMF/releases/latest/plugin/)
+
+To add a dependency on NeoEMF using Maven, use the following:
+```xml
+<dependency>
+  <groupId>fr.inria.atlanmod.neoemf</groupId>
+  <artifactId>neoemf</artifactId>
+  <version>1.0.0</version>
+</dependency>
+```
+
+### Snapshots
+
+Snapshots are automatically build from the `master` and are available throught Maven using `1.0.1-SNAPSHOT`.
+- Javadoc: [neoemf](https://atlanmod.github.io/NeoEMF/releases/snapshot/doc/)
+- Eclipse Plugin: [neoemf](https://atlanmod.github.io/NeoEMF/releases/snapshot/plugin/)
+
 ## Installation
 
 ### Update site
-The simplest way to install NeoEMF is to use the update-site that is available [here](http://atlanmod.github.io/NeoEMF/).
+The simplest way to install NeoEMF is to use the update-site that is available [here](https://atlanmod.github.io/NeoEMF/releases/latest/plugin/).
 Install the **Base** component, which provides NeoEMF core classes and utils.
 Select the backend specific implementation(s) you want to plug in NeoEMF (currently Blueprints and MapDB are available).
 
@@ -16,22 +39,22 @@ It is then possible to install NeoEMF from the local built update-site, or by im
 ## Build
 
 ### NeoEMF
-Download the latest release [here](https://github.com/atlanmod/NeoEMF/archive/master.zip) and unzip it.
+Download the latest release [here](https://github.com/atlanmod/NeoEMF/releases/latest) and unzip it.
 Go to the root of the extracted directory and run the following command:
-    
-    mvn clean install
-
+```bash
+mvn clean install
+```
 This will build NeoEMF core components and database specific implementations.
 
 _(optional)_ You can also run the tests by using :
-
-    mvn test (-pl <core|map|graph>)
-
+```bash
+mvn test (-pl <neoemf-core|neoemf-data|neoemf-io|...>)
+```
 ### NeoEMF : Eclipse plugin
 To build NeoEMF Eclipse plugin, you need to run the following command:
-
-    mvn clean install -f plugins/eclipse
-
+```bash
+mvn clean install -f plugins/eclipse
+```
 NeoEMF plugins and update-site are built and stored in your local m2 repository at (`.m2/fr/inria/atlanmod/neoemf`).
 
 ## Opening in your IDE
