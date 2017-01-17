@@ -1,7 +1,7 @@
  * [[Introduction|Home]]
  * [[Installation|Installation]]
  * [[Get started|Get-Started]]
- * [[Code Examples|Code-Examples]]
+   * [[Code Examples|Code-Examples]]
  * [[Configuration|Resource-Configuration]]
    * [[Store options|Resource-Configuration#store-options]]
    * [[Database options|Resource-Configuration#database-options]]
