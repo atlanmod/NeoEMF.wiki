@@ -1,3 +1,7 @@
+__Some of these information are obsolete. They will soon be updated.__
+
+***
+
 ## Project organization
 Except for some platform-specific artifacts, for instance Eclipse plugins, project should follow Apache Maven's conventions.
 
