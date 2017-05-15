@@ -14,7 +14,7 @@ This tutorial is designed for the Eclipse Modeling Framework ([EMF](https://ecli
 
 ### Prerequisites
 
-Before proceeding with this tutorial you should have a good understanding of EMF. If you need more information about EMF, please follow the tutorial available [here](http://eclipsesource.com/blogs/tutorials/emf-tutorial/). 
+Before proceeding with this tutorial you should have a good understanding of EMF. If you need more information about EMF, please follow the tutorial available [here](http://eclipsesource.com/blogs/tutorials/emf-tutorial/).
 
 A basic understanding of Eclipse IDE is also required because the examples have been compiled using Eclipse IDE.
 
@@ -22,19 +22,19 @@ There is no need to understand Neo4j not graph databases to follow this tutorial
 
 ### Installing NeoEMF
 
-NeoEMF is available as an Eclipse plugin. Install it by choosing *Help → Install New Software…*. You will need to add the following software site: 
+NeoEMF is available as an Eclipse plugin. Install it by choosing *Help → Install New Software…*. You will need to add the following software site:
 
 https://atlanmod.github.io/NeoEMF/releases/latest/plugin/
 
-Select and install all items. 
+Select and install all items.
 
 ### Installing Emfatic
 
-Emfatic will be used as a text editor to create a simple Ecore model. It is also available as an Eclipse plugin.  Install it by choosing *Help → Install New Software…*. You will also need to add the following software site: 
+Emfatic will be used as a text editor to create a simple Ecore model. It is also available as an Eclipse plugin.  Install it by choosing *Help → Install New Software…*. You will also need to add the following software site:
 
 [http://download.eclipse.org/emfatic/update](http://download.eclipse.org/emfatic/update)
 
-Select and install all items. 
+Select and install all items.
 
 ## Creating a new EMF Project
 
@@ -109,7 +109,7 @@ The generation will add three new packages to your project. If you are familiar 
 
 ## Creating a new Neo4j EMF resource
 
-Once the Ecore model is ready, we can create instances of this model and store them in a NeoEMF persistent resource. 
+Once the Ecore model is ready, we can create instances of this model and store them in a NeoEMF persistent resource.
 
 Since NeoEMF can use different backends,  you first need to register a persistence backend factory, which is responsible of the creation of the persistence backend that is in charge of the model storage.
 
@@ -183,7 +183,7 @@ for (Edge each : graph.getEdges()) {
 
 ## Creating EMF Resources on a MapDB Database
 
-The process for registering a MapDB persistence backend is similar the one presented above. 
+The process for registering a MapDB persistence backend is similar the one presented above.
 
 Write down the following code to create a persistent EMF resource using MapDB:
 
