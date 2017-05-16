@@ -10,5 +10,6 @@
    * [[Create a project using Xcore code generation|Code-generation#create-a-project-using-xcore-code-generation]]
  * [[FAQ|FAQ]]
  * [[Developer guide|Developers-Guide]]
+   * [[How To Contribute | How-To-Contribute]]
    * [[Backend schemes|Backend-Schemes]]
    * [[Develop your own backend|Develop-Your-Own-Backend]]
