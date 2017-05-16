@@ -11,5 +11,6 @@
  * [[FAQ|FAQ]]
  * [[Developer guide|Developers-Guide]]
    * [[How To Contribute | How-To-Contribute]]
+   * [[Naming Conventions | Naming-Conventions]]
    * [[Backend schemes|Backend-Schemes]]
    * [[Develop your own backend|Develop-Your-Own-Backend]]
