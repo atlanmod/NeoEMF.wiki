@@ -1,3 +1,5 @@
+NeoEMF is designed to be easily extensible with new backends. The current version of the framework embeds three implementations that are optimized for specific modeling operations.
+
 ## Available Backends
 
 NeoEMF currently supports three different backends:
@@ -11,7 +13,6 @@ availability of distributed clusters in order to distribute intensive read/write
 across datanodes. The distributed nature of this persistence solution is used in the
 [ATL-MR tool](https://github.com/atlanmod/org.eclipse.atl.atlMR), a distributed engine for model transformations in the ATL language on
 top of MapReduce.
-
 
 ## Supported Versions
 
