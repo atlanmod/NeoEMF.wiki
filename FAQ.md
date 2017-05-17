@@ -12,7 +12,7 @@ Yes, you can save and load a NeoEMF model in your database by specifying its pat
 
     Resource neoEMFResource = resourceSet.createResource(<uri_to_my_database>);
 
-Please note that your database has to be [supported by NeoEMF](Supported-Databases). Existing non-modeling data (such as your own application data, manually stored information, etc) will not be accessible through the NeoEMF API.
+Please note that your database has to be [supported by NeoEMF](Supported-Backends). Existing non-modeling data (such as your own application data, manually stored information, etc) will not be accessible through the NeoEMF API.
 
 Warning: using an existing database with the blueprints-neo4j connector will lock the database and reject any new connection. This is caused by the embedded Neo4j instance that allows only one connection per database.
 
