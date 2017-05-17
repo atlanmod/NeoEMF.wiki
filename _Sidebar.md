@@ -9,6 +9,8 @@
    * [[Create or update existing models|Code-generation#create-or-update-existing-models]]
    * [[Create a project using Xcore code generation|Code-generation#create-a-project-using-xcore-code-generation]]
  * [[Developer guide|Developers-Guide]]
+   * [[How To Contribute | How-To-Contribute]]
+   * [[Naming Conventions | Naming-Conventions]]
    * [[Backend schemes|Backend-Schemes]]
    * [[Develop your own backend|Develop-Your-Own-Backend]]
  * [[FAQ|FAQ]]
