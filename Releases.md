@@ -4,7 +4,7 @@ This page lists all the available releases of the tool.Latest available release 
 [Release Notes]() | [Download Sources]() | [Update Site]()
 
 ### Summary
-Core modularization to ease new backend integration: all the supported backends are now defined as sub-project of the `data` module. The `Logger` has been updated to work in a dedicated thread, limiting its impact on the application performance. We have improved and rewritten a large part of the JavaDoc and published it on [NeoEMF website](https://atlanmod.github.io/NeoEMF/releases/latest/doc/). Tests are not modular and can be executed on all the supported backends, this allows to develop high quality implementations that benefit of existing tests. We also fixed few issues and updated the dependencies with the latest EMF release. See the [changelog](#Changelog) for a complete description of the updates.
+Core modularization to ease new backend integration: all the supported backends are now defined as sub-project of the `data` module. The `Logger` has been updated to work in a dedicated thread, limiting its impact on the application performance. We have improved and rewritten a large part of the JavaDoc and published it on [NeoEMF website](https://atlanmod.github.io/NeoEMF/releases/latest/doc/). Tests are not modular and can be executed on all the supported backends, this allows to develop high quality implementations that benefit of existing tests. We also fixed few issues and updated the dependencies with the latest EMF release. See the [changelog](#changelog) for a complete description of the updates.
 
 ### Changelog
 
