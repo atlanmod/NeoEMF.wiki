@@ -1,6 +1,6 @@
 This page lists all the available releases of the tool.Latest available release is always presented first. Previous releases are listed to keep a trace of the changes, but shouldn't be used if a newer version is available. Note that you can also check the ongoing modifications in the [CHANGELOG.MD](https://github.com/atlanmod/NeoEMF/blob/master/CHANGELOG.md) file at the root of the project repository.
 
-## 1.0.1 (*Latest*) - 2017-01-16
+## 1.0.1 (*Latest*) - 2017-01-16
 [Release Notes]() | [Download Sources]() | [Update Site]()
 
 ### Summary
