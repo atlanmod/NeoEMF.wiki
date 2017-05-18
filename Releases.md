@@ -3,7 +3,7 @@ This page lists all the available releases of the tool.Latest available release 
 ## 1.0.1 (Latest)
 
 ## 1.0.0
-[![Release Notes](www.neoemf.com/img/github.svg)](https://github.com/atlanmod/NeoEMF/releases/tag/v1.0.0)
+[![Release Notes](http://neoemf.com/img/github.svg)](https://github.com/atlanmod/NeoEMF/releases/tag/v1.0.0)
 
 [Release Notes](https://github.com/atlanmod/NeoEMF/releases/tag/v1.0.0) | [download sources](https://github.com/atlanmod/NeoEMF/archive/v1.0.0.zip) | [update site](https://atlanmod.github.io/NeoEMF/releases/1.0.0/plugin/)
 
