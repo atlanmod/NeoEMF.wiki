@@ -1,4 +1,5 @@
  * [[Introduction|Home]]
+ * [[Releases|Releases]]
  * [[Installation|Installation]]
  * [[Supported Backends | Supported-Backends]]
  * [[Get started|Get-Started]]
