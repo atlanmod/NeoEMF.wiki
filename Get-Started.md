@@ -164,7 +164,7 @@ for (int i = 0; i < 100; i++) {
 	graph.getVertices().add(v2);
 }
 resource.getContents().add(graph);
-resource.save(PersistenceOptionsBuilder.noOption());
+resource.save(AbstractPersistenceOptionsBuilder.noOption());
 ```
 
 
@@ -172,7 +172,7 @@ resource.save(PersistenceOptionsBuilder.noOption());
 **Reading the resource**
 
 ```java
-resource.load(PersistenceOptionsBuilder.noOption());
+resource.load(AbstractPersistenceOptionsBuilder.noOption());
 Graph graph = (Graph) resource.getContents().get(0);
 for (Edge each : graph.getEdges()) {
 	System.out.println(each.getFrom().getLabel() + "--->" + each.getTo().getLabel());
