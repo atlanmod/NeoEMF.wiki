@@ -5,6 +5,7 @@
  * [[Get started|Get-Started]]
    * [[Code Examples|Code-Examples]]
  * [[Configuration|Resource-Configuration]]
+   * [[HBase Configuration | HBase-Configuration]]
    * [[Store options|Resource-Configuration#store-options]]
    * [[Database options|Resource-Configuration#database-options]]
  * [[Developer guide|Developers-Guide]]
