@@ -26,3 +26,9 @@ NeoEMF is designed to be compatible with existing generated EMF code. However, t
 which is in charge of the transformation from standard EMF objects to NeoEMF objects has not been
 implemented yet and an `UnsupportedOperationException` is thrown.
 A workaround is to create a new EMF Generator Model using NeoEMF importer and generate the code from it. The adapter implementation will be part of a next release.
+
+## I get NoSuchMethodError from Guava
+
+The current version of NeoEMF relies on Guava 15 to be compatible with HBase. If you use a newer version of Guava in your project you may get NoSuchMethodErrors from NeoEMF or one of its components. We recommend to downgrade your Guava version if possible.
+
+Note that the next major release of NeoEMF (1.1.0) will not depend on Guava and will be compatible with any Guava version used in your client application. 
