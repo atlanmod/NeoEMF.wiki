@@ -10,6 +10,7 @@
    * [[Database options|Resource-Configuration#database-options]]
  * [[Developer guide|Developers-Guide]]
    * [[How To Contribute | How-To-Contribute]]
+   * [[Build | Build]]
    * [[Naming Conventions | Naming-Conventions]]
    * [[Backend schemes|Backend-Schemes]]
    * [[Develop your own backend|Develop-Your-Own-Backend]]

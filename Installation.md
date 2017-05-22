@@ -1,12 +1,13 @@
-## Use
+This page details the different way to install NeoEMF and use it in your project. Our plugin is bundled as a maven artifact available on [maven central](http://search.maven.org/#search%7Cga%7C1%7Cneoemf) and an Eclipse plugin available on [NeoEMF's update site](https://atlanmod.github.io/NeoEMF/releases/latest/plugin/). If you have any question or issue regarding NeoEMF installation you can [open an issue](https://github.com/atlanmod/NeoEMF/issues) or [send us a mail](neoemf@googlegroups.com).
 
-### Latest release
+Once you have succesfully integrated NeoEMF in your project you can browse the documentation of the latest release of the tool [online](https://atlanmod.github.io/NeoEMF/releases/latest/doc/), or check our [tutorials and demonstrations](Get-Started) to get started with the framework.
 
-The most recent release is NeoEMF 1.0.1, released January 16, 2017.
-- Javadoc: [neoemf](https://atlanmod.github.io/NeoEMF/releases/latest/doc/)
-- Eclipse Plugin: [neoemf](https://atlanmod.github.io/NeoEMF/releases/latest/plugin/)
+**Latest release: 1.0.2**
 
-To add a dependency on NeoEMF using Maven, use the following:
+## Maven Installation
+
+The easiest way to integrate NeoEMF in a maven-based application is to use the latest artifact available on [maven central](http://search.maven.org/#search%7Cga%7C1%7Cneoemf). You can integrate NeoEMF in your proejct by adding the following dependency in your `pom` file:
+
 ```xml
 <dependency>
   <groupId>fr.inria.atlanmod.neoemf</groupId>
@@ -15,77 +16,46 @@ To add a dependency on NeoEMF using Maven, use the following:
 </dependency>
 ```
 
-### Snapshots
 
-Snapshots are automatically build from the `master` and are available throught Maven using `1.0.2-SNAPSHOT`.
-- Javadoc: [neoemf](https://atlanmod.github.io/NeoEMF/releases/snapshot/doc/)
-- Eclipse Plugin: [neoemf](https://atlanmod.github.io/NeoEMF/releases/snapshot/plugin/)
+## Eclipse Installation
 
-## Installation
+NeoEMF is bundled in an update site to ease its integration in Eclipse-based client application. You can install NeoEMF using the `Help->Install New Software` menu and set the update site URL with the following:
 
-### Update site
-The simplest way to install NeoEMF is to use the update-site that is available [here](https://atlanmod.github.io/NeoEMF/releases/latest/plugin/).
-Install the **Base** component, which provides NeoEMF core classes and utils.
-Select the backend specific implementation(s) you want to plug in NeoEMF (currently Blueprints and MapDB are available).
+    https://atlanmod.github.io/NeoEMF/releases/latest/plugin/
 
-### Specific backend setup
-Backend specific implementations may need configuration files or require other plugins to work properly.
-These requirements are available in the root of the related subprojects.
+![Update Site Installation](https://atlanmod.github.io/NeoEMF/updatesite/img/eclipse-update.png)
 
-### Local build
-You can build locally NeoEMF by following the instructions in the Build section.
-It is then possible to install NeoEMF from the local built update-site, or by importing the generated plugins.
+## Previous Versions
 
-## Build
+Previous versions are available on maven central, and corresponding update sites can be found online using the following pattern:
 
-### NeoEMF
-Download the latest release [here](https://github.com/atlanmod/NeoEMF/releases/latest) and unzip it.
-Go to the root of the extracted directory and run the following command:
-```bash
-mvn clean install
+    https://atlanmod.github.io/NeoEMF/releases/<version_number>/plugin/
+
+For example you can install NeoEMF 1.0.1 using the following update site URL:
+
+    https://atlanmod.github.io/NeoEMF/releases/1.0.1/plugin/
+
+Note that previous versions of the documentation are also available online:
+
+    https://atlanmod.github.io/NeoEMF/releases/<version_number>/doc/
+
+
+## Snapshots
+
+Snapshots are automatically build from the `master` branch of the GitHub repository and the corresponding update site is uploaded and available at:
+
+    https://atlanmod.github.io/NeoEMF/releases/snapshot/plugin/
+
+Note that snapshot builds correspond to the latest version of the development branch, and can contain bugs and issues that will be solved before the next release. The latest version of the documentation can also be found online at the following URL:
+
+    https://atlanmod.github.io/NeoEMF/releases/snapshot/doc/
+
+Maven artifacts corresponding to the latest snapshot are not published. If you want to use the latest snapshot in your maven application you have to first [build locally](Build) NeoEMF. This will register the latest build in your local maven repository. You can then use the following dependency in your `pom` file:
+
+```xml
+<dependency>
+  <groupId>fr.inria.atlanmod.neoemf</groupId>
+  <artifactId>neoemf</artifactId>
+  <version>1.0.2-SNAPSHOT</version>
+</dependency>
 ```
-This will build NeoEMF core components and database specific implementations.
-
-_(optional)_ You can also run the tests by using :
-```bash
-mvn test (-pl <neoemf-core|neoemf-data|neoemf-io|...>)
-```
-### NeoEMF : Eclipse plugin
-To build NeoEMF Eclipse plugin, you need to run the following command:
-```bash
-mvn clean install -f plugins/eclipse
-```
-NeoEMF plugins and update-site are built and stored in your local m2 repository at (`.m2/fr/inria/atlanmod/neoemf`).
-
-## Opening in your IDE
-
-### Eclipse
-In order to import NeoEMF Git repository in Eclipse, you will need the following plugins in your installation (installable from the software repository of your Eclipse release):
-
- - __EGit__ : v3.4.2 or later
- - __m2e__ : v1.5.1 or later
-
-And the following m2e connectors (installable through `Preferences > Maven > Discovery / m2e Marketplace`):
-
- - __Maven SCM Handler for EGit (m2e-egit)__ : v0.14 or later
- - __Tycho Project Configurators (Tycho configurator)__ : v0.8.0 or later
-
-Steps:
-
- - Import the project using `File > Import > Maven > Check out Maven Projects from SCM`
- - Select "git" in the SCM URL field and paste the repository address (https://github.com/atlanmod/NeoEMF.git)
- - Choose your workspace and working sets setting and finish
-
-The projects **project**, **parent**, **core**, **graph**, **graph.blueprints** and **map** will be imported and built.
-
-If you want to import the projects generating Eclipse specific plugins (features, update-site), you have to import them by
-hand using `File > Import > Maven > Existing Maven Projects`, and select the projects under the "plugins" folder in your local repository.
-
-## Issues
-
-If you experience issues installing or using NeoEMF, you can [submit an issue on github](https://github.com/atlanmod/NeoEMF/issues) or contact us at neoemf@googlegroups.com
-
-### Known issues:
- - Only Luna plugins are fetched (the compatibility is not ensured for previous Eclipse versions)
- - The Eclipse plugins can not be built if maven can not access internet (it is needed to fetch Luna p2 repositories) 
- - Sometimes the plugin build crashes and/or freezes during p2 index fetching from Luna repositories. It is generally sufficient to cancel the build (`ctrl-c`) and to relaunch it.
