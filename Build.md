@@ -1,30 +1,52 @@
-You can build locally NeoEMF by following the instructions in the Build section.
-It is then possible to install NeoEMF from the local built update-site, or by importing the generated plugins.
+This page details the different steps required to build locally NeoEMF. When built and installed in your local maven repository, you can import it in your project using the following maven dependency:
+
+```xml
+<dependency>
+  <groupId>fr.inria.atlanmod.neoemf</groupId>
+  <artifactId>neoemf</artifactId>
+  <version>1.0.2-SNAPSHOT</version>
+</dependency>
+```
+
+Alternatively, the local build embeds a zipped update site in the `plugins/fr.inria.atlanmod.neoemf.eclipse.update/1.0.2-SNAPSHOT` folder you can install in your Eclipse application.
 
 ## Build
+You can download the source code of the latest release [here](https://github.com/atlanmod/NeoEMF/releases/latest) or clone the `master` branch using the following git command:
 
-### NeoEMF
-Download the latest release [here](https://github.com/atlanmod/NeoEMF/releases/latest) and unzip it.
-Go to the root of the extracted directory and run the following command:
+    git clone -b master --single-branch  https://github.com/atlanmod/NeoEMF.git
+
+### Build Core Components
+
+NeoEMF core components are bundled as a set of Jar files that can be imported using the maven dependency mechanism. You can build NeoEMF core components by going to the root of the source directory and run the following command:
+
 ```bash
 mvn clean install
 ```
-This will build NeoEMF core components and database specific implementations.
 
 _(optional)_ You can also run the tests by using :
+
 ```bash
 mvn test (-pl <neoemf-core|neoemf-data|neoemf-io|...>)
 ```
-### NeoEMF : Eclipse plugin
-To build NeoEMF Eclipse plugin, you need to run the following command:
+
+Note that building the core components does not create Eclipse plugins and an local version of the update site. To generate these additional artifacts see the next section.
+
+### Build Eclipse Integration Plugins
+
+NeoEMF Eclipse integration plugins provide Eclipse compatible plugins and update site. To build these artifacts, you need to run the following command:
+
 ```bash
 mvn clean install -f plugins/eclipse
 ```
-NeoEMF plugins and update-site are built and stored in your local m2 repository at (`.m2/fr/inria/atlanmod/neoemf`).
 
-## Opening in your IDE
+NeoEMF plugins and update-site are built and stored in your local maven repository at `plugins/fr.inria.atlanmod.neoemf.eclipse.update/1.0.2-SNAPSHOT`.
 
-### Eclipse
+## Build in Eclipse
+
+You can alternatively build NeoEMF directly in Eclipse using the Eclipse Git and Maven integrations plugin.
+
+### Requirements
+
 In order to import NeoEMF Git repository in Eclipse, you will need the following plugins in your installation (installable from the software repository of your Eclipse release):
 
  - __EGit__ : v3.4.2 or later
@@ -35,7 +57,9 @@ And the following m2e connectors (installable through `Preferences > Maven > Dis
  - __Maven SCM Handler for EGit (m2e-egit)__ : v0.14 or later
  - __Tycho Project Configurators (Tycho configurator)__ : v0.8.0 or later
 
-Steps:
+Note that additional m2e connectors can be required denpending of your specific installation. They can be installed using Eclipse quick fixes available in the `pom` files.
+
+### Import and Build
 
  - Import the project using `File > Import > Maven > Check out Maven Projects from SCM`
  - Select "git" in the SCM URL field and paste the repository address (https://github.com/atlanmod/NeoEMF.git)
@@ -45,6 +69,8 @@ The projects **project**, **parent**, **core**, **graph**, **graph.blueprints** 
 
 If you want to import the projects generating Eclipse specific plugins (features, update-site), you have to import them by
 hand using `File > Import > Maven > Existing Maven Projects`, and select the projects under the "plugins" folder in your local repository.
+
+Note that building NeoEMF in Eclipse can take a long time (and a large disk space) because the default SCM connector fetches all the branches of the remote git repository.
 
 ## Issues
 
