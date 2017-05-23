@@ -1,6 +1,6 @@
 ## NeoEMF Tutorial
 
-The goal of this tutorial is to present NeoEMF through a simple example. You can download a zipped version of the project <a href="http://neoemf.com/static/neoemf_tutorial.zip" target="_blank">here</a>, or import it in your Eclipse workspace using the `File->New->Example->NeoEMF->NeoEMF Tutorial Project` menu.
+The goal of this tutorial is to present NeoEMF through a simple example. You can download a zipped version of the project [here](http://neoemf.com/static/neoemf_tutorial.zip), or import it in your Eclipse workspace using the `File->New->Example->NeoEMF->NeoEMF Tutorial Project` menu.
 
 ## Introduction
 
