@@ -1,6 +1,6 @@
 ## NeoEMF Tutorial
 
-The goal of this tutorial is to present NeoEMF through a simple example.
+The goal of this tutorial is to present NeoEMF through a simple example. You can download a zipped version of the project [here](http://neoemf.com/static/neoemf_tutorial.zip), or import it in your Eclipse workspace using the `File->New->Example->NeoEMF->NeoEMF Tutorial Project` menu.
 
 ## Introduction
 
@@ -164,7 +164,7 @@ for (int i = 0; i < 100; i++) {
 	graph.getVertices().add(v2);
 }
 resource.getContents().add(graph);
-resource.save(AbstractPersistenceOptionsBuilder.noOption());
+resource.save(BlueprintsNeo4jOptionBuilder.newBuilder().asMap());
 ```
 
 
@@ -172,7 +172,7 @@ resource.save(AbstractPersistenceOptionsBuilder.noOption());
 **Reading the resource**
 
 ```java
-resource.load(AbstractPersistenceOptionsBuilder.noOption());
+resource.load(BlueprintsNeo4jOptionBuilder.newBuilder().asMap());
 Graph graph = (Graph) resource.getContents().get(0);
 for (Edge each : graph.getEdges()) {
 	System.out.println(each.getFrom().getLabel() + "--->" + each.getTo().getLabel());
