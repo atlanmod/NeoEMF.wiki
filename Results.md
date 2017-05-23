@@ -2,7 +2,7 @@ This page summarizes the results presented in the different [articles]() we have
 
 ## NeoEMF/MapDB
 
-NeoEMF MapDB connector as been compared to CDO and XMI serialization in [this article](https://hal.inria.fr/hal-01140776/document).
+NeoEMF MapDB connector has been compared to CDO and XMI serialization in [this article](https://hal.inria.fr/hal-01140776/document).
 
 We evaluate the performance of our proposal by comparing different solutions in the running scenario. Based on our joint experience with industrial partners, we have reverse-engineered three models from open-source Java projects whose sizes resemble those one can find in real world scenarios (see Table 1). Moreover, we have defined a set of queries that are executed on those models. The first of these queries is a well-known scenario in [academic literature](http://is.tm.tue.nl/staff/pvgorp/events/grabats2009/submissions/grabats2009_submission_20-final.pdf). The others have been selected to mimic typical model access patterns in reverse engineering
 
