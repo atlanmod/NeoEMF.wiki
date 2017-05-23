@@ -1,3 +1,5 @@
+**Note: this page is under construction and will be finished in a few days**
+
 In this tutorial we detail how it is possible to extend NeoEMF with a custom backend implementation. We define a simple mapping that serializes EMF models into Java Collections, and we show how it can be integrated in NeoEMF and used by end users.
 
 The complete code related to this tutorial is available [online]() and as a ready to import Eclipse example project.
