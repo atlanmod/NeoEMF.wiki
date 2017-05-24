@@ -33,22 +33,65 @@ To start our new implementation we create a new folder `java-collection` that wi
 
 Then update the created `pom` file with the following information:
 
-    [...]
-      <parent>
-        <groupId>fr.inria.atlanmod.neoemf</groupId>
-        <artifactId>neoemf-data</artifactId>
-        <version>1.0.2-SNAPSHOT</version>
-      </parent>
+```xml
+[...]
+<parent>
+  <groupId>fr.inria.atlanmod.neoemf</groupId>
+  <artifactId>neoemf-data</artifactId>
+  <version>1.0.2-SNAPSHOT</version>
+</parent>
 
-      <artifactId>neoemf-data-java-collection</artifactId>
+<artifactId>neoemf-data-java-collection</artifactId>
 
-      <packaging>bundle</packaging>
+<packaging>bundle</packaging>
 
-      <name>NeoEMF Data Java Collection</name>
-      <description>An in-memory backend using Java Collections to represent models</description>
-    [...]
+<name>NeoEMF Data Java Collection</name>
+<description>An in-memory backend using Java Collections to represent models</description>
+
+<dependencies>
+  <dependency>
+    <groupId>fr.inria.atlanmod.neoemf</groupId>
+    <artifactId>neoemf-core</artifactId>
+    <version>${project.version}</version>
+  </dependency>
+</dependencies>
+
+<build>
+  <plugins>
+    <plugin>
+      <groupId>org.apache.felix</groupId>
+      <artifactId>maven-bundle-plugin</artifactId>
+      <configuration>
+        <instructions>
+          <Bundle-SymbolicName>
+            ${project.groupId}.data.java.collection
+          </Bundle-SymbolicName>
+          <Export-Package>
+            fr.inria.atlanmod.neoemf.data.java.collection.*
+          </Export-Package>
+          <_exportcontents>
+
+          </_exportcontents>
+          <Require-Bundle>
+            ${project.groupId}.core
+          </Require-Bundle>
+          <Bundle-Activator>
+            fr.inria.atlanmod.neoemf.data.java.collection.Activator
+          </Bundle-Activator>
+          <Bundle-ActivationPolicy>lazy</Bundle-ActivationPolicy>
+        </instructions>
+      </configuration>
+    </plugin>
+  </plugins>
+</build>
+[...]
+```
 
 This `pom` specifies that the `neoemf-data-java-collection` project is a sub-project of `neoemf-data`, inheriting all its dependencies. All the backend implementations have a similar root `pom` file.
+
+The **dependencies** section of the `pom` file contains a single dependency to NeoEMF *core* component. It is used to extend core component behavior with *java-collection* specific behavior.
+
+The **build** section of the `pom` file tells maven to generate an Eclipse bundle, and sets the generated *MANIFEST* information such as the bundle name, the exported packages, and the other bundles that are required to use the generated one.    
 
 
 ### Step1 - A new URI Scheme
@@ -59,13 +102,175 @@ Note that NeoEMF URI schemes are prefixed with `neo` to avoid clashes.
 
 Warning: Make sure the URI scheme you defined for your own backend implementation doesn't override an existing one!
 
+```java
+public class JavaCollectionURI extends PersistenceURI {
+
+    @Nonnull
+    public static final String SCHEME = "neo-java-collection";
+
+    protected JavaCollectionURI(URI internalUri) {
+        super(internalUri);
+    }
+
+    @Nonnull
+    public static URI createFileURI(@Nonnull File file) {
+        checkNotNull(file);
+        return PersistenceURI.createFileURI(file, SCHEME);
+    }
+
+}
+```
+
 
 
 ### Step2 - Persistence Backend and PersistenceBackend Factory
 
+JavaCollectionPersistenceBackend
+```java
+public class JavaCollectionPersistenceBackend extends AbstractPersistenceBackend {
+
+    /**
+     * The literal description of this back-end.
+     */
+    public static final String NAME = "java-collection";
+
+    private Map<FeatureKey, Object> featuresMap;
+
+    protected JavaCollectionPersistenceBackend() {
+        featuresMap = new HashMap<>();
+    }
+
+    @Override
+    public boolean isClosed() {
+        return false;
+    }
+
+    @Override
+    public void close() {
+    }
+
+    @Override
+    public void save() {
+    }
+
+    public void storeValue(FeatureKey key, Object value) {
+        featuresMap.put(key, value);
+    }
+
+    public Object getValue(FeatureKey key) {
+        return featuresMap.get(key);
+    }
+
+}
+```
+
+JavaCollectionPersistenceBackendFactory
+```java
+public final class JavaCollectionPersistenceBackendFactory extends AbstractPersistenceBackendFactory {
+
+    /**
+     * The literal description of the factory.
+     */
+    public static final String NAME = JavaCollectionPersistenceBackend.NAME;
+
+    /**
+     * Constructs a new {@code BlueprintsPersistenceBackendFactory}.
+     */
+    private JavaCollectionPersistenceBackendFactory() {
+    }
+
+    /**
+     * Returns the instance of this class.
+     *
+     * @return the instance of this class
+     */
+    @Nonnull
+    public static PersistenceBackendFactory getInstance() {
+        return Holder.INSTANCE;
+    }
+
+    @Override
+    public String getName() {
+        return NAME;
+    }
+
+    @Override
+    protected PersistentStore createSpecificPersistentStore(PersistentResource resource, PersistenceBackend backend, Map<?, ?> options) throws InvalidDataStoreException {
+        return new DirectWriteJavaCollectionStore(resource, backend);
+    }
+
+    @Override
+    public JavaCollectionPersistenceBackend createPersistentBackend(File directory, Map<?, ?> options) throws InvalidDataStoreException {
+        return new JavaCollectionPersistenceBackend();
+    }
+
+    @Override
+    public PersistentStore createTransientStore(PersistentResource resource, PersistenceBackend backend) {
+        return new DirectWriteJavaCollectionStore(resource, backend);
+    }
+
+    @Override
+    public PersistenceBackend createTransientBackend() {
+        return new JavaCollectionPersistenceBackend();
+    }
+
+    /**
+     * The initialization-on-demand holder of the singleton of this class.
+     */
+    private static class Holder {
+
+        /**
+         * The instance of the outer class.
+         */
+        private static final PersistenceBackendFactory INSTANCE = new JavaCollectionPersistenceBackendFactory();
+    }
+}
+```
+
 ### Step3 - Low level data store
 
+Extends AbstractDirectWriteStore, provides a set of methods that have to be implemented to store model elements.
+
+```java
+@Override
+protected Object getAttribute(PersistentEObject object, EAttribute attribute, int index) {
+    Object storedAttribute = backend.getValue(FeatureKey.from(object, attribute));
+    if(attribute.isMany()) {
+        Object[] array = (Object[])storedAttribute;
+        return EcoreUtil.createFromString(attribute.getEAttributeType(), array[index].toString());
+    }
+    else {
+        return EcoreUtil.createFromString(attribute.getEAttributeType(), storedAttribute.toString());
+    }
+}
+
+@Override
+protected Object getReference(PersistentEObject object, EReference reference, int index) {
+    Object storedReference = backend.getValue(FeatureKey.from(object, reference));
+    if(reference.isMany()) {
+        Object[] array = (Object[])storedReference;
+        return eObject((Id)array[index]);
+    }
+    else {
+        return eObject((Id)storedReference);
+    }
+}
+```
+
 ### Step4 - Test
+
+```java
+PersistenceBackendFactoryRegistry.register(JavaCollectionURI.SCHEME, JavaCollectionPersistenceBackendFactory.getInstance());
+ResourceSet rSet = new ResourceSetImpl();
+rSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(JavaCollectionURI.SCHEME, PersistentResourceFactory.getInstance());
+
+Resource javaCollectionResource = rSet.createResource(JavaCollectionURI.createFileURI(new File("myModel.javacollection")));
+
+javaCollectionResource.load(Collections.emptyMap());
+
+javaCollectionResource.getContents()
+[...]
+```
 
 ### Step5 - Pull request!
 
