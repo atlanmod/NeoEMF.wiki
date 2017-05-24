@@ -1,8 +1,6 @@
-**Note: this page is under construction and will be finished in a few days**
-
 In this tutorial we detail how it is possible to extend NeoEMF with a custom backend implementation. We define a simple mapping that serializes EMF models into Java Collections, and we show how it can be integrated in NeoEMF and used by end users.
 
-The complete code related to this tutorial is available [online]() and as a ready to import Eclipse example project.
+**Note: this tutorial is regularly updated to provide more details on how to integrate a new backend in NeoEMF.**
 
 ## Step1 - Project Creation
 
@@ -94,13 +92,13 @@ The **dependencies** section of the `pom` file contains a single dependency to N
 The **build** section of the `pom` file tells maven to generate an Eclipse bundle, and sets the generated *MANIFEST* information such as the bundle name, the exported packages, and the other bundles that are required to use the generated one.    
 
 
-### Step1 - A new URI Scheme
+### Step3 - A new URI Scheme
 
 Every database used in NeoEMF is associated to a dedicated URI scheme. This allows the framework to understand from a given Resource URI which connector should be used to access the model. For example, if the provided URI is `neo-blueprints:/path/to/my/resource/resource.graphdb` the framework parses the scheme `neo-blueprints` and associate the provided folder `resource.graphdb` to the Blueprints backend.
 
-Note that NeoEMF URI schemes are prefixed with `neo` to avoid clashes.
+Note that NeoEMF URI schemes are prefixed with `neo` to avoid clashes. The code below shows the class `JavaCollectionURI` that extends the core class `PersistenceURI`. Adding a new `URI` to NeoEMF requires to define a `SCHEME` static field containing the scheme used to identify the backend implementation. The created class also redefines the `createFileURI` method to allows java-collection `URI` creation from a file descriptor.
 
-Warning: Make sure the URI scheme you defined for your own backend implementation doesn't override an existing one!
+**Warning:** Make sure the URI scheme you defined for your own backend implementation doesn't override an existing one!
 
 ```java
 public class JavaCollectionURI extends PersistenceURI {
@@ -123,9 +121,18 @@ public class JavaCollectionURI extends PersistenceURI {
 
 
 
-### Step2 - Persistence Backend and PersistenceBackend Factory
+### Step4 - Persistence Backend and PersistenceBackend Factory
 
-JavaCollectionPersistenceBackend
+Once the new `URI` class is integrated in the backend implementation we define two classes that extends respectively `AbstractPersistenceBackend` and `AbstractPersistenceBackendFactory`. The first one defines the backend methods that can be used by the model stores to access and manipulate the model. The second class allows to associate the new `URI` scheme to a factory that can create java-collection based backends and stores.
+
+The factory defines four methods that creates low-level data access components:
+* **createSpecificPersistentStore:** creates a store that accesses a persistent instance of the backend
+* **createPersistentBackend:** creates a persistent instance of the backend
+* **createTransientStore:** creates a store that accesses a transient instance of the backend
+* **createTransientBackend:** creates a transient instance of the backend
+
+Note that in our simple example both *persistent* and *transient* methods returns the same instance. But they can be used in advanced backend implementations, such as the Blueprints connector, that creates an in-memory TinkerGraph as its transient backend and a persistent Neo4j graph as its persistent backend.
+
 ```java
 public class JavaCollectionPersistenceBackend extends AbstractPersistenceBackend {
 
@@ -164,7 +171,6 @@ public class JavaCollectionPersistenceBackend extends AbstractPersistenceBackend
 }
 ```
 
-JavaCollectionPersistenceBackendFactory
 ```java
 public final class JavaCollectionPersistenceBackendFactory extends AbstractPersistenceBackendFactory {
 
@@ -227,9 +233,11 @@ public final class JavaCollectionPersistenceBackendFactory extends AbstractPersi
 }
 ```
 
-### Step3 - Low level data store
+### Step5 - Low level data store
 
-Extends AbstractDirectWriteStore, provides a set of methods that have to be implemented to store model elements.
+The final element to add to our connector is the data store, that contains the model-to-backend mapping allowing to serialize EMF models in the selected backend and access the backend as a model.
+
+The created data store extends the core `AbstractDirectWriteStore`, that provides a set of methods to serialize models by writing changes directly into the backend. The code below shows two examples of rediefined methods that uses the underlying backend to access the model.
 
 ```java
 @Override
@@ -257,7 +265,11 @@ protected Object getReference(PersistentEObject object, EReference reference, in
 }
 ```
 
-### Step4 - Test
+### Step6 - Test
+
+You can test your new backend by creating a NeoEMF resource using the classes we defined before. The code below registers the persistence backend factory we created before and associates it to the `URI` scheme we have defined. The `JavaCollectionURI` is used to create a new resource, that uses the defined backend and data store.
+
+You can then test your implementation by adding elements, save, load, and traverse a resource.
 
 ```java
 PersistenceBackendFactoryRegistry.register(JavaCollectionURI.SCHEME, JavaCollectionPersistenceBackendFactory.getInstance());
@@ -272,6 +284,6 @@ javaCollectionResource.getContents()
 [...]
 ```
 
-### Step5 - Pull request!
+### Step7 - Pull request!
 
-Set the new project as a sub module of neoemf data
+Once your new implementation is ready and tested you can submit it in a pull request to push it in the next release of the tool! Integrating new backends to NeoEMF is designed to be easy, and the pushed code will benefit of the future release improvements.
