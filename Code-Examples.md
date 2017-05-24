@@ -54,12 +54,12 @@ Once this two initialization steps has been performed, the resulting resource ca
 ## Save a Resource
 ```java
 /* Saving depending on the backend */
-resource.save(PersistenceOptionsBuilder.noOption());
+resource.save(AbstractPersistenceOptionsBuilder.noOption());
 ```
 ## Load an existing Resource
 ```java
 /* Loading depending on the backend */
-resource.load(PersistenceOptionsBuilder.noOption());
+resource.load(AbstractPersistenceOptionsBuilder.noOption());
 ```
 ## Modify an existing Resource
 ### Neo4j under Blueprints API
@@ -83,7 +83,7 @@ resource.save(BlueprintsOptionsBuilder.noOption());
 if (resource instanceof PersistentResource) ((PersistentResource) resource).close();
 else resource.unload();
 ```
-### MapDB 
+### MapDB
 ```java
 PersistenceBackendFactoryRegistry.register(MapURI.SCHEME, MapPersistenceBackendFactory.getInstance());
 ResourceSet resSet = new ResourceSetImpl();
@@ -104,33 +104,3 @@ resource.save(MapOptionsBuilder.noOption());
 if (resource instanceof PersistentResource) ((PersistentResource) resource).close();
 else resource.unload();
 ```
-## Backend Specific Options
-
-NeoEMF can handle backend specific options using the standard option mechanism (a Map containing options as key-value pairs provided as a parameter at Resource loading and saving).
-See backend specific pages to have the list of available options.
-
-| Module      | Resources options                          | Store options                        |
-|-------------|:------------------------------------------:|:------------------------------------:|
-| Common      | [Resource][commonResourceOptions-link]     | [Store][commonStoreOptions-link]     |
-| Blueprints  | [Resource][blueprintsResourceOptions-link] | [Store][blueprintsStoreOptions-link] |
-| Neo4j       | [Resource][neo4jResourceOptions-link]      |                                      |
-| MapDB       |                                            | [Store][mapdbStoreOptions-link]      |
-| HBase       | [Resource][hbaseResourceOptions-link]      |                                      |
-
-
-[persistenceBackendFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/data/PersistenceBackendFactory.java
-[persistenceBackend-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/data/PersistenceBackend.java
-[persistentResourceFactory-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/resource/PersistentResourceFactory.java
-[persistentResource-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/resource/DefaultPersistentResource.java
-[resource-link]: http://download.eclipse.org/modeling/emf/emf/javadoc/2.11/org/eclipse/emf/ecore/resource/Resource.html
-[neoUri-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/util/PersistenceURI.java
-[commonResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/option/PersistentResourceOptions.java
-[commonStoreOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-core/src/main/java/fr/inria/atlanmod/neoemf/option/CommonStoreOptions.java
-[blueprintsResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-data/blueprints/core/src/main/java/fr/inria/atlanmod/neoemf/data/blueprints/option/BlueprintsResourceOptions.java
-[blueprintsStoreOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-data/blueprints/core/src/main/java/fr/inria/atlanmod/neoemf/data/blueprints/option/BlueprintsStoreOptions.java
-[neo4jResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-data/blueprints/neo4j/src/main/java/fr/inria/atlanmod/neoemf/data/blueprints/neo4j/option/BlueprintsNeo4jResourceOptions.java
-[mapdbStoreOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-data/map/mapdb/src/main/java/fr/inria/atlanmod/neoemf/data/mapdb/option/MapDbStoreOptions.java
-[hbaseResourceOptions-link]: https://github.com/atlanmod/NeoEMF/blob/master/neoemf-data/hbase/src/main/java/fr/inria/atlanmod/neoemf/data/hbase/option/HBaseResourceOptions.java
-[neo4j-link]: https://github.com/atlanmod/NeoEMF/tree/master/neoemf-data/blueprints/neo4j
-[mapdb-link]: https://github.com/atlanmod/NeoEMF/tree/master/neoemf-data/map/mapdb
-[hbase-link]: https://github.com/atlanmod/NeoEMF/tree/master/neoemf-data/hbase
