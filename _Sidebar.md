@@ -9,6 +9,7 @@
    * [[Store options|Resource-Configuration#store-options]]
    * [[Database options|Resource-Configuration#database-options]]
  * [[Experimental Results | Results]]
+ * [[Related Publications | Publications]]
  * [[Developer guide|Developers-Guide]]
    * [[How To Contribute | How-To-Contribute]]
    * [[Build | Build]]
