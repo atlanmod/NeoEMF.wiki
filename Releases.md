@@ -1,7 +1,35 @@
 This page lists all the available releases of the tool.Latest available release is always presented first. Previous releases are listed to keep a trace of the changes, but shouldn't be used if a newer version is available. Note that you can also check the ongoing modifications in the [CHANGELOG.MD](https://github.com/atlanmod/NeoEMF/blob/master/CHANGELOG.md) file at the root of the project repository.
 
-## 1.0.1 (*Latest*) - 2017-01-16
-[Release Notes]() | [Download Sources]() | [Update Site]()
+## 1.0.2 (*Latest*) - 2017-06-06
+[Release Notes](https://github.com/atlanmod/NeoEMF/releases/tag/v1.0.2) | [Download Sources](https://github.com/atlanmod/NeoEMF/archive/v1.0.2.zip) | [Update Site](https://atlanmod.github.io/NeoEMF/releases/1.0.2/plugin/)
+
+## Summary
+
+We fixed a set of bugs we found in our experiments and we received in users' feedbacks. Thanks for helping us improving the tool! We also integrated a new experimental integration with EMF Compare, allowing to compare NeoEMF models to other EMF-based models. This feature will remain experimental until the next major release that will remove conflicting Guava dependencies.
+
+We also merged the common features of MapDB and BerkeleyDB backends to improve maintainability and reusability of map-based serialization components.
+
+## Changelog
+
+### New Features
+- Add experimental EMF Compare integration (will stay experimental as
+  long as Guava issues remain)
+
+### Bug Fixes
+
+- Fixed [Issue #53](https://github.com/atlanmod/NeoEMF/issues/53): WildCardType '?' in sample (mapdb) throws an exception
+  when accessed in the Editor
+- Fixed [Issue #54](https://github.com/atlanmod/NeoEMF/issues/54): AbstractDirectWrite.toArray is not efficient
+- Fixed [Issue #55](https://github.com/atlanmod/NeoEMF/issues/55): DefaultPersistentEObject.eContainer is not efficient
+- Fixed [Issue #56](https://github.com/atlanmod/NeoEMF/issues/56): Unnecessary backend lookups in Store.eObject(Id)
+- Fixed [Issue #68](https://github.com/atlanmod/NeoEMF/issues/68): Creating contained objects with Epsilon does not work
+
+### Back-ends
+- Merge common code from MapDB & BerkeleyDB in Map module
+- BerkeleyDB remains an experimental backend until the next major release
+
+## 1.0.1 - 2017-01-16
+[Release Notes](https://github.com/atlanmod/NeoEMF/releases/tag/v1.0.1) | [Download Sources](https://github.com/atlanmod/NeoEMF/archive/v1.0.1.zip) | [Update Site](https://atlanmod.github.io/NeoEMF/releases/1.0.1/plugin/)
 
 ### Summary
 Core modularization to ease new backend integration: all the supported backends are now defined as sub-project of the `data` module. The `Logger` has been updated to work in a dedicated thread, limiting its impact on the application performance. We have improved and rewritten a large part of the JavaDoc and published it on [NeoEMF website](https://atlanmod.github.io/NeoEMF/releases/latest/doc/). Tests are not modular and can be executed on all the supported backends, this allows to develop high quality implementations that benefit of existing tests. We also fixed few issues and updated the dependencies with the latest EMF release. See the [changelog](#changelog) for a complete description of the updates.
