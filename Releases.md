@@ -3,19 +3,19 @@ This page lists all the available releases of the tool.Latest available release 
 ## 1.0.2 (*Latest*) - 2017-06-06
 [Release Notes](https://github.com/atlanmod/NeoEMF/releases/tag/v1.0.2) | [Download Sources](https://github.com/atlanmod/NeoEMF/archive/v1.0.2.zip) | [Update Site](https://atlanmod.github.io/NeoEMF/releases/1.0.2/plugin/)
 
-## Summary
+### Summary
 
 We fixed a set of bugs we found in our experiments and we received in users' feedbacks. Thanks for helping us improving the tool! We also integrated a new experimental integration with EMF Compare, allowing to compare NeoEMF models to other EMF-based models. This feature will remain experimental until the next major release that will remove conflicting Guava dependencies.
 
 We also merged the common features of MapDB and BerkeleyDB backends to improve maintainability and reusability of map-based serialization components.
 
-## Changelog
+### Changelog
 
-### New Features
+#### New Features
 - Add experimental EMF Compare integration (will stay experimental as
   long as Guava issues remain)
 
-### Bug Fixes
+#### Bug Fixes
 
 - Fixed [Issue #53](https://github.com/atlanmod/NeoEMF/issues/53): WildCardType '?' in sample (mapdb) throws an exception
   when accessed in the Editor
@@ -24,7 +24,7 @@ We also merged the common features of MapDB and BerkeleyDB backends to improve m
 - Fixed [Issue #56](https://github.com/atlanmod/NeoEMF/issues/56): Unnecessary backend lookups in Store.eObject(Id)
 - Fixed [Issue #68](https://github.com/atlanmod/NeoEMF/issues/68): Creating contained objects with Epsilon does not work
 
-### Back-ends
+#### Back-ends
 - Merge common code from MapDB & BerkeleyDB in Map module
 - BerkeleyDB remains an experimental backend until the next major release
 
