@@ -61,7 +61,7 @@ Model | NeoEMF/Map | NeoEMF/Graph | CDO
 **Table 2:** Import model from XMI
 
 Model | XMI | NeoEMF/Map | NeoEMF/Graph | CDO
---- | --- | --- | ---
+--- | --- | --- | --- | ---
 1 | 4 s | 3 s | 16 s | 14 s
 2 | 35 s | 25 s | 201 s | 133 s
 3 | 79 s | 62 s | 708 s | 309 s
@@ -69,7 +69,7 @@ Model | XMI | NeoEMF/Map | NeoEMF/Graph | CDO
 **Table 3 (1):** Model traversals (includes loading and unloading time) - Xmx8g
 
 Model | XMI | NeoEMF/Map | NeoEMF/Graph | CDO
---- | --- | --- | ---
+--- | --- | --- | --- | ---
 1 | 4 s | 3 s | 15 s | 13 s
 2 | *OutOfMemoryError* | 121 s | 239 s | 650 s
 3 | *OutOfMemoryError* | 443 s | 783 s | 403 s
@@ -95,40 +95,40 @@ Model | NeoEMF/Map | NeoEMF/Graph | CDO
 Query | Model | NeoEMF/Map | NeoEMF/Graph | CDO
 --- | --- | --- | --- | ---
 **Grabats** | 1 | 1 s | 11 s | 9 s
--  | 2 | 24 s | 188 s | 121 s
-- | 3 | 61 s | 717 s | 299 s
+\-  | 2 | 24 s | 188 s | 121 s
+\- | 3 | 61 s | 717 s | 299 s
 **Unused Methods** | 1 | 2 s | 17 s | 9s
-- | 2 | 36 s | 359 s | 131 s
-- | 3 | 101 s | 1328 s | 294 s
+\- | 2 | 36 s | 359 s | 131 s
+\- | 3 | 101 s | 1328 s | 294 s
 **Thrown Exceptions Per Package** | 1 | 1 s | 10 s | 9 s
-- | 2 | 24 s | 184 s | 120 s
-- | 3 | 62 s | 678 s | 296 s
+\- | 2 | 24 s | 184 s | 120 s
+\- | 3 | 62 s | 678 s | 296 s
 **Invisible Methods** | 1 | 1 s | 11 s | 9 s
-- | 2 | 26 s | 263 s | 119 s
-- | 3 | 119 s | 3247 s | 320 s
+\- | 2 | 26 s | 263 s | 119 s
+\- | 3 | 119 s | 3247 s | 320 s
 **Class Declaration Attributes** | 1 | 1 s | 10 s | 9 s
-- | 2 | 24 s | 183 s | 120 s
-- | 3 | 61 s | 694 s | 294 s
+\- | 2 | 24 s | 183 s | 120 s
+\- | 3 | 61 s | 694 s | 294 s
 
 **Table 5 (1):** Model queries that traverse the model - Xmx8g
 
 Query | Model | NeoEMF/Map | NeoEMF/Graph | CDO
 --- | --- | --- | --- | ---
 **Grabats** | 1 | 1 s | 11 s | 9 s
--  | 2 | 127 s | 228 s | 665 s
-- | 3 | 480 s | 774 s | 479 s
+\-  | 2 | 127 s | 228 s | 665 s
+\- | 3 | 480 s | 774 s | 479 s
 **Unused Methods** | 1 | 1 s | 16 s | 9s
-- | 2 | 336 s | 467 s | 1034 s
-- | 3 | 1290 s | 1818 s | *OutOfMemoryError*
+\- | 2 | 336 s | 467 s | 1034 s
+\- | 3 | 1290 s | 1818 s | *OutOfMemoryError*
 **Thrown Exceptions Per Package** | 1 | 1 s | 10 s | 8 s
-- | 2 | 119 s | 224 s | 666 s
-- | 3 | 450 s | 758 s | 427 s
+\- | 2 | 119 s | 224 s | 666 s
+\- | 3 | 450 s | 758 s | 427 s
 **Invisible Methods** | 1 | 1 s | 11 s | 9 s
-- | 2 | 158 s | 733 s | 190 s
-- | 3 | 496 s | > 2 h | 1404 s
+\- | 2 | 158 s | 733 s | 190 s
+\- | 3 | 496 s | > 2 h | 1404 s
 **Class Declaration Attributes** | 1 | 1 s | 10 s | 8 s
-- | 2 | 156 s | 226 s | 670 s
-- | 3 | 457 s | 756 s | 460 s
+\- | 2 | 156 s | 226 s | 670 s
+\- | 3 | 457 s | 756 s | 460 s
 
 **Table 5 (2):** Model queries that traverse the model - Xmx256m
 
