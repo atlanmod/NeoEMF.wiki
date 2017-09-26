@@ -178,3 +178,6 @@ Unfortunately, there is no connector for the `xtext-maven-plugin` and it must be
 In this case, goals that depend on this plugin aren't executed automatically. **You need to invoke the build manually to generate the code, everytime you edit the targetted Xcore model**. Only code generation is concerned : when code is generated, you should have no problem with it.
 
 Use the following command : `mvn clean compile`.
+
+**[ERROR] ERROR:A generic type in this context must refer to a classifier or a type parameter**
+You can get this error if your `pom.xml` file doesn't contain the following dependencies: `org.eclipse.emf.common` and `org.eclipse.emf.ecore`. Note that the error is reported for every primitive type.
