@@ -4,6 +4,7 @@ Once you have succesfully integrated NeoEMF in your project you can browse the d
 
 **Latest release: 1.0.2**
 
+
 ## Maven Installation
 
 The easiest way to integrate NeoEMF in a maven-based application is to use the latest artifact available on [maven central](http://search.maven.org/#search%7Cga%7C1%7Cneoemf). You can integrate NeoEMF in your proejct by adding the following dependency in your `pom` file:
@@ -21,34 +22,45 @@ The easiest way to integrate NeoEMF in a maven-based application is to use the l
 
 NeoEMF is bundled in an update site to ease its integration in Eclipse-based client application. You can install NeoEMF using the `Help->Install New Software` menu and set the update site URL with the following:
 
-    https://atlanmod.github.io/NeoEMF/releases/latest/plugin/
+```
+https://atlanmod.github.io/NeoEMF/releases/latest/plugin/
+```
 
 ![Update Site Installation](https://atlanmod.github.io/NeoEMF/updatesite/img/eclipse-update.png)
+
 
 ## Previous Versions
 
 Previous versions are available on maven central, and corresponding update sites can be found online using the following pattern:
 
-    https://atlanmod.github.io/NeoEMF/releases/<version_number>/plugin/
+```
+https://atlanmod.github.io/NeoEMF/releases/<version_number>/plugin/
+```
 
 For example you can install NeoEMF 1.0.1 using the following update site URL:
 
-    https://atlanmod.github.io/NeoEMF/releases/1.0.1/plugin/
+```
+https://atlanmod.github.io/NeoEMF/releases/1.0.1/plugin/
+```
 
 Note that previous versions of the documentation are also available online:
 
-    https://atlanmod.github.io/NeoEMF/releases/<version_number>/doc/
+```https://atlanmod.github.io/NeoEMF/releases/<version_number>/doc/```
 
 
 ## Snapshots
 
 Snapshots are automatically build from the `master` branch of the GitHub repository and the corresponding update site is uploaded and available at:
 
-    https://atlanmod.github.io/NeoEMF/releases/snapshot/plugin/
+```
+https://atlanmod.github.io/NeoEMF/releases/snapshot/plugin/
+```
 
 Note that snapshot builds correspond to the latest version of the development branch, and can contain bugs and issues that will be solved before the next release. The latest version of the documentation can also be found online at the following URL:
 
-    https://atlanmod.github.io/NeoEMF/releases/snapshot/doc/
+```
+https://atlanmod.github.io/NeoEMF/releases/snapshot/doc/
+```
 
 Maven artifacts corresponding to the latest snapshot are not published. If you want to use the latest snapshot in your maven application you have to first [build locally](Build) NeoEMF. This will register the latest build in your local maven repository. You can then use the following dependency in your `pom` file:
 

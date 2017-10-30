@@ -10,10 +10,13 @@ This page details the different steps required to build locally NeoEMF. When bui
 
 Alternatively, the local build embeds a zipped update site in the `plugins/fr.inria.atlanmod.neoemf.eclipse.update/1.0.2-SNAPSHOT` folder you can install in your Eclipse application.
 
+
 ## Build
 You can download the source code of the latest release [here](https://github.com/atlanmod/NeoEMF/releases/latest) or clone the `master` branch using the following git command:
 
-    git clone -b master --single-branch  https://github.com/atlanmod/NeoEMF.git
+```bash
+git clone -b master --single-branch  https://github.com/atlanmod/NeoEMF.git
+```
 
 ### Build Core Components
 
@@ -41,6 +44,7 @@ mvn clean install -f plugins/eclipse
 
 NeoEMF plugins and update-site are built and stored in your local maven repository at `plugins/fr.inria.atlanmod.neoemf.eclipse.update/1.0.2-SNAPSHOT`.
 
+
 ## Build in Eclipse
 
 You can alternatively build NeoEMF directly in Eclipse using the Eclipse Git and Maven integrations plugin.
@@ -49,21 +53,21 @@ You can alternatively build NeoEMF directly in Eclipse using the Eclipse Git and
 
 In order to import NeoEMF Git repository in Eclipse, you will need the following plugins in your installation (installable from the software repository of your Eclipse release):
 
- - __EGit__ : v3.4.2 or later
- - __m2e__ : v1.5.1 or later
+-   **EGit** : v3.4.2 or later
+-   **m2e** : v1.5.1 or later
 
 And the following m2e connectors (installable through `Preferences > Maven > Discovery / m2e Marketplace`):
 
- - __Maven SCM Handler for EGit (m2e-egit)__ : v0.14 or later
- - __Tycho Project Configurators (Tycho configurator)__ : v0.8.0 or later
+-   **Maven SCM Handler for EGit (m2e-egit)** : v0.14 or later
+-   **Tycho Project Configurators (Tycho configurator)** : v0.8.0 or later
 
 Note that additional m2e connectors can be required denpending of your specific installation. They can be installed using Eclipse quick fixes available in the `pom` files.
 
 ### Import and Build
 
- - Import the project using `File > Import > Maven > Check out Maven Projects from SCM`
- - Select "git" in the SCM URL field and paste the repository address (https://github.com/atlanmod/NeoEMF.git)
- - Choose your workspace and working sets setting and finish
+-   Import the project using `File > Import > Maven > Check out Maven Projects from SCM`
+-   Select "git" in the SCM URL field and paste the repository address ([https://github.com/atlanmod/NeoEMF.git](https://github.com/atlanmod/NeoEMF.git))
+-   Choose your workspace and working sets setting and finish
 
 The projects **project**, **parent**, **core**, **graph**, **graph.blueprints** and **map** will be imported and built.
 
@@ -72,11 +76,12 @@ hand using `File > Import > Maven > Existing Maven Projects`, and select the pro
 
 Note that building NeoEMF in Eclipse can take a long time (and a large disk space) because the default SCM connector fetches all the branches of the remote git repository.
 
+
 ## Issues
 
 If you experience issues installing or using NeoEMF, you can [submit an issue on github](https://github.com/atlanmod/NeoEMF/issues) or contact us at neoemf@googlegroups.com
 
 ### Known issues:
- - Only Luna plugins are fetched (the compatibility is not ensured for previous Eclipse versions)
- - The Eclipse plugins can not be built if maven can not access internet (it is needed to fetch Luna p2 repositories)
- - Sometimes the plugin build crashes and/or freezes during p2 index fetching from Luna repositories. It is generally sufficient to cancel the build (`ctrl-c`) and to relaunch it.
+-   Only Luna plugins are fetched (the compatibility is not ensured for previous Eclipse versions)
+-   The Eclipse plugins can not be built if maven can not access internet (it is needed to fetch Luna p2 repositories)
+-   Sometimes the plugin build crashes and/or freezes during p2 index fetching from Luna repositories. It is generally sufficient to cancel the build (`ctrl-c`) and to relaunch it.

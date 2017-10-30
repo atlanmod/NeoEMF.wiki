@@ -1,106 +1,68 @@
-## Initialize NeoEMF
+**NOTE:**
+In the following code snippets, the usage of `MyUriBuilder` and `MyConfig` should be replaced by the module-specific implementations of `AbstractUriBuilder` and `BaseConfig`.
+For example, if you want to use a MapDB database, just replace `MyUriBuilder` by `MapDbUri`, and `MyConfig` by ``MapDbConfig`.
 
-### Add a Persistence Backend Factory
 
-In order to use NeoEMF, you first need to register a persistence backend factory (concrete subclass of [PersistenceBackendFactory][persistenceBackendFactory-link]).
-This factory is responsible of the creation of the persistence backend (concrete subclass of [PersistenceBackend][persistenceBackend-link]) that is in charge of
-the model storage.
+## Initialize a New Resource
 
-Persistence backend factories bundled with NeoEMF are:
- - Neo4j under the Blueprints API (dedicated page [here][neo4j-link])
- - MapDB (dedicated page [here][mapdb-link])
- - HBase (dedicated page [here][hbase-link])
-
-#### Neo4j under Blueprints API
+The only code you need to initialize a resource is the same as in standard EMF.
+To ease the integration of NeoEMF (and avoid mistakes), it is recommended to use the `UriBuilder` associated to the database you want to use, findable in each module.
 
 ```java
-PersistenceBackendFactoryRegistry.register(BlueprintsURI.SCHEME, BlueprintsPersistenceBackendFactory.getInstance());
-```
-#### MapDB
-```java
-PersistenceBackendFactoryRegistry.register(MapURI.SCHEME, MapPersistenceBackendFactory.getInstance());
-```
-#### HBase
-```java
-PersistenceBackendFactoryRegistry.register(HBaseURI.SCHEME, HBasePersistenceBackendFactory.getInstance());
-```
-### Register the Persistent Resource Factory
+// Creates a new URI to locate a file-based resource.
+URI uri = MyUriBuilder.builder().fromFile(new File("db_path"));
 
-As regular EMF initialization, you need to register the [PersistentResourceFactory][persistentResourceFactory-link] implementation in the resource set
-specifying the URI protocol. Each backend implementation provides a subclass of [PersistenceURI][neoUri-link] to ease protocol definition.
-Note that the associated [PersistentResourceFactory][persistentResourceFactory-link] and the created [PersistentResource][persistentResource-link] do not depend on the selected backend.
+// You can also use UriBuilder#fromServer(host, port, model) to locate a distributed resource, if supported.
+//URI uri = MyUriBuilder.builder().fromServer("host", 10000, "model");
 
-#### Neo4j under Blueprints API
-```java
-ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(BlueprintsURI.SCHEME, PersistentResourceFactory.getInstance());
-Resource resource = resSet.createResource(BlueprintsURI.createFileURI(new File("path_to_neodb")));
-```
-#### MapDB
-```java
-ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(MapURI.SCHEME, PersistentResourceFactory.getInstance());
-Resource resource = resSet.createResource(MapURI.createFileURI(new File("path_to_mapdb")));
-```
-#### HBase
-```java
-ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(HBaseURI.SCHEME, PersistentResourceFactory.getInstance());
-Resource resource = resSet.createResource(HBaseURI.createURI("hbaseHost", "hbasePort", "modelURI"));
+// Creates the resource
+ResourceSet resourceSet = new ResourceSetImpl();
+Resource resource = resourceSet.createResource(uri);
 ```
 
-Once this two initialization steps has been performed, the resulting resource can be used as a regular EMF [Resource][resource-link].
 
-## Save a Resource
-```java
-/* Saving depending on the backend */
-resource.save(AbstractPersistenceOptionsBuilder.noOption());
-```
-## Load an existing Resource
-```java
-/* Loading depending on the backend */
-resource.load(AbstractPersistenceOptionsBuilder.noOption());
-```
-## Modify an existing Resource
-### Neo4j under Blueprints API
-```java
-PersistenceBackendFactoryRegistry.register(BlueprintsURI.SCHEME, BlueprintsPersistenceBackendFactory.getInstance());
-ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(BlueprintsURI.SCHEME, PersistentResourceFactory.getInstance());
-Resource resource = resSet.createResource(BlueprintsURI.createFileURI(new File("path_to_neodb")));
+## Save a Resource / Load an Existing Resource
 
-// Load the resource
-resource.load(BlueprintsOptionsBuilder.noOption());
+NeoEMF is fully-integrated with EMF, the procedure is so the same.
+
+```java
+// Creates a new configuration builder, used to easily configure the behavior of NeoEMF and the inner database.
+// In addition to the options common to all backends, each builder has its own options.
+ImmutableConfig config = MyConfig.newConfig()
+  .autoSave(50000)              // A common option
+  .log()                        // Another common option
+  .withOption("key", "value");  // A custom option
+
+// Load an existing resource (optional)
+resource.load(config.asMap());
+
+// Do something on the resource
+
+// Save your modifications
+resource.save(config.asMap());
+
+// Don't forget to unload the resource when you're done with it
+// It shutdown the inner database and clean the memory
+resource.unload();
+```
+
+
+## Modify an Existing Resource
+
+```java
+ImmutableConfig config = MyConfig.newConfig()
+  .cacheContainers()
+  .cacheMetaclasses();
+
+URI uri = MyUriBuilder.builder().fromFile(new File("db_path"));
+
+Resource resource = new ResourceSetImpl().createResource(uri);
+resource.load(config.asMap());
 
 // Perform modifications
 MyClass myClass = (MyClass) resource.getContents().get(0);
 myClass.setName("NewName");
 
-// Save the modifications
-resource.save(BlueprintsOptionsBuilder.noOption());
-
-// Unload the resource and shutdown the database engine
-if (resource instanceof PersistentResource) ((PersistentResource) resource).close();
-else resource.unload();
-```
-### MapDB
-```java
-PersistenceBackendFactoryRegistry.register(MapURI.SCHEME, MapPersistenceBackendFactory.getInstance());
-ResourceSet resSet = new ResourceSetImpl();
-resSet.getResourceFactoryRegistry().getProtocolToFactoryMap().put(MapURI.SCHEME, PersistentResourceFactory.getInstance());
-Resource resource = resSet.createResource(MapURI.createFileURI(new File("path_to_neodb")));
-
-// Load the resource
-resource.load(MapOptionsBuilder.noOption());
-
-// Perform modifications
-MyClass myClass = (MyClass) resource.getContents().get(0);
-myClass.setName("NewName");
-
-// Save the modifications
-resource.save(MapOptionsBuilder.noOption());
-
-// Unload the resource and shutdown the database engine
-if (resource instanceof PersistentResource) ((PersistentResource) resource).close();
-else resource.unload();
+resource.save(config.asMap());
+resource.unload();
 ```

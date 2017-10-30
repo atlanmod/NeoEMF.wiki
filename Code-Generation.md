@@ -7,10 +7,11 @@ To generate some code from an EMF model, it's possible to use the xText Maven pl
 >
 >-- <cite>[Xcore official website](https://wiki.eclipse.org/Xcore)</cite>
 
-## Create or update existing models
+
+## Create or Update Existing Models
 To use the code generation in Maven, it's necessary to create an Xcore model. There is two way to do that :
-- Directly [create an Xcore model](https://wiki.eclipse.org/Xcore#Creating_an_Xcore_model).
-- Create or edit existing Ecore or GenModel files, then [generate an Xcore model](https://wiki.eclipse.org/Xcore#Converting_a_GenModel_to_an_Xcore_Model) from them. You can easily convert an existing Ecore model to a Xcore model, and vice versa.
+-   Directly [create an Xcore model](https://wiki.eclipse.org/Xcore#Creating_an_Xcore_model).
+-   Create or edit existing Ecore or GenModel files, then [generate an Xcore model](https://wiki.eclipse.org/Xcore#Converting_a_GenModel_to_an_Xcore_Model) from them. You can easily convert an existing Ecore model to a Xcore model, and vice versa.
 
 See all procedures on the [Xcore official website](https://wiki.eclipse.org/Xcore).
 
@@ -19,18 +20,18 @@ When you generate an Xcore model, `pluginID` and `pluginKey` parameters are adde
 **You must remove these parameters when they are included in a Maven project**, otherwise an `IOException` will be thrown during the build : they identify Eclipse plugin files (_build.properties_, _plugin.properties_ and _plugin.xml_) which are not useful for code generation, and cannot be found in the project root if you don't insert them.
 
 
-## Create a project using Xcore code generation
+## Create a Project Using Xcore Code Generation
 
 Some lines must be added to the _pom.xml_.
 
-### Generate at a specific JDK level
+### Generate at a Specific JDK Level
 
 The code generation can be configured to follow a specific JDK level:
-- Your Xcore model must have a `complianceLevel` parameter in the `@GenModel` annotation. Its value must be greater or equal to the targetted JDK.
+-   Your Xcore model must have a `complianceLevel` parameter in the `@GenModel` annotation. Its value must be greater or equal to the targetted JDK.
 
-   For example, if you want to generate a Java 7 code, you have to ensure that this parameter is `complianceLevel="7.0"` ou `complianceLevel="8.0"`.
+    For example, if you want to generate a Java 7 code, you have to ensure that this parameter is `complianceLevel="7.0"` ou `complianceLevel="8.0"`.
 
-- The level of generated sources is defined according to the global properties `maven.compiler.source` and `maven.compiler.target`. However, if you want to generate code in a different version, you can add the `compilerSourceLevel` and `compilerTargetLevel` parameters in the plugin configuration. An example is shown above.
+-   The level of generated sources is defined according to the global properties `maven.compiler.source` and `maven.compiler.target`. However, if you want to generate code in a different version, you can add the `compilerSourceLevel` and `compilerTargetLevel` parameters in the plugin configuration. An example is shown above.
 
 ### Properties
 These properties are used on this wiki.
@@ -168,16 +169,20 @@ When you create a new project that needs code generation, you need to add some p
 </plugin>
 ```
 
-## Known issues
-**[Eclipse] - The code generation cannot be executed with the automatic build** (Issue #26)
+
+## Known Issues
+**\[Eclipse\] - The code generation cannot be executed with the automatic build** (Issue #26)
 
 In Eclipse, Maven is integrated with the m2e plugin, which required additional connectors to recognize Maven plugins in a _pom.xml_ file.
 
 Unfortunately, there is no connector for the `xtext-maven-plugin` and it must be added to the "ignore-list" of m2e, according to the [m2e official website](https://www.eclipse.org/m2e/documentation/m2e-execution-not-covered.html#ignore-plugin-goal) (There is a quick-fix in Eclipse).
 
-In this case, goals that depend on this plugin aren't executed automatically. **You need to invoke the build manually to generate the code, everytime you edit the targetted Xcore model**. Only code generation is concerned : when code is generated, you should have no problem with it.
+In this case, goals that depend on this plugin aren't executed automatically.
+**You need to invoke the build manually to generate the code, everytime you edit the targetted Xcore model**.
+Only code generation is concerned : when code is generated, you should have no problem with it.
 
 Use the following command : `mvn clean compile`.
 
-**[ERROR] ERROR:A generic type in this context must refer to a classifier or a type parameter**
-You can get this error if your `pom.xml` file doesn't contain the following dependencies: `org.eclipse.emf.common` and `org.eclipse.emf.ecore`. Note that the error is reported for every primitive type.
+**\[ERROR\] ERROR: A generic type in this context must refer to a classifier or a type parameter**
+You can get this error if your `pom.xml` file doesn't contain the following dependencies: `org.eclipse.emf.common` and `org.eclipse.emf.ecore`.
+Note that the error is reported for every primitive type.
