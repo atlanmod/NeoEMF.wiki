@@ -1,3 +1,6 @@
+Installation
+============
+
 This page details the different way to install NeoEMF and use it in your project. Our plugin is bundled as a maven artifact available on [maven central](http://search.maven.org/#search%7Cga%7C1%7Cneoemf) and an Eclipse plugin available on [NeoEMF's update site](https://atlanmod.github.io/NeoEMF/releases/latest/plugin/). If you have any question or issue regarding NeoEMF installation you can [open an issue](https://github.com/atlanmod/NeoEMF/issues) or [send us a mail](neoemf@googlegroups.com).
 
 Once you have succesfully integrated NeoEMF in your project you can browse the documentation of the latest release of the tool [online](https://atlanmod.github.io/NeoEMF/releases/latest/doc/), or check our [tutorials and demonstrations](Get-Started) to get started with the framework.
@@ -12,8 +15,14 @@ The easiest way to integrate NeoEMF in a maven-based application is to use the l
 ```xml
 <dependency>
   <groupId>fr.inria.atlanmod.neoemf</groupId>
-  <artifactId>neoemf</artifactId>
-  <version>1.0.2</version>
+  <artifactId>neoemf-core</artifactId>
+  <version>latest</version>
+</dependency>
+
+<dependency>
+  <groupId>fr.inria.atlanmod.neoemf</groupId>
+  <artifactId>neoemf-io</artifactId>
+  <version>latest</version>
 </dependency>
 ```
 
@@ -68,6 +77,6 @@ Maven artifacts corresponding to the latest snapshot are not published. If you w
 <dependency>
   <groupId>fr.inria.atlanmod.neoemf</groupId>
   <artifactId>neoemf</artifactId>
-  <version>1.0.2-SNAPSHOT</version>
+  <version>1.0.3-SNAPSHOT</version>
 </dependency>
 ```

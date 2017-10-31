@@ -1,34 +1,38 @@
-NeoEMF allows a fine customization of persistence backends and stores through the standard EMF `save` and `load` methods.
-Core component provides generic options, while module-specific components provide additionnal stores, database configuration and data mapping strategy.
+Configuration
+=============
 
-Since NeoEMF v2.0, the configuration of stores and databases has been merged in a single class and its implementations: `Config`.
+NeoEMF allows a fine customization of backends and stores through the standard EMF `Resource#save()` and `Resource#load()` methods.
 
-This interface and its abstraction provides stores configuration, common options and methods for building implementations.
-Module-specific implementations provide specific options for their associated database, such as native configuration or data mapping strategy.
+Since NeoEMF v2.0, the configuration of stores and databases has been merged in a single class: `Config`.
+This interface and its abstraction provides common options, stores configuration and methods for building implementations.
+Module-specific implementations provide specific options for their associated database, such as database configuration or data mapping strategy.
 
 
 ## Common Configuration
 
 Stores are used to configure NeoEMF at the application level, in-memory caching, logging, etc.
+They appears between EMF and the backend, in order to intercept calls or add pre/post-processing operations.
+
 Common stores are available for all the backends, and includes:
 
 -   **Auto-saving** :        saves/commits the modification to the database regularly _(chunk can be configured)_
--   **Logging** :            enable logging, and log every calls to the database
--   **Read-only** :          only allows read operations; write operations are rejected
+-   **Logging** :            logs every calls to the database, with the concerned backend, the name of the method, the parameters and the result(s)
+-   **Read-only** :          blocks all write operations
 -   **Stats recording** :    records some statistics about the usage of the database _(experimental)_
 -   **Container caching** :  caches the container of accessed elements
 -   **Meta-class caching** : caches the meta-class of accessed elements
 -   **Size caching** :       caches the size of accessed multi-valued features
 -   **Feature caching** :    caches the values of accessed features to limit database accesses
 
-**Important**: Configurations (general and backend-specific) are only taken into account for a loaded or saved resource.
+**WARNING:**
+Configurations (common and module-specific) are only taken into account for a loaded or saved resource.
 For example, if you want to use auto-save to create a model with massive insertions _(which is strongly recommended)_, you will first need to save the empty resource with the associated option.
 If you don't, every insertions will be saved in an in-memory database, which can cause a massive memory overhead.
 
 ### Example
 
 **NOTE:**
-In the following example, every calls to `MyUri` and `MyConfig` refer to a module-specific implementation of `AbstractUriBuilder` and `AbstractConfig`.
+In the following example, every calls to `MyUri` and `MyConfig` refer to a module-specific implementation of `UriBuilder` and `Config`.
 
 ```java
 // [...]
@@ -39,7 +43,6 @@ Resource resource = resourceSet.createResource(uri);
 
 // Create the map holding the options
 Map<String, Object> options = MyConfig.newConfig()
-   .log()
    .autosave()
    .cacheContainers()
    .cacheMetaclasses()
@@ -52,16 +55,17 @@ resource.save(options);
 
 // Commit the modifications (if necessary)
 resource.save(options);
+resource.unload();
 ```
 
 
-## Module-Specific Configurations
+## Module-Specific Configuration
 
-As they are strongly related to each backend, there is no generic database options _(the definition of some usage profiles are an on-going work)_.
+As they are strongly related to each backend, there is no generic database options.
 
 Each modules provides its own implementation of:
--   `AbstractUriBuilder` to build and link a `URI` to a `BackendFactory`
--   `AbstractConfig` to customize the backend behavior
+-   `UriBuilder` to build and link a `URI` to a `BackendFactory`
+-   `Config` to customize the backend behavior
 
 ### Blueprints
 
@@ -72,9 +76,10 @@ Because Blueprints is an adapter that can be used for several databases, it exis
 For now, the only additional configuration concern Neo4j, which can add native options with `BlueprintsNeo4jConfig#addNativeOption`.
 These options are not handled by NeoEMF, but processed directly by the database; see `org.neo4j.graphdb.factory.GraphDatabaseSettings` for more information.
 
-Note that when the Blueprints implementation is a transactional database (for example the Neo4j implementation),
+**NOTE:**
+When the Blueprints implementation is a transactional database (for example the Neo4j implementation),
 each modifications are grouped into a transaction, that is committed when the resource is saved.
-This transaction may grow significantly if many operations are performed before a resource `save` call.
+This transaction may grow significantly if many operations are performed before a resource `Resource#save()` call.
 The auto-save option get around this problem by committing regularly the transaction to the database.
 
 ### MapDB / BerkeleyDB

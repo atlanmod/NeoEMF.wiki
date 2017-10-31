@@ -1,3 +1,6 @@
+Create Your Own Backend
+=======================
+
 In this tutorial we detail how it is possible to extend NeoEMF with a custom backend implementation.
 We define a simple mapping that serializes EMF models into Java Collections, and we show how it can be integrated in NeoEMF and used by end users.
 
@@ -28,7 +31,8 @@ Now you have everything setup to start implementing your own backend connector!
 ## Step 2 - A Little Touch of Maven
 
 NeoEMF is designed around a modular architecture based on two main components:
-*   The **core** framework containing the main features of the framework. Users typically access NeoEMF through the core API
+*   The **core** framework containing the main features of the framework.
+    Users typically access NeoEMF through the core API
 *   The **data** components containing backend related implementations, such as dedicated URI schemes, EMF to backend connectors, etc.
 
 This architecture allows to have a clear separation between shared code and backend specific code.
@@ -108,8 +112,8 @@ The **build** section of the `pom` file tells maven to generate an Eclipse bundl
 Every modules respects a simple structure to organize the different classes:
 
 Under the package `fr.inria.atlanmod.neoemf.data.<name>`, or whatever, we find 2 packages:
--   `config`: that contains the implementation of `BaseConfig`, used to configure the database
--   `util`:   that contains the implementation of `AbstractUriBuilder`, used to identify and locate the database
+-   `config`: that contains the implementation of `Config`, used to configure the database
+-   `util`:   that contains the implementation of `UriBuilder`, used to identify and locate the database
 
 The `BackendFactory` and `Backend` implementations should be at the root of this package.
 

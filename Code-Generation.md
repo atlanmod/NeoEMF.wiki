@@ -1,9 +1,12 @@
+Code Generation with Maven
+==========================
+
 To generate some code from an EMF model, it's possible to use the xText Maven plugin which provides some features, including code generation from an Xcore model.
 
->Xcore is an extended concrete syntax for Ecore that, in combination with [Xbase](https://www.eclipse.org/Xtext/#xbase), transforms it into a fully fledged programming language with high quality tools reminiscent of the Java Development Tools.
->You can use it not only to specify the structure of your model, but also the behavior of your operations and derived features as well as the conversion logic of your data types.
->It eliminates the dividing line between modeling and programming, combining the advantages of each.
->All this is supported for both generated and dynamic [EMF](https://www.eclipse.org/modeling/emf/) models.
+> Xcore is an extended concrete syntax for Ecore that, in combination with [Xbase](https://www.eclipse.org/Xtext/#xbase), transforms it into a fully fledged programming language with high quality tools reminiscent of the Java Development Tools.
+> You can use it not only to specify the structure of your model, but also the behavior of your operations and derived features as well as the conversion logic of your data types.
+> It eliminates the dividing line between modeling and programming, combining the advantages of each.
+> All this is supported for both generated and dynamic [EMF](https://www.eclipse.org/modeling/emf/) models.
 >
 >-- <cite>[Xcore official website](https://wiki.eclipse.org/Xcore)</cite>
 
@@ -17,7 +20,8 @@ See all procedures on the [Xcore official website](https://wiki.eclipse.org/Xcor
 
 **WARNING** :
 When you generate an Xcore model, `pluginID` and `pluginKey` parameters are added to the `@GenModel` annotation in Xcore header.
-**You must remove these parameters when they are included in a Maven project**, otherwise an `IOException` will be thrown during the build : they identify Eclipse plugin files (_build.properties_, _plugin.properties_ and _plugin.xml_) which are not useful for code generation, and cannot be found in the project root if you don't insert them.
+**You must remove these parameters when they are included in a Maven project**, otherwise an `IOException` will be thrown during the build :
+they identify Eclipse plugin files (_build.properties_, _plugin.properties_ and _plugin.xml_) which are not useful for code generation, and cannot be found in the project root if you don't insert them.
 
 
 ## Create a Project Using Xcore Code Generation
@@ -31,7 +35,9 @@ The code generation can be configured to follow a specific JDK level:
 
     For example, if you want to generate a Java 7 code, you have to ensure that this parameter is `complianceLevel="7.0"` ou `complianceLevel="8.0"`.
 
--   The level of generated sources is defined according to the global properties `maven.compiler.source` and `maven.compiler.target`. However, if you want to generate code in a different version, you can add the `compilerSourceLevel` and `compilerTargetLevel` parameters in the plugin configuration. An example is shown above.
+-   The level of generated sources is defined according to the global properties `maven.compiler.source` and `maven.compiler.target`.
+    However, if you want to generate code in a different version, you can add the `compilerSourceLevel` and `compilerTargetLevel` parameters in the plugin configuration.
+    An example is shown above.
 
 ### Properties
 These properties are used on this wiki.
@@ -40,8 +46,8 @@ These properties are used on this wiki.
 <properties>
     ...
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.7</maven.compiler.source>
-    <maven.compiler.target>1.7</maven.compiler.target>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
     <generated-sources.location>${project.basedir}/src/main/java-gen/</generated-sources.location>
     <models.location>${project.basedir}/src/main/resources</models.location>
     ...

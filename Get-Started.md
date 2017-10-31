@@ -1,7 +1,8 @@
-## NeoEMF Tutorial
+Get Started!
+============
 
 The goal of this tutorial is to present NeoEMF through a simple example.
-You can download a zipped version of the project [here](http://neoemf.com/static/neoemf_tutorial.zip), or import it in your Eclipse workspace using the `File->New->Example->NeoEMF->NeoEMF Tutorial Project` menu.
+You can download a zipped version of the project [here](http://neoemf.com/static/neoemf_tutorial.zip), or import it in your Eclipse workspace using the `File → New → Example → NeoEMF → NeoEMF Tutorial Project` menu.
 
 
 ## Introduction
@@ -139,8 +140,8 @@ Creating a resource in NeoEMF is similar to standard EMF.
 Write down the following line to create a resource named "models/myGraph.graphdb" in your current Eclipse project.
 
 **NOTE:**
-In the following example, replace `BlueprintsConfig` and `BlueprintsUri` by the module-specific implementations of `BaseConfig` and `AbstractUriBuilder` related to the database you want to use.
-For now, it can be `MapDb***` or `BerkeleyDb***`.
+The following example concerns a Blueprints backend.
+Because all backends works in the same way, you can replace `BlueprintsConfig` and `BlueprintsUri` by the module-specific implementations of `Config` and `UriBuilder` related to the backend you want to use. For now, it can be `MapDb***` or `BerkeleyDb***`.
 
 ```java
 URI uri = BlueprintsUri.builder().fromFile(new File("models/myGraph.graphdb"));
@@ -173,7 +174,9 @@ for (int i = 0; i < 100; i++) {
 }
 
 resource.getContents().add(graph);
+
 resource.save(config.asMap());
+resource.unload();
 ```
 
 **Reading the resource**
@@ -185,10 +188,12 @@ Graph graph = (Graph) resource.getContents().get(0);
 for (Edge each : graph.getEdges()) {
 	System.out.println(each.getFrom().getLabel() + "--->" + each.getTo().getLabel());
 }
+
+resource.unload();
 ```
 
 
 ## Conclusion
 
 In this tutorial, you have learned how to create a persistent EMF resource with NeoEMF and how to store this resource in a Neo4j database.
-All backends are identical in usage, the only thing that changes is the configuration and the URI definition, used to identify the module you want to use.
+All backends are identical in usage, the only thing that changes is the configuration and the URI definition, used to identify the module.

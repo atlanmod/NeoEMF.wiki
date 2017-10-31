@@ -1,8 +1,8 @@
+Supported Backends
+==================
+
 NeoEMF is designed to be easily extensible with new backends.
 The current version of the framework embeds three implementations that are optimized for specific modeling operations.
-
-
-## Available Backends
 
 NeoEMF currently supports three different backends:
 
@@ -10,8 +10,10 @@ NeoEMF currently supports three different backends:
     This backend has been designed to provide fast access to atomic operations, such as accessing a single element/attribute and navigating a single reference.
     This implementation is optimized for EMF API-based accesses which typically generates this kind of atomic and fragmented queries calls on the model.
 
+    **WARNING:** Can be very slow on Windows (see [jankotek/mapdb#789](jankotek/mapdb#789) for more information)
+
 -   **BerkeleyDB**: relies on [BerkeleyDB][berkeleydb-home] on-disk maps to store model elements.
-    Similar to MapDB.
+    Very similar to MapDB.
 
 -   **Blueprints**: relies on the [Tinkerpop Blueprints][blueprints-home] to access graph databases.
     The current implementation embeds a Neo4j wrapper for convenience purposes, but Blueprints also allows to access any NoSQL database implementing the Tinkerpop stack, such as [OrientDB][orientdb-home] or [Titan][titandb-home].
@@ -24,7 +26,7 @@ NeoEMF currently supports three different backends:
     The distributed nature of this persistence solution is used in the [ATL-MR][atlmr-home] tool, a distributed engine for model transformations in the ATL language on top of MapReduce.
 
 
-## Supported Versions
+## Versions
 
 The table below summarizes the versions of each backend that are currently supported by NeoEMF.
 
@@ -38,9 +40,11 @@ BerkeleyDB                         | 5.0.73  |
 HBase                              | 1.3.1   |
 Hadoop<sup>[2](#fn2)</sup>         | 2.8.2   |
 
-<sup id="fn1">1</sup> Neo4j is supported through the Blueprints interface.
+<sup id="fn1">1</sup>
+Neo4j is supported through the Blueprints interface.
 
-<sup id="fn2">2</sup> Hadoop is internally used by the HBase implementation.
+<sup id="fn2">2</sup>
+Hadoop is internally used by the HBase implementation.
 
 
 [mapdb-home]: http://www.mapdb.org

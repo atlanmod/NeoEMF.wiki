@@ -1,6 +1,8 @@
+Some Examples
+=============
+
 **NOTE:**
-In the following code snippets, the usage of `MyUriBuilder` and `MyConfig` should be replaced by the module-specific implementations of `AbstractUriBuilder` and `BaseConfig`.
-For example, if you want to use a MapDB database, just replace `MyUriBuilder` by `MapDbUri`, and `MyConfig` by ``MapDbConfig`.
+In the following examples, every calls to `MyUri` and `MyConfig` refer to a module-specific implementation of `UriBuilder` and `Config`.
 
 
 ## Initialize a New Resource
@@ -10,7 +12,7 @@ To ease the integration of NeoEMF (and avoid mistakes), it is recommended to use
 
 ```java
 // Creates a new URI to locate a file-based resource.
-URI uri = MyUriBuilder.builder().fromFile(new File("db_path"));
+URI uri = MyUriBuilder.builder().fromFile(new File("<db_path>"));
 
 // You can also use UriBuilder#fromServer(host, port, model) to locate a distributed resource, if supported.
 //URI uri = MyUriBuilder.builder().fromServer("host", 10000, "model");

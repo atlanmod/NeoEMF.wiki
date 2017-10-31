@@ -1,4 +1,7 @@
-## My persisted model is stored in a Tinkergraph file instead of Neo4j
+F.A.Q.
+======
+
+### My persisted model is stored in a Tinkergraph file instead of Neo4j
 
 NeoEMF Blueprints connector uses the Tinkergraph representation as its default serialization mechanism.
 To enable Neo4j-based storage you need to provide a specific option to the `Resource#save()` method using the dedicated `BlueprintsNeo4jConfig`:
@@ -10,7 +13,7 @@ resource.save(BlueprintsNeo4jConfig.newConfig().asMap());
 Note that this builder can be used to set [Blueprints generic options](Blueprints-Options) as well as [Neo4j specific options](Neo4j-options).
 
 
-## Can I use my existing database in NeoEMF?
+### Can I use my existing database in NeoEMF?
 
 Yes, you can save and load a NeoEMF model in your database by specifying its path in the URI used to create a resource:
 
@@ -25,13 +28,13 @@ Existing non-modeling data (such as your own application data, manually stored i
 Using an existing database with the Blueprints-Neo4j connector will lock the database and reject any new connection.
 This is caused by the embedded Neo4j instance that allows only one connection per database.
 
-## Does NeoEMF support remote Neo4j database?
+### Does NeoEMF support remote Neo4j database?
 
 Not for now, the Blueprints-Neo4j connector uses an embedded Neo4j instance to save models that cannot be accessed and set by the client application.
 Since we received several questions related to this feature we put it on top of our backend integration todo list!
 
 
-## I get an `UnsupportedOperationException` when I save a model
+### I get an `UnsupportedOperationException` when I save a model
 
 NeoEMF is designed to be compatible with existing generated EMF code.
 However, the adapter which is in charge of the transformation from standard EMF objects to NeoEMF objects has not been implemented yet and an `UnsupportedOperationException` is thrown.
@@ -39,7 +42,7 @@ A workaround is to create a new EMF Generator Model using NeoEMF importer and ge
 The adapter implementation will be part of a next release.
 
 
-## I get `NoSuchMethodError` from Guava
+### I get `NoSuchMethodError` from Guava
 
 The current version of NeoEMF relies on Guava 15 to be compatible with HBase.
 If you use a newer version of Guava in your project you may get `NoSuchMethodError`s from NeoEMF or one of its components.

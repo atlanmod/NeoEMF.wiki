@@ -1,3 +1,6 @@
+Related Publications
+====================
+
 We have made several research publications to present our approach and address specific problems (both conceptual and technical) we faced during the development.
 You can find here the list of NeoEMF-related publications and the presented slides when they are available.
 
