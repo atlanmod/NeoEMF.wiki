@@ -28,8 +28,8 @@ To avoid naming conflicts, classes that belong to the `emf.ecore` hierarchy shou
 For instance, access methods for an attribute named `foo` should be:
 
 ```java
-String foo(); 			   // The Getter
-void foo(String str);	 // The Setter
+String foo();          // The Getter
+void foo(String str);  // The Setter
 ```
 
 Access methods from other classes should use standard names.

@@ -46,7 +46,7 @@ You will also need to add the following software site:
 Select and install all items.
 
 
-## Creating a new EMF Project
+## Creating a New EMF Project
 
 Now create a new EMF project by choosing *File → New → Project…* from the main menu.
 The dialog offers a couple of different project types.
@@ -70,17 +70,17 @@ Edit your file to create a simple model specifying a simple graph structure, con
 package graph;
 
 class Graph {
-	val Vertice[*] vertices;
-	val Edge[*] edges;
+  val Vertice[*] vertices;
+  val Edge[*] edges;
 }
 
 class Vertice {
-	attr String label;
+  attr String label;
 }
 
 class Edge {
-	ref Vertice from;
-	ref Vertice to;
+  ref Vertice from;
+  ref Vertice to;
 }
 ```
 
@@ -127,7 +127,7 @@ If you are familiar to the EMF generated code, you can browse the generated code
 ![](http://www.neoemf.com/static/img/tutorial/AfterCodeGeneration.png)
 
 
-## Creating a new NeoEMF resource
+## Creating a New NeoEMF resource
 
 Once the Ecore model is ready, we can create instances of this model and store them in a NeoEMF persistent resource.
 
@@ -158,16 +158,16 @@ GraphFactory factory = GraphFactory.eINSTANCE;
 Graph graph = factory.createGraph();
 
 for (int i = 0; i < 100; i++) {
-	Vertice v1 = factory.createVertice();
-	v1.setLabel("Vertice " + i + "a");
-	Vertice v2 = factory.createVertice();
-	v2.setLabel("Vertice " + i + "b");
-	Edge e = factory.createEdge();
-	e.setFrom(v1);
-	e.setTo(v2);
-	graph.getEdges().add(e);
-	graph.getVertices().add(v1);
-	graph.getVertices().add(v2);
+  Vertice v1 = factory.createVertice();
+  v1.setLabel("Vertice " + i + "a");
+  Vertice v2 = factory.createVertice();
+  v2.setLabel("Vertice " + i + "b");
+  Edge e = factory.createEdge();
+  e.setFrom(v1);
+  e.setTo(v2);
+  graph.getEdges().add(e);
+  graph.getVertices().add(v1);
+  graph.getVertices().add(v2);
 }
 
 resource.getContents().add(graph);
@@ -183,7 +183,7 @@ resource.load(config.asMap());
 
 Graph graph = (Graph) resource.getContents().get(0);
 for (Edge each : graph.getEdges()) {
-	System.out.println(each.getFrom().getLabel() + "--->" + each.getTo().getLabel());
+  System.out.println(each.getFrom().getLabel() + "--->" + each.getTo().getLabel());
 }
 
 resource.unload();
