@@ -12,7 +12,7 @@
     *   [[Naming Conventions | Naming-Conventions]]
     *   [[Reserved URI Schemes | Reserved-URI-Schemes]]
     *   [[Create A New Module | Create-A-New-Module]]
-    *   [[Code Generation | Code-generation]]
+    *   [[Code Generation | Code-Generation-With-Maven]]
 *   [[FAQ | FAQ]]
 *   [[Related Publications | Publications]]
 *   [[Experimental Results | Experimental-Results]]
