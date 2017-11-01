@@ -1,6 +1,3 @@
-Build
-=====
-
 This page details the different steps required to build locally NeoEMF.
 When built and installed in your local maven repository, you can import it in your project using the following maven dependency:
 

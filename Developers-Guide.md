@@ -1,6 +1,3 @@
-Developers Guide
-================
-
 ## Project Organization
 
 ### Maven

@@ -1,6 +1,3 @@
-Create A New Module
-===================
-
 In this tutorial we detail how it is possible to extend NeoEMF with a custom backend implementation.
 
 We define a simple mapping on a database named "Paprika", and we show how it can be integrated in NeoEMF and used by end users.
@@ -476,7 +473,7 @@ It's a simple class that process the URI built with the `PaprikaUri` and the `Pa
 The URI is used to locate the database, while the configuration is used to define the expected behavior of the backend.
 
 As a reminder, the URI scheme is built from the factory's name, so, the name of a `BackendFactory` must be unique.
-See the [reserved schemes](Backend-Schemes) to check that the name of your factory is not already used.
+See the [reserved schemes](Reserved-URI-Schemes) to check that the name of your factory is not already used.
 
 The code below shows a common usage of a `BackendFactory`, with URI/configuration analysis.
 

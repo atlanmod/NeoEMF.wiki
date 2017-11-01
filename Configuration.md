@@ -1,6 +1,3 @@
-Configuration
-=============
-
 NeoEMF allows a fine customization of backends and stores through the standard EMF `Resource#save()` and `Resource#load()` methods.
 
 Since NeoEMF v2.0, the configuration of stores and databases has been merged in a single class: `Config`.

@@ -1,12 +1,9 @@
-Reserved URI Schemes
-====================
-
 NeoEMF relies on EMF's URI schemes to understand which backend to instantiate from a given resource URI.
 This page summarizes the current supported schemes and their corresponding backend.
 
 According to the NeoEMF [code conventions](Naming-Conventions) schemes are defined in dedicated `UriBuilder` subclasses.
 Note that URI schemes also start with the `neo` prefix to avoid name clashes.
-Please follow these guidelines if you want to [create a new module](Create-New-Module).
+Please follow these guidelines if you want to [create a new module](Create-A-New-Module).
 
 **NOTE:**
 URI schemes are automatically processed by the binding engine that associate a URI scheme with the name of its associated `BackendFactory`.

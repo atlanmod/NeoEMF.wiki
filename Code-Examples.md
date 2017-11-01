@@ -1,6 +1,3 @@
-Some Examples
-=============
-
 **NOTE:**
 In the following examples, every calls to `MyUri` and `MyConfig` refer to a module-specific implementation of `UriBuilder` and `Config`.
 

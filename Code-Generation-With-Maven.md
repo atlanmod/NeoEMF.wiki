@@ -1,6 +1,3 @@
-Code Generation with Maven
-==========================
-
 To generate some code from an EMF model, it's possible to use the xText Maven plugin which provides some features, including code generation from an Xcore model.
 
 > Xcore is an extended concrete syntax for Ecore that, in combination with [Xbase](https://www.eclipse.org/Xtext/#xbase), transforms it into a fully fledged programming language with high quality tools reminiscent of the Java Development Tools.

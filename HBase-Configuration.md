@@ -1,6 +1,3 @@
-HBase Configuration
-===================
-
 NeoEMF HBase implementation allows to store and distribute models in a HBase cluster.
 Compared to Blueprints and MapDB implementations that rely on embedded databases that are instantiated by the framework, the HBase implementation requires to access an existing HBase server to store a model.
 We detail here how to setup and start a HBase server locally, and access it through NeoEMF.

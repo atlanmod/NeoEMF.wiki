@@ -1,6 +1,3 @@
-Supported Backends
-==================
-
 NeoEMF is designed to be easily extensible with new backends.
 The current version of the framework embeds three implementations that are optimized for specific modeling operations.
 

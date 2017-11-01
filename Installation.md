@@ -1,6 +1,3 @@
-Installation
-============
-
 This page details the different way to install NeoEMF and use it in your project. Our plugin is bundled as a maven artifact available on [maven central](http://search.maven.org/#search%7Cga%7C1%7Cneoemf) and an Eclipse plugin available on [NeoEMF's update site](https://atlanmod.github.io/NeoEMF/releases/latest/plugin/). If you have any question or issue regarding NeoEMF installation you can [open an issue](https://github.com/atlanmod/NeoEMF/issues) or [send us a mail](neoemf@googlegroups.com).
 
 Once you have succesfully integrated NeoEMF in your project you can browse the documentation of the latest release of the tool [online](https://atlanmod.github.io/NeoEMF/releases/latest/doc/), or check our [tutorials and demonstrations](Get-Started) to get started with the framework.

@@ -1,6 +1,3 @@
-F.A.Q.
-======
-
 ### My persisted model is stored in a Tinkergraph file instead of Neo4j
 
 NeoEMF Blueprints connector uses the Tinkergraph representation as its default serialization mechanism.
