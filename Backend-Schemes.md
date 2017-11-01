@@ -12,12 +12,12 @@ Please follow these guidelines if you want to [create your own backend](Create-Y
 URI schemes are automatically processed by the binding engine that associate a URI scheme with the name of its associated `BackendFactory`.
 In a common use, you should not create your own URI scheme.
 
-Scheme         | Backend                        |
----            | ---                            |
-neo-blueprints | Blueprints<sup>[1](#fn1)</sup> |
-neo-mapdb      | MapDB                          |
-neo-berkeleydb | BerkeleyDB                     |
-neo-hbase      | HBase                          |
+| Scheme         | Backend                        |
+| ---            | ---                            |
+| neo-blueprints | Blueprints<sup>[1](#fn1)</sup> |
+| neo-mapdb      | MapDB                          |
+| neo-berkeleydb | BerkeleyDB                     |
+| neo-hbase      | HBase                          |
 
 <sup id="fn1">1</sup>
 TinkerGraph and Neo4j implementations are based on Blueprints and are accessed with the same URI scheme.

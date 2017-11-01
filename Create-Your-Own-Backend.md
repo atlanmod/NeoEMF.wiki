@@ -2,13 +2,11 @@ Create Your Own Module
 ======================
 
 In this tutorial we detail how it is possible to extend NeoEMF with a custom backend implementation.
+
 We define a simple mapping on a database named "Paprika", and we show how it can be integrated in NeoEMF and used by end users.
 Of course, all occurences of "Paprika" must be replaced by the name of your backend.
 
 Several modules already exist, you can imitate them if you wish.
-
-**NOTE:**
-This tutorial is regularly updated to provide more details on how to integrate a new backend in NeoEMF.
 
 
 ## 1. Project Creation
@@ -36,12 +34,11 @@ Now you have everything setup to start implementing your own backend connector!
 NeoEMF is designed around a modular architecture based on three main components:
 *   The **core** framework containing the main features of the framework.
     Users typically access NeoEMF through the core API.
-*   The **io** component used to interoperate between multiple modules, and the external world.
-*   The **data** components containing backend related implementations, such as dedicated URI schemes, data mapping strategy, database configuration, etc.
+*   The **io** component used to interoperate between different modules, and the external world.
+*   The **data** components containing backend-related implementations, such as dedicated configuration, data mapping strategy, URI builer, etc.
 
 This architecture allows to have a clear separation between shared code and backend-specific code.
 Supported backends are developped as independent Maven projects that extends `neoemf-data`.
-This module already contains common dependencies, such as the core component, EMF commons and test modules (JUnit5, AssertJ).
 
 To start our new implementation, we create a new folder `paprika` that will contain all the code related to our Paprika-based model mapping.
 Then create a new Maven project using the following command, or your IDE Maven environment:
@@ -67,7 +64,12 @@ Then update the created `pom.xml` file with the following information:
 <name>NeoEMF Data Paprika</name>
 <description>An in-memory backend using Paprika to represent models</description>
 
+<properties>
+  <!-- Ideal to put dependencies versions -->
+</properties>
+
 <dependencies>
+  <!-- Think to use a dependencyManagement section -->
 </dependencies>
 
 <build>
@@ -77,19 +79,13 @@ Then update the created `pom.xml` file with the following information:
       <artifactId>maven-bundle-plugin</artifactId>
       <configuration>
         <instructions>
-          <Bundle-SymbolicName>
-            ${project.groupId}.data.paprika
-          </Bundle-SymbolicName>
+          <Bundle-SymbolicName>${project.groupId}.data.paprika</Bundle-SymbolicName>
           <Export-Package>
             fr.inria.atlanmod.neoemf.data.paprika.*
           </Export-Package>
-          <_exportcontents>
-
-          </_exportcontents>
           <Require-Bundle>
             ${project.groupId}.core
           </Require-Bundle>
-          <Bundle-ActivationPolicy>lazy</Bundle-ActivationPolicy>
         </instructions>
       </configuration>
     </plugin>
@@ -98,15 +94,21 @@ Then update the created `pom.xml` file with the following information:
 [...]
 ```
 
-This `pom.xml` specifies that the `neoemf-data-paprika` project is a sub-project of `neoemf-data`, inheriting all its dependencies.
-All the backend implementations have a similar root `pom` file.
+This `pom.xml` specifies that the `neoemf-data-paprika` project is a sub-project of `neoemf-data`, inheriting all its dependencies, which include:
+-   The core component of NeoEMF
+-   The common component for Atlanmod projects
+-   The JSR-305 implementation, for common annotations
+-   The common component of EMF (for `URI` uses)
+-   JUnit5 and AssertJ for testing
 
-The **build** section of the `pom.xml` file tells Maven to generate an Eclipse bundle, and sets the generated `MANIFEST.MF` information such as the bundle name, the exported packages, and the other bundles that are required to use the generated one.
+All the backend implementations have a similar root `pom.xml` file.
+
+The `build` section of the `pom.xml` file tells Maven to generate an Eclipse bundle, and sets the generated `MANIFEST.MF` information such as the bundle name, the exported packages, and the other bundles that are required to use the generated one.
 
 
 ## 3. A Pinch of Organisation
 
-### File hierarchy
+### File Hierarchy
 
 Every modules respects a simple structure to organize the different classes.
 
@@ -125,13 +127,7 @@ In a package named `fr.inria.atlanmod.neoemf.data.paprika` (or use the base pack
 
 If you need more packages, feel free to add them.
 
-
-### Documentation
-
-Every packages, classes, methods and fields should be properly documented.
-
-The package documentation is located in `main/javadoc`, next to the `main/java` directory, and must only contains `package-info.java` files.
-
+And don't forget to respect the [developers rules](Developers-Guide).
 
 ## 4. Implementation
 
@@ -141,7 +137,7 @@ If a class is missing in your project, but present in the example, don't panic, 
 
 ### 4.1. Identification and Location
 
-Every database used in NeoEMF is associated to a dedicated URI scheme.
+Every databases used in NeoEMF are associated to a dedicated URI scheme.
 This allows the framework to understand from a given resource URI which connector should be used to access the model.
 
 **Example:** If the provided URI is `neo-paprika:/path/to/my/resource/resource.paprika`, the framework parses the scheme `neo-paprika` and associate the provided folder `resource.paprika` to the `PaprikaBackendFactory`.
@@ -157,6 +153,7 @@ The code below shows the class `PaprikaUri` that extends the core class `Abstrac
 The `AbstractUriBuilder` class defines all methods related to `URI` creation, you don't need to re-implement these methods.
 It uses `supportsFile()` and `supportsServer()` to ensure that the created `URI` is supported by the `BackendFactory`.
 
+**IMPORTANT:**
 Each implementation **must** have a static method named `builder()`, used to create a new instance.
 
 ```java
@@ -202,13 +199,16 @@ Because this configuration can be saved in a file, to keep the state of the back
 All required options must be initialized in the constructor.
 
 A `Config` subclass should respects the builder pattern, and each methods have to return the current configuration.
-The `protected` `me()` method can be used: it returns the current configuration in the right type, and avoid class-cast for abstractions/sub-implementations.
+The protected `me()` method can be used: it returns the current configuration in the right type, and avoid a class-cast for abstractions/sub-implementations.
 
 As for `UriBuilder`, a `Config` implementation should be annotated with `@FactoryBinding`.
 It allows to retrieve it from the name of a `BackendFactory` by using reflection.
 
-Note that the data mapping strategy is defined by given the name of the class (see `PaprikaConfig#withDefault()`), this allow to save the mapping in a configuration file and retrieve it in a future execution. We will see later how to process it.
+Note that the data mapping strategy is defined by giving the name of the class (see `PaprikaConfig#withDefault()`), this allow to save the mapping in a configuration file and retrieve it in a future executions. We will see later how to process it.
+All methods related to mapping strategies must be prefixed by `with`.
+If your module will only contain a single mapping, this method can be protected and initialized in the constructor.
 
+**IMPORTANT:**
 Each implementation **must** have a static method named `newConfig()`, used to create a new instance.
 
 ```java
@@ -242,7 +242,7 @@ public class PaprikaConfig extends BaseConfig<PaprikaConfig> {
   @Nonnull
   protected PaprikaConfig withDefault() {
     // Because the mapping is a read-only option, always use `#setMappingWithCheck(***, false)` to avoid conflicts
-    return setMappingWithCheck("fr.inria.atlanmod.neoemf.data.<name>.DefaultPaprikaBackend", false);
+    return setMappingWithCheck("fr.inria.atlanmod.neoemf.data.paprika.DefaultPaprikaBackend", false);
   }
 
   // Add other mappings (withLists, withMaps,...)
@@ -271,9 +271,9 @@ public class PaprikaConfig extends BaseConfig<PaprikaConfig> {
 
 ### 4.3. Data Mapping
 
-Then comes the more interesting part: the data mapping strategies!
+Then comes the more interesting part: the data mapping!
 
-NeoEMF internally translates EMF methods into NeoEMF operations, that are represented as atomic queries, with a differentiation between attributes and references between elements, that use key/value representations instead of complexe objects.
+NeoEMF internally translates EMF methods into NeoEMF operations, represented as atomic queries, with a differentiation between attributes and references between elements, that use key/value representations instead of complexe objects.
 This allow to define a common behavior for all modules, and ease the integration with databases.
 
 
@@ -281,19 +281,19 @@ This allow to define a common behavior for all modules, and ease the integration
 
 When you will create your mapping strategy, you will met several beans:
 
-Class               | Description | Key   | Value |
----                 | ---         | :---: | :---: |
-`Id`                | Represents the identifier of an element, with a 64-bit representation _(`long` or hexadecimal string)_. Used as key for operations on containers and meta-classes, and as value for all operations related to references between elements. | X | X |
-`SingleFeatureBean` | Represents a single-valued feature _(attribute or reference)_ of an element. It's a composed bean, with an `Id`, and the identifier of the feature as an `int`. Used as key for operations on single-valued features, and as value for operations related to containers. | X | X |
-`ManyFeatureBean`   | Represents a multi-valued feature of an element. It's a composed bean similar to `SingleFeatureBean`, with the position of the feature. Always used as key for operations on multi-valued features. | X | |
-`ClassBean`         | Represents a meta-class of an element. It's a composed bean, with the name of the meta-class, and its associated URI. Always used as value for operations on meta-classes. | | X |
+| Class               | Description | Key   | Value |
+| ---                 | ---         | :---: | :---: |
+| `Id`                | Represents the identifier of an element, with a 64-bit representation _(`long` or hexadecimal string)_.<br/>Used as key for operations on containers and meta-classes, and as value for all operations related to references between elements. | X | X |
+| `SingleFeatureBean` | Represents a single-valued feature _(attribute or reference)_ of an element.<br/>It's a composed bean, with an `Id`, and the identifier of the feature as an `int`.<br/>Used as key for operations on single-valued features, and as value for operations related to containers. | X | X |
+| `ManyFeatureBean`   | Represents a multi-valued feature of an element.<br/>It's a composed bean similar to `SingleFeatureBean`, with the position of the feature.<br/>Always used as key for operations on multi-valued features. | X | |
+| `ClassBean`         | Represents a meta-class of an element. It contains some methods to retrieve information about the real instance.<br/>It's a composed bean, with the name of the meta-class, and its associated URI.<br/>Always used as value for operations on meta-classes. | | X |
 
 To manipulate these beans, several classes are provided in the core component:
 -   `**.data.bean.serializer.BeanSerializerFactory`: A factory that creates optimized `Serializer`s for each beans, if you need to use a binary representation of beans
 -   `**.core.IdConverters`: A static class that creates `Converter`s to transform an `Id` into its raw representation (`Id` to `long` for example, and vice-versa)
 
 
-#### Everyone has its Own Responsibility
+#### Everyone Has Its Own Responsibility
 
 The data mapping strategies are used to translate NeoEMF operations into database operations.
 They contain a set of queries to access, store and manipulate a model.
@@ -301,20 +301,23 @@ These operations take the form of atomic methods, such as `valuef`, `valueFor`, 
 
 All these methods are referenced in several interfaces, where each one has its own responsibilities:
 
-Class                 | Responsability                                          | Multiplicity |
----                   | ---                                                     | ---          |
-`ContainerMapper`     | container of elements                                   | one-to-one   |
-`ClassMapper`         | meta-class of elements                                  | many-to-one  |
-`ValueMapper`         | single-valued attributes of elements                    | one-to-one   |
-`ReferenceMapper`     | single-valued references between elements               | one-to-one   |
-`ManyValueMapper`     | multi-valued attributes of elements                     | one-to-many  |
-`ManyReferenceMapper` | multi-valued references between elements                | one-to-many  |
+| Class                 | Responsability                            | Multiplicity |
+| ---                   | ---                                       | ---          |
+| `ContainerMapper`     | container of elements                     | one-to-one   |
+| `ClassMapper`         | meta-class of elements                    | many-to-one  |
+| `ValueMapper`         | single-valued attributes of elements      | one-to-one   |
+| `ReferenceMapper`     | single-valued references between elements | one-to-one   |
+| `ManyValueMapper`     | multi-valued attributes of elements       | one-to-many  |
+| `ManyReferenceMapper` | multi-valued references between elements  | one-to-many  |
 
 To ease the integration, they are regrouped into a single interface: `DataMapper`, implemented by the `Backend` interface that you will use.
 
 NeoEMF allows to use several data mapping strategy for a same component.
 The different mapping strategies don't have to be compatible with each other:
-The mapping strategy is saved in the configuration file next to the database (only for file-based backends), so, the mapping compatibility is ensured accross several uses: the user will not be able to use a mapping different from the one previously defined.
+The mapping strategy is saved in the configuration file next to the database (only for file-based backends), so, the mapping compatibility is ensured accross several executions: the user will not be able to use a mapping different from the one previously defined.
+
+**NOTE:** The values used with `ValueMapper` and `ManyValueMapper` are only primitives (`int`, `String`, `boolean`,...). Complex objects are converted before any call to these classes.
+The only exception concerns arrays and lists if you want to use a predefined mapping strategy (see next section). Make sure your database supports them before using them.
 
 
 #### Common Mapping Strategies
@@ -323,21 +326,22 @@ Some common data mapping strategies can be used to simplify your development, bu
 
 The first set corresponds to references redirection, where they are processed as values after a conversion to/from the desired type (`Id` ↔ `<T>`) with a `Converter`.
 This is useful if you don't plan to use a different mapping for attributes and references.
+The `IdConverters` class in the core component might be useful in this case.
 
-Class                      | Description | Redirection
----                        | ---         | ---
-`ReferenceAs<T>`           | Redirects all calls related to single-valued references | `ReferenceMapper` → `ValueMapper`
-`ManyReferenceAs<T>`       | Similar to `ReferenceAs<T>`, but with multi-valued references | `ManyReferenceMapper` → `ManyValueMapper`
-`AllReferenceAs<T>`        | A combination of `ReferenceAs<T>` and `ManyReferenceAs<T>` | --
-`ManyReferenceMergedAs<T>` | Merges a set of multi-valued references into a single entity, then processes the result as a single-valued attribute. For example, you can use a string representation of a `List<Id>` | `ManyReferenceMapper` → `ValueMapper`
+| Class                      | Description | Redirection |
+| ---                        | ---         | ---         |
+| `ReferenceAs<T>`           | Redirects all calls related to single-valued references | `ReferenceMapper` → `ValueMapper` |
+| `ManyReferenceAs<T>`       | Similar to `ReferenceAs<T>`, but with multi-valued references | `ManyReferenceMapper` → `ManyValueMapper` |
+| `AllReferenceAs<T>`        | A combination of `ReferenceAs<T>` and `ManyReferenceAs<T>` | -- |
+| `ManyReferenceMergedAs<T>` | Merges a set of multi-valued references into a single entity of type `<T>`, then processes the result as a single-valued attribute.<br/>For example, you can use a string representation of a `List<Id>` | `ManyReferenceMapper` → `ValueMapper` |
 
 The second set corresponds to multi-valued attributes redirection.
 
-Class                  | Description
----                    | ---
-`ManyValueWithIndices` | Each multi-valued attribute is processed separately. It's a shortcut method that use `valueOf()` and a variant of `valueFor()` directly to manipulate the database, and avoid implementating `addValue()`, `removeValue()`, etc.
-`ManyValueWithArrays`  | Groups a set of multi-valued attributes into an array, then processes the result as a single-valued attribute. The position of a multi-valued feature is defined by its position in the array.
-`ManyValueWithLists`   | Similar to `ManyValueWithArrays`, but using `List` instead of arrays.
+| Class                  | Description |
+| ---                    | ---         |
+| `ManyValueWithIndices` | Each multi-valued attribute is processed separately.<br/>It's a shortcut method that use `valueOf()` and a variant of `valueFor()` directly to manipulate the database, and avoid implementating `addValue()`, `removeValue()`, etc. |
+| `ManyValueWithArrays`  | Groups a set of multi-valued attributes into an array, then processes the result as a single-valued attribute.<br/>The position of a multi-valued feature is defined by its position in the array. |
+| `ManyValueWithLists`   | Similar to `ManyValueWithArrays`, but using `List` instead of arrays. |
 
 Their behavior is not definitive, and can be re-implemented to fit your ideal.
 They are provided as interfaces, and can be combined with others, if they don't conflict (using both `ManyValueWithLists` and `ManyValueWithArrays` together will never be a good idea).
@@ -367,7 +371,7 @@ public interface PaprikaBackend extends Backend {
 
 Then, creates the base class of your module.
 
-Its goal is to provide a base for all data mapping strategies, so it should contains methods for database initialization and native operations.
+Its goal is to provide a base for all data mapping strategies related to your module, so it should contains methods for database initialization and native operations.
 It can also contains methods common for all your mapping, such as `save()`, `close()`, `copyTo()`, or the mapping of containers and meta-classes.
 
 ```java
@@ -378,7 +382,7 @@ abstract class AbstractPaprikaBackend extends AbstractBackend implements Paprika
      * Constructs a new {@code AbstractPaprikaBackend}.
      */
     protected AbstractPaprikaBackend() {
-      // Initialize this backend and the database
+      // Initialize the database
     }
 
     @Override
@@ -427,34 +431,34 @@ class DefaultPaprikaBackend extends AbstractPaprikaBackend implements ManyValueW
 }
 ```
 
-
-#### Some help
+#### Some Help
 
 To ease your development, you can find utility classes and methods in the `fr.inria.atlanmod.commons` module:
--   Some pre-conditions, based on [Guava][guava-home]
+-   Some preconditions, based on [Guava][guava-home]
 -   An asynchronous logger
--   An efficient in-memory cache, on top of [Caffeine][caffeine-home]
+-   An efficient in-memory cache, on top of a [Caffeine][caffeine-home] cache
 -   Some lazy objects that loads on-demand their value
--   Efficient hashers, on top of [ZAH][zah-home]; including Murmur3, xxHash, cityHash or farmHash algorithms
+-   Efficient hashers, on top of [Zero Allocation Hashing][zah-home]; including Murmur3, xxHash, cityHash or farmHash algorithms
 -   Several methods related to concurrency, collections, arrays, stream, primitives, etc.
 
 
 ### 4.4. One Factory to Create Them All
 
-All backends of a same module are created in a single place: the `BackendFactory`.
+All backends of a same module are created in a single place: the `BackendFactory`. It's the core of a module.
 
-It's a simple class that process the URI built with the `PaprikaUri`, and the `PaprikaConfig` given in parameters when using `Resource#load()` or `Resource#save()`.
+It's a simple class that process the URI built with the `PaprikaUri` and the `PaprikaConfig` -- given in parameters when using `Resource#load()` or `Resource#save()` -- in order to create a `PaprikaBackend`.
 The URI is used to locate the database, while the configuration is used to define the expected behavior of the backend.
 
-As a reminder, the URI scheme is built from the factory's name, so, the name of a `BackendFactory` must be unique. See the [reserved schemes](Backend-Schemes) to check that the name of your factory is not already used.
+As a reminder, the URI scheme is built from the factory's name, so, the name of a `BackendFactory` must be unique.
+See the [reserved schemes](Backend-Schemes) to check that the name of your factory is not already used.
 
 The code below shows a common usage of a `BackendFactory`, with URI/configuration analysis.
 
-To create the `Backend` instances, we use reflection: the mapping is defined and stored in the configuration with the fully-qualified name of the `Backend` subclass.
-To instantiated it, you have to use the `createMapper()` method.
-The first argument corresponds to the mapping defined in the `PaprikaConfig`, and the nexts corresponds to the constructor parameters of the class, wrapped in a `ConfigValue` object.
+To create the `Backend` instances, we use reflection: the mapping is defined and stored in the configuration as the fully-qualified name of the `Backend` class.
+To instantiated it, you have to use the `createMapper()` method: The first argument corresponds to the mapping defined in the `PaprikaConfig`, and the nexts corresponds to the constructor parameters of the class, wrapped in a `ConfigValue` object.
 These depend on your implementation.
 
+**IMPORTANT:**
 Each implementation **must** have a static method named `getInstance()`, used to create a new instance.
 
 ```java
@@ -513,7 +517,7 @@ public final class PaprikaBackendFactory extends AbstractBackendFactory {
       // [...]
 
       // Create the mapping on top of the created database with its arguments
-      // `Arg1Class` corresponds to the class defined in the constructor, not the real class of `arg1`
+      // NOTE: `Arg1Class` corresponds to the class defined in the constructor, not the real class of `arg1`
       backend = createMapper(mapping, new ConfigValue<>(arg1, Arg1Class.class), ...);
 
       // Save the configuration to ensure the compatibility in future executions
@@ -636,9 +640,9 @@ If you have to create some tests that don't inherit from an existing one, use `A
 You can also inherit from `AbstractUnitTest` if you need a `Context`, or `AbstractFileBasedTest` if you need a temporary file.
 
 Most test-cases don't require any additional test, but don't hesitate to add some if you wish.
+If you want to disable an inherited test, simply override it and annotate it with `@Disabled` with thre reason.
 
 The following test-case ensure the creation of a URI with your `UriBuilder`.
-Add methods to ensure that a creation fails with a server-based URI if your backend does not support them (or others).
 
 ```java
 @ParametersAreNonnullByDefault
@@ -664,12 +668,14 @@ class PaprikaBackendFactoryTest extends AbstractBackendFactoryTest {
     return PaprikaContext.getDefault();
   }
 
-  // Add tests for each different data mapping strategy
-  // [...]
-
-  @Test
-  public void testCreateDefaultBackend() throws IOException {
-    // Test the creation of the default backend of your module
+  @Nonnull
+  @Override
+  protected Stream<Arguments> allMappings() {
+    return Stream.of(
+      Arguments.of(PaprikaConfig.newConfig(), DefaultPaprikaBackend.class)
+      // Add all other backends of your module with their corresponding configuration
+      // [...]
+    );
   }
 }
 ```
@@ -700,7 +706,7 @@ Defines the dependencies in the `neoemf-tests` module, by including your module,
 
 ```xml
 <dependencies>
-  // [...]
+  <!-- [...] -->
 
   <dependency>
     <groupId>fr.inria.atlanmod.neoemf</groupId>
@@ -716,7 +722,7 @@ Defines the dependencies in the `neoemf-tests` module, by including your module,
     <scope>test</scope>
   </dependency>
 
-  // [...]
+  <!-- [...] -->
 </dependencies>
 ```
 

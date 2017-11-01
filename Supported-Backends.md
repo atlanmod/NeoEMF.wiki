@@ -30,15 +30,15 @@ NeoEMF currently supports three different backends:
 
 The table below summarizes the versions of each backend that are currently supported by NeoEMF.
 
-Backend                            | Version |
----                                | ---     |
-ChronicleMap *(default in-memory)* | 3.14.1  |
-Blueprints                         | 2.6.0   |
-Neo4j<sup>[1](#fn1)</sup>          | 2.1.8   |
-MapDB                              | 3.0.5   |
-BerkeleyDB                         | 5.0.73  |
-HBase                              | 1.3.1   |
-Hadoop<sup>[2](#fn2)</sup>         | 2.8.2   |
+| Backend                            | Version |
+| ---                                | ---     |
+| ChronicleMap *(default in-memory)* | 3.14.1  |
+| Blueprints                         | 2.6.0   |
+| Neo4j<sup>[1](#fn1)</sup>          | 2.1.8   |
+| MapDB                              | 3.0.5   |
+| BerkeleyDB                         | 5.0.73  |
+| HBase                              | 1.3.1   |
+| Hadoop<sup>[2](#fn2)</sup>         | 2.8.2   |
 
 <sup id="fn1">1</sup>
 Neo4j is supported through the Blueprints interface.
