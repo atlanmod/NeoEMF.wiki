@@ -230,6 +230,9 @@ Note that the data mapping strategy is defined by giving the name of the class (
 All methods related to mapping strategies must be prefixed by `with`.
 If your module will only contain a single mapping, this method can be protected and initialized in the constructor.
 
+**Tip:**
+You can use the `createKey()` method to create and assemble a composed key.
+
 **IMPORTANT:**
 Each implementation **must** have a static method named `newConfig()`, used to create a new instance.
 
@@ -478,7 +481,7 @@ See the [reserved schemes](Backend-Schemes) to check that the name of your facto
 The code below shows a common usage of a `BackendFactory`, with URI/configuration analysis.
 
 To create the `Backend` instances, we use reflection: the mapping is defined and stored in the configuration as the fully-qualified name of the `Backend` class.
-To instantiated it, you have to use the `createMapper()` method: The first argument corresponds to the mapping defined in the `PaprikaConfig`, and the nexts corresponds to the constructor parameters of the class, wrapped in a `ConfigValue` object.
+To instantiated it, you have to use the `createMapper()` method: The argument correspond to the mapping defined in the `PaprikaConfig`, and the constructor parameters.
 These depend on your implementation.
 
 **IMPORTANT:**
@@ -540,8 +543,7 @@ public final class PaprikaBackendFactory extends AbstractBackendFactory {
       // [...]
 
       // Create the mapping on top of the created database with its arguments
-      // NOTE: `Arg1Class` corresponds to the class defined in the constructor, not the real class of `arg1`
-      backend = createMapper(mapping, new ConfigValue<>(arg1, Arg1Class.class), ...);
+      backend = createMapper(mapping, arg1, arg2,...);
 
       // Save the configuration to ensure the compatibility in future executions
       // It is also used when loading a resource from EMF
