@@ -379,15 +379,15 @@ For now, it only contains some methods to define the nature of your backend, but
 @ParametersAreNonnullByDefault
 public interface PaprikaBackend extends Backend {
 
-    @Override
-    default boolean isPersistent() {
-        // Is your backend persistent ?
-    }
+  @Override
+  default boolean isPersistent() {
+    // Is your backend persistent ?
+  }
 
-    @Override
-    default boolean isDistributed() {
-        // Is your backend distributed ?
-    }
+  @Override
+  default boolean isDistributed() {
+    // Is your backend distributed ?
+  }
 }
 ```
 
@@ -400,36 +400,36 @@ It can also contains methods common for all your mapping, such as `save()`, `clo
 @ParametersAreNonnullByDefault
 abstract class AbstractPaprikaBackend extends AbstractBackend implements PaprikaBackend, AllReferenceAs<Long> {
 
-    /**
-     * Constructs a new {@code AbstractPaprikaBackend}.
-     */
-    protected AbstractPaprikaBackend() {
-      // Initialize the database
-    }
+  /**
+   * Constructs a new {@code AbstractPaprikaBackend}.
+   */
+  protected AbstractPaprikaBackend() {
+    // Initialize the database
+  }
 
-    @Override
-    public void save() {
-        // Save the last modifications
-    }
+  @Override
+  public void save() {
+    // Save the last modifications
+  }
 
-    @Override
-    protected void innerClose() {
-        // Cleanly close the database and release all associated resources
-    }
+  @Override
+  protected void innerClose() {
+    // Cleanly close the database and release all associated resources
+  }
 
-    @Override
-    protected void innerCopyTo(DataMapper target) {
-      // This method is called only when `this.getClass() == target.getClass()`
-      AbstractPaprikaBackend to = AbstractPaprikaBackend.class.cast(target);
+  @Override
+  protected void innerCopyTo(DataMapper target) {
+    // This method is called only when `this.getClass() == target.getClass()`
+    AbstractPaprikaBackend to = AbstractPaprikaBackend.class.cast(target);
 
-      // Copy the database of this backend to the database of the target
-    }
+    // Copy the database of this backend to the database of the target
+  }
 
-    @Nonnull
-    @Override
-    public Converter<Id, Long> referenceConverter() {
-        return IdConverters.withLong();
-    }
+  @Nonnull
+  @Override
+  public Converter<Id, Long> referenceConverter() {
+    return IdConverters.withLong();
+  }
 }
 ```
 
@@ -715,11 +715,11 @@ You have to create as many classes as there are backends in your module.
 @ParametersAreNonnullByDefault
 class DefaultPaprikaBackendTest extends AbstractDataMapperTest {
 
-    @Nonnull
-    @Override
-    protected Context context() {
-        return PaprikaContext.getDefault();
-    }
+  @Nonnull
+  @Override
+  protected Context context() {
+    return PaprikaContext.getDefault();
+  }
 }
 ```
 
