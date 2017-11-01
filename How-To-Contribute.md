@@ -19,7 +19,7 @@ You can alternatively contact us directly through our mailing list [neoemf@googl
 
 ## Contribute to the Code
 
-You have [created your own backend implementation](Create-Your-Own-Backend) or a new fancy feature that should be integrated in NeoEMF?
+You have [created your own backend implementation](Create-New-Module) or a new fancy feature that should be integrated in NeoEMF?
 You can [submit it in a pull request](https://github.com/atlanmod/NeoEMF/pulls)!
 In order to facilitate related discussions and speed-up the merge of your pull request make sure to observe the following rules:
 *   Create **one pull request per feature**: it is way easier for us to integrate relatively small pull requests containing a single feature.

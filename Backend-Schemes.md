@@ -6,7 +6,7 @@ This page summarizes the current supported schemes and their corresponding backe
 
 According to the NeoEMF [code conventions](Naming-Conventions) schemes are defined in dedicated `UriBuilder` subclasses.
 Note that URI schemes also start with the `neo` prefix to avoid name clashes.
-Please follow these guidelines if you want to [create your own backend](Create-Your-Own-Backend).
+Please follow these guidelines if you want to [create a new module](Create-New-Module).
 
 **NOTE:**
 URI schemes are automatically processed by the binding engine that associate a URI scheme with the name of its associated `BackendFactory`.
@@ -14,6 +14,7 @@ In a common use, you should not create your own URI scheme.
 
 | Scheme         | Backend                        |
 | ---            | ---                            |
+| neo-im         | Default in-memory database     |
 | neo-blueprints | Blueprints<sup>[1](#fn1)</sup> |
 | neo-mapdb      | MapDB                          |
 | neo-berkeleydb | BerkeleyDB                     |

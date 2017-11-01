@@ -1,5 +1,5 @@
-Create Your Own Module
-======================
+Create A New Module
+===================
 
 In this tutorial we detail how it is possible to extend NeoEMF with a custom backend implementation.
 
@@ -7,6 +7,30 @@ We define a simple mapping on a database named "Paprika", and we show how it can
 Of course, all occurences of "Paprika" must be replaced by the name of your backend.
 
 Several modules already exist, you can imitate them if you wish.
+
+**Summary**
+> 1.  [Project Creation](#Project-Creation)
+> 1.  [A Little Touch of Maven](#A-Little-Touch-of-Maven)
+> 1.  [A Pinch of Organisation](#A-Pinch-of-Organisation)
+> 1.  [Implementation](#Implementation)
+>     1.  [Identification and Location](#Identification-and-Location)
+>     1.  [Configuration](#Configuration)
+>     1.  [Data Mapping](#Data-Mapping)
+>         *   [Overused Beans](#Overused-Beans)
+>         *   [Everyone Has Its Own Responsibility](#Everyone-Has-Its-Own-Responsibility)
+>         *   [Common Mapping Strategies](#Common-Mapping-Strategies)
+>         *   [Your Mapping Strategy](#Your-Mapping-Strategy)
+>         *   [Some Help](#Some-Help)
+>     1.  [One Factory to Create Them All](#One-Factory-to-Create-Them-All)
+> 1.  [Hello World!](#Hello-World!)
+> 1.  [Integration](#Integration)
+>     1.  [In Tests](#In-Tests)
+>         *   [Test Context](#Test-Context)
+>         *   [Unit Tests](#Unit-Tests)
+>         *   [Integration Tests](#Integration-Tests)
+>     1.  [In Eclipse Plugin](#In-Eclipse-Plugin)
+>     1.  [In Benchmarks](#In-Benchmarks)
+> 1.  [Pull request!](#Pull-Request!)
 
 
 ## 1. Project Creation
@@ -107,8 +131,6 @@ The `build` section of the `pom.xml` file tells Maven to generate an Eclipse bun
 
 
 ## 3. A Pinch of Organisation
-
-### File Hierarchy
 
 Every modules respects a simple structure to organize the different classes.
 
@@ -431,6 +453,7 @@ class DefaultPaprikaBackend extends AbstractPaprikaBackend implements ManyValueW
 }
 ```
 
+
 #### Some Help
 
 To ease your development, you can find utility classes and methods in the `fr.inria.atlanmod.commons` module:
@@ -573,12 +596,14 @@ resource.unload();
 ```
 
 
-## 6. Include your Module in Tests
+## 6. Integration
+
+### In Tests
 
 NeoEMF comes with a set of unit tests and integration tests used to ensure the correct behavior of a backend with or without EMF.
 
 
-### Test Context
+#### Test Context
 
 All tests are based in a `Context`, which is a simple class that defines the behavior of your module.
 
@@ -631,7 +656,8 @@ public abstract class PaprikaContext extends AbstractContext {
 }
 ```
 
-### Unit Tests
+
+#### Unit Tests
 
 Then create the following unit tests, by extending the existing ones.
 
@@ -698,7 +724,8 @@ class DefaultPaprikaBackendTest extends AbstractDataMapperTest {
 }
 ```
 
-### Integration Tests
+
+#### Integration Tests
 
 Finally, the ultimate step. You need to include your module in integration tests, based on EMF resources.
 
@@ -731,7 +758,7 @@ Then, simply add all `PaprikaContext` implementations in the `fr.inria.atlanmod.
 That's all, your module is ready. Congratulations!
 
 
-## 7. Include your Module in Eclipse Plugin
+### In Eclipse Plugin
 
 For now, skip this part.
 You can use the following tips if you're brave, and imitate the existing modules.
@@ -752,7 +779,7 @@ All following paths are based on the `plugins/eclipse` directory:
 -   Update examples
 
 
-## 8. Include your Module in Benchmarks
+### In Benchmarks
 
 For now, skip this part.
 You can use the following tips if you're brave, and imitate the existing modules.
@@ -764,7 +791,7 @@ _**-- TODO**_
 -   Update `fr.inria.atlanmod.neoemf.benchmarks.runner.state.RunnerState#ADAPTERS` with your module
 
 
-## 8. Pull request!
+## 8. Pull Request!
 
 Once your new implementation is ready and tested you can submit it in a pull request to push it in the next release of the tool!
 Integrating new backends to NeoEMF is designed to be easy, and the pushed code will benefit of the future release improvements.
