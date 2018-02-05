@@ -7,7 +7,7 @@ NeoEMF currently supports these different backends:
     This backend has been designed to provide fast access to atomic operations, such as accessing a single element/attribute and navigating a single reference.
     This implementation is optimized for EMF API-based accesses which typically generates this kind of atomic and fragmented queries calls on the model.
 
-    **WARNING:** Can be very slow on Windows (see [jankotek/mapdb#789](jankotek/mapdb#789) for more information)
+    **WARNING:** Can be very slow on Windows (see [jankotek/mapdb#789](https://github.com/jankotek/mapdb/issues/789) for more information)
 
 -   **BerkeleyDB**: relies on [BerkeleyDB][berkeleydb-home] on-disk maps to store model elements.
     Very similar to MapDB.
