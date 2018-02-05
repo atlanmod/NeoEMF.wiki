@@ -25,3 +25,5 @@ You can find here the list of NeoEMF-related publications and the presented slid
     ([article](http://ceur-ws.org/Vol-1725/demo1.pdf),
     [slides](http://www.slideshare.net/g__daniel/slide-neoemf),
     [blog post](http://modeling-languages.com/neoemf-nosql-database-model-persistence/))
+
+-   **NeoEMF: a Multi-Database Model Persistence Framework for Very Large Models**, G. Daniel, G. Sunyé, A. Benelallam, M. Tisi, Y. Vernageau, A. Gómez Llana, and J. Cabot. In SCP - Special Issue on MoDELS'16, 2017 ([article](https://hal.archives-ouvertes.fr/hal-01589588/document))
