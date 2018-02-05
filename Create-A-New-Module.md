@@ -176,7 +176,7 @@ It uses `supportsFile()` and `supportsServer()` to ensure that the created `URI`
 Each implementation **must** have a static method named `builder()`, used to create a new instance.
 
 ```java
-@FactoryBinding(PaprikaBackendFactory.class)
+@FactoryBinding(factory = PaprikaBackendFactory.class)
 @ParametersAreNonnullByDefault
 public class PaprikaUri extends AbstractUriBuilder {
 
@@ -234,7 +234,7 @@ You can use the `createKey()` method to create and assemble a composed key.
 Each implementation **must** have a static method named `newConfig()`, used to create a new instance.
 
 ```java
-@FactoryBinding(PaprikaBackendFactory.class)
+@FactoryBinding(factory = PaprikaBackendFactory.class)
 @ParametersAreNonnullByDefault
 public class PaprikaConfig extends BaseConfig<PaprikaConfig> {
 
@@ -486,7 +486,7 @@ Each implementation **must** have a static method named `getInstance()`, used to
 
 ```java
 @ParametersAreNonnullByDefault
-public final class PaprikaBackendFactory extends AbstractBackendFactory {
+public final class PaprikaBackendFactory extends AbstractBackendFactory<PaprikaConfig> {
 
   /**
    * The literal description of the factory.
@@ -514,43 +514,30 @@ public final class PaprikaBackendFactory extends AbstractBackendFactory {
     return NAME;
   }
 
+  @Nonnull
   @Override
-  public Backend createBackend(URI uri, ImmutableConfig baseConfig) {
-    // The `uri` can be used to locate the database, it corresponds to the `Resource#getUri()`
-    // The `baseConfig` contains all options defined when using `Resource#load()` or `Resource#save()`
+  protected Backend createLocalBackend(Path directory, PaprikaConfig config) {
+    // `directory` and `config` are processed from the parameters used with `Resource#save()` or `#load()`
+    // The `directory` is used to locate the database.
+    // The `baseConfig` contains all defined options
 
-    PaprikaBackend backend;
+    // Retrieve the mapping defined in the configuration
+    String mapping = config.getMapping();
 
-    try {
-      // Converts the `uri` to a file-based path
-      Path baseDirectory = Paths.get(uri.toFileString());
+    // Is the read-only mode has been configured ?
+    boolean isReadOnly = config.isReadOnly();
 
-      // Loads an existing configuration, merge and check conflicts
-      ImmutableConfig mergedConfig = Config.load(baseDirectory)
-        .orElseGet(PaprikaConfig::newConfig)
-        .merge(baseConfig);
+    // Initialize the database
+    // [...]
 
-      // Retrieve the mapping defined in the configuration
-      String mapping = baseConfig.getMapping();
-
-      // Is the read-only mode has been configured ?
-      boolean isReadOnly = mergedConfig.isReadOnly();
-
-      // Initialize the database
-      // [...]
-
-      // Create the mapping on top of the created database with its arguments
-      backend = createMapper(mapping, arg1, arg2,...);
-
-      // Save the configuration to ensure the compatibility in future executions
-      // It is also used when loading a resource from EMF
-      mergedConfig.save(baseDirectory);
-    }
-    catch (Exception e) {
-      throw new InvalidBackendException("Unable to create the Paprika database", e);
-    }
-
-    return backend;
+    // Create the mapping on top of the created database with its arguments
+    return createMapper(mapping, arg1, arg2,...);
+  }
+  
+  @Nonnull
+  @Override
+  protected Backend createRemoteBackend(URL url, PaprikaConfig config) {
+      // You can also create a remote back-end from an URL
   }
 
   /**
@@ -787,7 +774,7 @@ _**-- TODO**_
 
 -   Create a new class `PaprikaAdapter` extending `fr.inria.atlanmod.neoemf.benchmarks.adapter.AbstractNeoAdapter`.
     (Create an inner subclass for each backend)
--   Update `fr.inria.atlanmod.neoemf.benchmarks.runner.state.RunnerState#ADAPTERS` with your module
+-   Update `resources/adapters.properties` with your module
 
 
 ## 8. Pull Request!
