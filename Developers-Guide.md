@@ -18,7 +18,7 @@ Avoid packages named `beans`, `exceptions`, `factories`, or `collections`.
 
 ## Code Conventions
 
-Except for the cases enumerated below, the Java source code should follow Google's Style Guide: <http://google-styleguide.googlecode.com/svn/trunk/javaguide.html>
+Except for the cases enumerated below, the Java source code should follow Google's Style Guide: <https://google.github.io/styleguide/javaguide.html>
 
 ### Method Names
 
