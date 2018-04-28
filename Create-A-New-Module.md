@@ -61,6 +61,26 @@ NeoEMF is designed around a modular architecture based on three main components:
 This architecture allows to have a clear separation between shared code and backend-specific code.
 Supported backends are developped as independent Maven projects that extends `neoemf-data`.
 
+### 2.1 Create the module with Maven artifact
+We recently created a Maven archetype that allow you to create a new module without all the following steps. The structure will be created automatically.
+
+**WARNING:** The archetype is not deployed yet under Maven Central, but you can use it after a `mvn install -f archetype`.
+
+Go to the `neoemf-data` directory, and use the following command in a shell:
+
+```bash
+mvn archetype:generate -DarchetypeArtifactId="neoemf-archetype-extension" \ 
+  -DarchetypeGroupId="fr.inria.atlanmod.neoemf.archetypes" \
+  -DarchetypeVersion="1.0.3-SNAPSHOT"
+  -DgroupId="fr.inria.atlanmod.neoemf"
+  -DartifactId="neoemf-data-paprika"
+  -Dversion="1.0.3-SNAPSHOT"
+  -Dpackage="fr.inria.atlanmod.neoemf.data.paprika"
+  -DdatabaseName="Paprika"
+```
+Where `databaseName` corresponds to the prefix of all generated classes.
+
+### 2.2 Create the module manually
 To start our new implementation, we create a new folder `paprika` that will contain all the code related to our Paprika-based model mapping.
 Then create a new Maven project using the following command, or your IDE Maven environment:
 
@@ -172,29 +192,10 @@ The code below shows the class `PaprikaUri` that extends the core class `Abstrac
 The `AbstractUriBuilder` class defines all methods related to `URI` creation, you don't need to re-implement these methods.
 It uses `supportsFile()` and `supportsServer()` to ensure that the created `URI` is supported by the `BackendFactory`.
 
-**IMPORTANT:**
-Each implementation **must** have a static method named `builder()`, used to create a new instance.
-
 ```java
 @FactoryBinding(factory = PaprikaBackendFactory.class)
 @ParametersAreNonnullByDefault
 public class PaprikaUri extends AbstractUriBuilder {
-
-  /**
-   * Constructs a new {@code PaprikaUri}.
-   */
-  protected PaprikaUri() {
-  }
-
-  /**
-   * Creates a new {@link UriBuilder} with the pre-configured scheme.
-   *
-   * @return a new builder
-   */
-  @Nonnull
-  public static UriBuilder builder() {
-    return new PaprikaUri();
-  }
 
   @Override
   protected boolean supportsFile() {
@@ -230,9 +231,6 @@ If your module will only contain a single mapping, this method can be protected 
 **Tip:**
 You can use the `createKey()` method to create and assemble a composed key.
 
-**IMPORTANT:**
-Each implementation **must** have a static method named `newConfig()`, used to create a new instance.
-
 ```java
 @FactoryBinding(factory = PaprikaBackendFactory.class)
 @ParametersAreNonnullByDefault
@@ -241,19 +239,9 @@ public class PaprikaConfig extends BaseConfig<PaprikaConfig> {
   /**
    * Constructs a new {@code PaprikaConfig}.
    */
-  protected PaprikaConfig() {
+  public PaprikaConfig() {
     // Initialize the default values of this configuration
     withDefault();
-  }
-
-  /**
-   * Constructs a new {@code PaprikaConfig} instance with default settings.
-   *
-   * @return a new configuration
-   */
-  @Nonnull
-  public static PaprikaConfig newConfig() {
-    return new PaprikaConfig();
   }
 
   /**
@@ -408,17 +396,17 @@ abstract class AbstractPaprikaBackend extends AbstractBackend implements Paprika
   }
 
   @Override
-  public void save() {
+  protected void internalSave() throws IOException {
     // Save the last modifications
   }
 
   @Override
-  protected void innerClose() {
+  protected void internalClose() throws IOException {
     // Cleanly close the database and release all associated resources
   }
 
   @Override
-  protected void innerCopyTo(DataMapper target) {
+  protected void internalCopyTo(DataMapper target) {
     // This method is called only when `this.getClass() == target.getClass()`
     AbstractPaprikaBackend to = AbstractPaprikaBackend.class.cast(target);
 
@@ -481,9 +469,6 @@ To create the `Backend` instances, we use reflection: the mapping is defined and
 To instantiated it, you have to use the `createMapper()` method: The argument correspond to the mapping defined in the `PaprikaConfig`, and the constructor parameters.
 These depend on your implementation.
 
-**IMPORTANT:**
-Each implementation **must** have a static method named `getInstance()`, used to create a new instance.
-
 ```java
 @ParametersAreNonnullByDefault
 public final class PaprikaBackendFactory extends AbstractBackendFactory<PaprikaConfig> {
@@ -493,22 +478,7 @@ public final class PaprikaBackendFactory extends AbstractBackendFactory<PaprikaC
    */
   public static final String NAME = "paprika";
 
-  /**
-   * Constructs a new {@code PaprikaBackendFactory}.
-   */
-  protected PaprikaBackendFactory() {
-  }
-
-  /**
-   * Returns the instance of this class.
-   *
-   * @return the instance of this class
-   */
   @Nonnull
-  public static BackendFactory getInstance() {
-    return Holder.INSTANCE;
-  }
-
   @Override
   public String name() {
     return NAME;
@@ -539,18 +509,6 @@ public final class PaprikaBackendFactory extends AbstractBackendFactory<PaprikaC
   protected Backend createRemoteBackend(URL url, PaprikaConfig config) {
       // You can also create a remote back-end from an URL
   }
-
-  /**
-   * The initialization-on-demand holder of the singleton of this class.
-   */
-  @Static
-  private static final class Holder {
-
-    /**
-     * The instance of the outer class.
-     */
-    static final BackendFactory INSTANCE = new PaprikaBackendFactory();
-  }
 }
 ```
 
@@ -564,8 +522,8 @@ We create a new default `PaprikaConfig`, without any additional parameter, then 
 You can then test your implementation by adding elements, save, load, traverse a resource, or whatever you want.
 
 ```java
-ImmutableConfig config = PaprikaConfig.newConfig();
-URI uri = PaprikaUri.builder().fromFile(***);
+ImmutableConfig config = new PaprikaConfig();
+URI uri = new PaprikaUri().fromFile(***);
 
 ResourceSet resourceSet = new ResourceSetImpl();
 Resource resource = resourceSet.createResource(uri);
@@ -615,7 +573,7 @@ public abstract class PaprikaContext extends AbstractContext {
       @Nonnull
       @Override
       public Config config() {
-        return PaprikaConfig.newConfig();
+        return new PaprikaConfig();
       }
     };
   }
@@ -634,7 +592,7 @@ public abstract class PaprikaContext extends AbstractContext {
   @Nonnull
   @Override
   public BackendFactory factory() {
-    return PaprikaBackendFactory.getInstance();
+    return new PaprikaBackendFactory();
   }
 
   // Re-implement default methods if necessary
@@ -684,7 +642,7 @@ class PaprikaBackendFactoryTest extends AbstractBackendFactoryTest {
   @Override
   protected Stream<Arguments> allMappings() {
     return Stream.of(
-      Arguments.of(PaprikaConfig.newConfig(), DefaultPaprikaBackend.class)
+      Arguments.of(new PaprikaConfig(), DefaultPaprikaBackend.class)
       // Add all other backends of your module with their corresponding configuration
       // [...]
     );
