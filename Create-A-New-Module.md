@@ -71,11 +71,11 @@ Go to the `neoemf-data` directory, and use the following command in a shell:
 ```bash
 mvn archetype:generate -DarchetypeArtifactId="neoemf-archetype-extension" \ 
   -DarchetypeGroupId="fr.inria.atlanmod.neoemf.archetypes" \
-  -DarchetypeVersion="1.0.3-SNAPSHOT"
-  -DgroupId="fr.inria.atlanmod.neoemf"
-  -DartifactId="neoemf-data-paprika"
-  -Dversion="1.0.3-SNAPSHOT"
-  -Dpackage="fr.inria.atlanmod.neoemf.data.paprika"
+  -DarchetypeVersion="1.0.3-SNAPSHOT" \
+  -DgroupId="fr.inria.atlanmod.neoemf" \
+  -DartifactId="neoemf-data-paprika" \
+  -Dversion="1.0.3-SNAPSHOT" \
+  -Dpackage="fr.inria.atlanmod.neoemf.data.paprika" \
   -DdatabaseName="Paprika"
 ```
 Where `databaseName` corresponds to the prefix of all generated classes.
