@@ -19,8 +19,9 @@ Several modules already exist, you can imitate them if you wish.
 >         *   [Your Mapping Strategy](#your-mapping-strategy)
 >         *   [Some Help](#some-help)
 >     1.  [One Factory to Create Them All](#44-one-factory-to-create-them-all)
-> 1.  [Hello World!](#5-hello-world)
-> 1.  [Integration](#6-integration)
+> 1.  [Services](#5-services)
+> 1.  [Hello World!](#6-hello-world)
+> 1.  [Integration](#7-integration)
 >     1.  [In Tests](#in-tests)
 >         *   [Test Context](#test-context)
 >         *   [Unit Tests](#unit-tests)
@@ -122,6 +123,7 @@ Then update the created `pom.xml` file with the following information:
         <instructions>
           <Bundle-SymbolicName>${project.groupId}.data.paprika</Bundle-SymbolicName>
           <Export-Package>
+            !fr.inria.atlanmod.neoemf.data.paprika.*.internal.*,
             fr.inria.atlanmod.neoemf.data.paprika.*
           </Export-Package>
           <Require-Bundle>
@@ -158,7 +160,7 @@ In a package named `fr.inria.atlanmod.neoemf.data.paprika` (or use the base pack
 +-- config
 |   |-- PaprikaConfig.java
 +-- util
-|   |-- PaprikaUri.java
+|   |-- PaprikaUriFactory.java
 +-- PaprikaBackend.java
 +-- PaprikaBackendFactory.java
 +-- DefaultPaprikaBackend.java
@@ -184,27 +186,23 @@ This allows the framework to understand from a given resource URI which connecto
 The URI scheme is automatically created according to the name of the `BackendFactory` identified by the `@FactoryBinding` annotation.
 By default, URI schemes are prefixed by `neo-` to avoid clashes, followed by the `BackendFactory#name()`.
 
-The `@FactoryBinding` annotation is mandatory: it is used to bind a `UriBuilder` to a `BackendFactory`.
+The `@FactoryBinding` annotation is mandatory: it is used to bind a `UriFactory` to a `BackendFactory`.
 This is used by the binding engine to retrieve a `BackendFactory` from a URI scheme, and vice-versa.
 
-The code below shows the class `PaprikaUri` that extends the core class `AbstractUriBuilder`.
+The code below shows the class `PaprikaUri` that extends the core class `AbstractUriFactory`.
 
-The `AbstractUriBuilder` class defines all methods related to `URI` creation, you don't need to re-implement these methods.
-It uses `supportsFile()` and `supportsServer()` to ensure that the created `URI` is supported by the `BackendFactory`.
+The `AbstractUriFactory` class defines all methods related to `URI` creation, you don't need to re-implement these methods.
 
 ```java
+@Component(service = UriFactory.class)
 @FactoryBinding(factory = PaprikaBackendFactory.class)
 @ParametersAreNonnullByDefault
-public class PaprikaUri extends AbstractUriBuilder {
+public class PaprikaUriFactory extends AbstractUriFactory {
 
-  @Override
-  protected boolean supportsFile() {
-    // Is your backend use a file-based database ?
-  }
-
-  @Override
-  protected boolean supportsServer() {
-    // Is your backend use a distributed database, located by a URL ?
+  /**
+   * Constructs a new {@code PaprikaUriFactory}.
+  public PaprikaUriFactory () {
+    super(true, false);
   }
 }
 ```
@@ -221,7 +219,7 @@ All required options must be initialized in the constructor.
 A `Config` subclass should respects the builder pattern, and each methods have to return the current configuration.
 The protected `me()` method can be used: it returns the current configuration in the right type, and avoid a class-cast for abstractions/sub-implementations.
 
-As for `UriBuilder`, a `Config` implementation should be annotated with `@FactoryBinding`.
+As for `UriFactory`, a `Config` implementation should be annotated with `@FactoryBinding`.
 It allows to retrieve it from the name of a `BackendFactory` by using reflection.
 
 Note that the data mapping strategy is defined by giving the name of the class (see `PaprikaConfig#withDefault()`), this allow to save the mapping in a configuration file and retrieve it in a future executions. We will see later how to process it.
@@ -232,6 +230,7 @@ If your module will only contain a single mapping, this method can be protected 
 You can use the `createKey()` method to create and assemble a composed key.
 
 ```java
+@Component(service = Config.class, scope = ServiceScope.PROTOTYPE)
 @FactoryBinding(factory = PaprikaBackendFactory.class)
 @ParametersAreNonnullByDefault
 public class PaprikaConfig extends BaseConfig<PaprikaConfig> {
@@ -470,18 +469,15 @@ To instantiated it, you have to use the `createMapper()` method: The argument co
 These depend on your implementation.
 
 ```java
+@Component(service = BackendFactory.class)
 @ParametersAreNonnullByDefault
 public final class PaprikaBackendFactory extends AbstractBackendFactory<PaprikaConfig> {
 
   /**
-   * The literal description of the factory.
+   * Constructs a new {@code PaprikaBackendFactory}.
    */
-  public static final String NAME = "paprika";
-
-  @Nonnull
-  @Override
-  public String name() {
-    return NAME;
+  public PaprikaBackendFactory() {
+    super("paprika");
   }
 
   @Nonnull
@@ -513,17 +509,31 @@ public final class PaprikaBackendFactory extends AbstractBackendFactory<PaprikaC
 ```
 
 
-## 5. Hello World!
+## 5. Services
+
+Since `v2.0.0`, NeoEMF uses the `ServiceLoader` to retrieve all services across modules. This implies to declare them in the `resources/META-INF/services` directory. You should have at least three files, declaring the implementation that you have created for each service:
+
+```
+resources/META-INF/services
++-- fr.inria.atlanmod.neoemf.config.Config
++-- fr.inria.atlanmod.neoemf.data.BackendFactory
++-- fr.inria.atlanmod.neoemf.util.UriFactory
+```
+
+Under OSGi, and especially with the Equinox implementation, `ServiceLoader` is not correctly handled. So, we chose to use the Declarative Services. These declarations are automatically registered and configured when building the project, according to the `@Component` annotations.
+
+
+## 6. Hello World!
 
 Now, you can test your new backend by creating a NeoEMF resource using the classes we defined before.
 
-We create a new default `PaprikaConfig`, without any additional parameter, then locate the resource by using the `PaprikaUri` to identify our `PaprikaBackendFactory`.
+We create a new default `PaprikaConfig`, without any additional parameter, then locate the resource by using the `PaprikaUriFactory` to identify our `PaprikaBackendFactory`.
 
 You can then test your implementation by adding elements, save, load, traverse a resource, or whatever you want.
 
 ```java
 ImmutableConfig config = new PaprikaConfig();
-URI uri = new PaprikaUri().fromFile(***);
+URI uri = new PaprikaUriFactory().createLocalUri(***);
 
 ResourceSet resourceSet = new ResourceSetImpl();
 Resource resource = resourceSet.createResource(uri);
@@ -540,7 +550,7 @@ resource.unload();
 ```
 
 
-## 6. Integration
+## 7. Integration
 
 ### In Tests
 
@@ -554,13 +564,13 @@ All tests are based in a `Context`, which is a simple class that defines the beh
 It includes several methods to initialize (useful when using a distributed database), identify or create objects related to a module.
 
 A `Context` can be used for several data mapping strategy, defined by the `Context#config()` method.
-For example, the method `PaprikaConfig#getDefault()` returns the default configuration to create a `DefaultPaprikaBackend`. You should have as many similar methods as there are backends in your module.
+For example, the method `new PaprikaConfig()` returns the default configuration to create a `DefaultPaprikaBackend`. You should have as many similar methods as there are backends in your module.
 
 In tests, create a `fr.inria.atlanmod.neoemf.data.paprika.context` package, then add the following class.
 
 ```java
 @ParametersAreNonnullByDefault
-public abstract class PaprikaContext extends AbstractContext {
+public abstract class PaprikaContext extends AbstractLocalContext {
 
   /**
    * Creates a new {@code PaprikaContext} with a mapping with indices.
@@ -612,11 +622,11 @@ You can also inherit from `AbstractUnitTest` if you need a `Context`, or `Abstra
 Most test-cases don't require any additional test, but don't hesitate to add some if you wish.
 If you want to disable an inherited test, simply override it and annotate it with `@Disabled` with thre reason.
 
-The following test-case ensure the creation of a URI with your `UriBuilder`.
+The following test-case ensure the creation of a URI with your `UriFactory`.
 
 ```java
 @ParametersAreNonnullByDefault
-class PaprikaUriTest extends AbstractUriTest {
+class PaprikaUriFactoryTest extends AbstractUriFactoryTest {
 
   @Nonnull
   @Override
@@ -730,9 +740,9 @@ You can use the following tips if you're brave, and imitate the existing modules
 
 _**-- TODO**_
 
--   Create a new class `PaprikaAdapter` extending `fr.inria.atlanmod.neoemf.benchmarks.adapter.AbstractNeoAdapter`.
-    (Create an inner subclass for each backend)
--   Update `resources/adapters.properties` with your module
+-   Create a new class `PaprikaAdapter` extending `fr.inria.atlanmod.neoemf.benchmarks.adapter.AbstractPersistentAdapter`.
+    (Create an inner subclass for each backend, if necessary)
+-   Annotate each adapters with `@AdapterName`
 
 
 ## 8. Pull Request!
