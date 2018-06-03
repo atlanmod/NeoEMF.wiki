@@ -4,7 +4,7 @@ NeoEMF Blueprints connector uses the Tinkergraph representation as its default s
 To enable Neo4j-based storage you need to provide a specific option to the `Resource#save()` method using the dedicated `BlueprintsNeo4jConfig`:
 
 ```java
-resource.save(BlueprintsNeo4jConfig.newConfig().asMap());
+resource.save(new BlueprintsNeo4jConfig().asMap());
 ```
 
 Note that this builder can be used to set [Blueprints generic options](Blueprints-Options) as well as [Neo4j specific options](Neo4j-options).
