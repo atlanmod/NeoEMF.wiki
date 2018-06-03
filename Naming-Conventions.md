@@ -11,7 +11,7 @@ We don't use sub-packages such as `impl`, `beans`, `exceptions`, etc.
 Package names are defined by singular words. Since each package describes a feature, the name of the feature should be used as the name of package.
 
 Backend-specific classes extending abstract classes of the `core` component are defined in a package with the same name as the `core` one.
-For example, the `MapDbUri` class is defined in the package  `fr.inria.atlanmod.neoemf.data.mapdb.util`, because it extends the class `UriBuilder` defined in the package `fr.inria.atlanmod.neoemf.util`.
+For example, the `MapDbUriFactory` class is defined in the package  `fr.inria.atlanmod.neoemf.data.mapdb.util`, because it extends the class `UriFactory` defined in the package `fr.inria.atlanmod.neoemf.util`.
 
 ### New Features
 
