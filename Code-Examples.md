@@ -9,10 +9,10 @@ To ease the integration of NeoEMF (and avoid mistakes), it is recommended to use
 
 ```java
 // Creates a new URI to locate a file-based resource.
-URI uri = MyUriBuilder.builder().fromFile(new File("<db_path>"));
+URI uri = new MyUriFactory.createLocalUri("<db_path>");
 
 // You can also use UriBuilder#fromServer(host, port, model) to locate a distributed resource, if supported.
-//URI uri = MyUriBuilder.builder().fromServer("host", 10000, "model");
+//URI uri = new MyUriFactory().createRemoteUri("host", 10000, "model");
 
 // Creates the resource
 ResourceSet resourceSet = new ResourceSetImpl();
@@ -27,7 +27,7 @@ NeoEMF is fully-integrated with EMF, the procedure is so the same.
 ```java
 // Creates a new configuration builder, used to easily configure the behavior of NeoEMF and the inner database.
 // In addition to the options common to all backends, each builder has its own options.
-ImmutableConfig config = MyConfig.newConfig()
+ImmutableConfig config = new MyConfig()
   .autoSave(50000)              // A common option
   .log()                        // Another common option
   .withOption("key", "value");  // A custom option
@@ -49,11 +49,11 @@ resource.unload();
 ## Modify an Existing Resource
 
 ```java
-ImmutableConfig config = MyConfig.newConfig()
+ImmutableConfig config = new MyConfig()
   .cacheContainers()
   .cacheMetaclasses();
 
-URI uri = MyUriBuilder.builder().fromFile(new File("db_path"));
+URI uri = new MyUriFactory().createLocalUri("<db_path>");
 
 Resource resource = new ResourceSetImpl().createResource(uri);
 resource.load(config.asMap());
