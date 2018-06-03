@@ -29,17 +29,17 @@ If you don't, every insertions will be saved in an in-memory database, which can
 ### Example
 
 **NOTE:**
-In the following example, every calls to `MyUri` and `MyConfig` refer to a module-specific implementation of `UriBuilder` and `Config`.
+In the following example, every calls to `MyUriFactory` and `MyConfig` refer to a module-specific implementation of `UriFactory` and `Config`.
 
 ```java
 // [...]
 
 // Create a new resource
-URI uri = MyUri.builder().fromFile(***);
+URI uri = new MyUriFactory().createLocalUri(***);
 Resource resource = resourceSet.createResource(uri);
 
 // Create the map holding the options
-Map<String, Object> options = MyConfig.newConfig()
+Map<String, Object> options = new MyConfig()
    .autosave()
    .cacheContainers()
    .cacheMetaclasses()
@@ -61,7 +61,7 @@ resource.unload();
 As they are strongly related to each backend, there is no generic database options.
 
 Each modules provides its own implementation of:
--   `UriBuilder` to build and link a `URI` to a `BackendFactory`
+-   `UriFactory` to build and link a `URI` to a `BackendFactory`
 -   `Config` to customize the backend behavior
 
 ### Blueprints
