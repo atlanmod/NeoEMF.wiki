@@ -63,8 +63,8 @@ NeoEMF provides the `HBaseUri` utility class that allows to create an `URI` cont
 Note that `2181` is the default port used to connect to HBase.
 
 ```java
-ImmutableConfig config = HBaseConfig.newConfig();
-URI uri = HBaseUri.builder().fromServer("localhost", 2181, "hbaseModel");
+ImmutableConfig config = new HBaseConfig();
+URI uri = new HBaseUriFactory().createRemoteUri("localhost", 2181, "hbaseModel");
 
 ResourceSet resourceSet = new ResourceSetImpl();
 Resource resource = resourceSet.createResource(uri);
