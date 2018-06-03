@@ -34,7 +34,7 @@ For example the class `DefaultPersistentResource` is the only implementation of 
 
 Classes implementing `Config` should be suffixed with *Config*.
 
-Classes implementing `UriBuilder` should be suffixed with *Uri*, without *Builder*.
+Classes implementing `UriFactory` should be suffixed with *UriFactory*.
 
 ### Data subclasses
 
