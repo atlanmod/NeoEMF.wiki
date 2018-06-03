@@ -29,7 +29,7 @@ The table below summarizes the versions of each backend that are currently suppo
 
 | Backend                          | Version |
 | ---                              | ---     |
-| Default in-memory (ChronicleMap) | 3.14.1  |
+| Default in-memory (ChronicleMap) | 3.14.5  |
 | Blueprints                       | 2.6.0   |
 | Neo4j<sup>[1](#fn1)</sup>        | 2.1.8   |
 | MapDB                            | 3.0.5   |
