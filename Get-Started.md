@@ -138,15 +138,15 @@ Write down the following line to create a resource named "models/myGraph.graphdb
 
 **NOTE:**
 The following example concerns a Blueprints backend.
-Because all backends works in the same way, you can replace `BlueprintsConfig` and `BlueprintsUri` by the module-specific implementations of `Config` and `UriBuilder` related to the backend you want to use. For now, it can be `MapDb***` or `BerkeleyDb***`.
+Because all backends works in the same way, you can replace `BlueprintsTinkerConfig` and `BlueprintsUri` by the module-specific implementations of `Config` and `UriBuilder` related to the backend you want to use. For now, it can be `MapDb***` or `BerkeleyDb***`.
 
 ```java
-URI uri = BlueprintsUri.builder().fromFile(new File("models/myGraph.graphdb"));
+URI uri = new BlueprintsUriFactory().createLocalUri("models/myGraph.graphdb");
 
-ResourceSet resSet = new ResourceSetImpl();
-Resource resource = resSet.createResource(uri);
+ResourceSet resourceSet = new ResourceSetImpl();
+Resource resource = resourceSet .createResource(uri);
 
-ImmutableConfig config = BlueprintsConfig.newConfig();
+ImmutableConfig config = new BlueprintsTinkerConfig();
 ```
 
 **Populating the resource**
