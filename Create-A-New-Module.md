@@ -72,10 +72,10 @@ Go to the `neoemf-data` directory, and use the following command in a shell:
 ```bash
 mvn archetype:generate -DarchetypeArtifactId="neoemf-archetype-extension" \ 
   -DarchetypeGroupId="fr.inria.atlanmod.neoemf.archetypes" \
-  -DarchetypeVersion="1.0.3-SNAPSHOT" \
+  -DarchetypeVersion="2.0.0-SNAPSHOT" \
   -DgroupId="fr.inria.atlanmod.neoemf" \
   -DartifactId="neoemf-data-paprika" \
-  -Dversion="1.0.3-SNAPSHOT" \
+  -Dversion="2.0.0-SNAPSHOT" \
   -Dpackage="fr.inria.atlanmod.neoemf.data.paprika" \
   -DdatabaseName="Paprika"
 ```
@@ -443,7 +443,7 @@ class DefaultPaprikaBackend extends AbstractPaprikaBackend implements ManyValueW
 
 #### Some Help
 
-To ease your development, you can find utility classes and methods in the `fr.inria.atlanmod.commons` module:
+To ease your development, you can find utility classes and methods in the `org.atlanmod.commons` module:
 -   Some preconditions, based on [Guava][guava-home]
 -   An asynchronous logger
 -   An efficient in-memory cache, on top of a [Caffeine][caffeine-home] cache
