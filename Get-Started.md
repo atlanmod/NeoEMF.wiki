@@ -91,7 +91,7 @@ An alternative textual syntax to create an Ecore Model is [OclInEcore](https://w
 Once the Emfatic file is ready, you need to generate a *.ecore* file.
 From the contextual menu (right-click on the *graph.emf* file), choose *Generate Ecore Model*.
 
-![](http://www.neoemf.com/static/img/tutorial/GenerateEcoreModel.png)
+![](http://neoemf.atlanmod.org/static/img/tutorial/GenerateEcoreModel.png)
 
 ### Creating an EMF Generator Model
 
@@ -99,7 +99,7 @@ Now create a new EMF Generator Model by choosing *File → New → Other…* fro
 The dialog offers a couple of different wizards.
 Select *EMF Generator Model* from the category *Eclipse Modeling Framework* and continue via *Next*.
 
-![](http://www.neoemf.com/static/img/tutorial/NewEMFGeneratorModel.png)
+![](http://neoemf.atlanmod.org/static/img/tutorial/NewEMFGeneratorModel.png)
 
 
 ## Migrating the Generator Model
@@ -107,24 +107,24 @@ Select *EMF Generator Model* from the category *Eclipse Modeling Framework* and 
 After generating the `graph.genmodel` file, you need to migrate it to NeoEMF.
 From the contextual menu, choose *NeoEMF → Migrate EMF Generator Model*.
 
-![](http://www.neoemf.com/static/img/tutorial/MigrateEMFGeneratorModel.png)
+![](http://neoemf.atlanmod.org/static/img/tutorial/MigrateEMFGeneratorModel.png)
 
 The migration will modify several properties in the `graph.genmodel` file.
 Basically, it will set the root Class and the root Interface of EMF Classes and Interfaces to use the NeoEMF persistent implementations.
 
-![](http://www.neoemf.com/static/img/tutorial/NeoEMFMigrator.png)
+![](http://neoemf.atlanmod.org/static/img/tutorial/NeoEMFMigrator.png)
 
 ### Generating EMF Model Code
 
 After generating the `graph.genmodel` file, you will be able to generate the Java underlying code for this model.
 Select *Generate Model Code* from the Project Explorer contextual menu (right-click the `graph.genmodel` file)
 
-![](http://www.neoemf.com/static/img/tutorial/GenerateModelCode.png)
+![](http://neoemf.atlanmod.org/static/img/tutorial/GenerateModelCode.png)
 
 The generation will add three new packages to your project.
 If you are familiar with the EMF generated code, you can browse the generated code to observe the differences between the default generated code and the NeoEMF one.
 
-![](http://www.neoemf.com/static/img/tutorial/AfterCodeGeneration.png)
+![](http://neoemf.atlanmod.org/static/img/tutorial/AfterCodeGeneration.png)
 
 
 ## Creating a New NeoEMF resource
