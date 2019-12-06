@@ -52,9 +52,9 @@ Now create a new EMF project by choosing *File → New → Project…* from the 
 The dialog offers a couple of different project types.
 Select *Empty EMF Project* from the category *Eclipse Modeling Framework* and continue via *Next*.
 
-![](http://www.neoemf.com/static/img/tutorial/NewEMFProject.png)
+![](http://neoemf.atlanmod.org/static/img/tutorial/NewEMFProject.png)
 
-Feel free to use any name for youy project ("NeoEMF Tutorial" would be great), and finish the wizard.
+Feel free to use any name for your project ("NeoEMF Tutorial" would be great), and finish the wizard.
 
 ### Creating a Simple Ecore Model
 
@@ -89,7 +89,7 @@ An alternative textual syntax to create an Ecore Model is [OclInEcore](https://w
 ### Creating an Ecore File
 
 Once the Emfatic file is ready, you need to generate a *.ecore* file.
-From the contextual menu (righ-click on the *graph.emf* file), choose *Generate Ecore Model*.
+From the contextual menu (right-click on the *graph.emf* file), choose *Generate Ecore Model*.
 
 ![](http://www.neoemf.com/static/img/tutorial/GenerateEcoreModel.png)
 
@@ -117,12 +117,12 @@ Basically, it will set the root Class and the root Interface of EMF Classes and 
 ### Generating EMF Model Code
 
 After generating the `graph.genmodel` file, you will be able to generate the Java underlying code for this model.
-Select *Generate Model Code* from the Project Explorer contextual menu (right click the `graph.genmodel` file)
+Select *Generate Model Code* from the Project Explorer contextual menu (right-click the `graph.genmodel` file)
 
 ![](http://www.neoemf.com/static/img/tutorial/GenerateModelCode.png)
 
 The generation will add three new packages to your project.
-If you are familiar to the EMF generated code, you can browse the generated code to observe the differences between the defaut generated code and the NeoEMF one.
+If you are familiar with the EMF generated code, you can browse the generated code to observe the differences between the default generated code and the NeoEMF one.
 
 ![](http://www.neoemf.com/static/img/tutorial/AfterCodeGeneration.png)
 
@@ -138,7 +138,7 @@ Write down the following line to create a resource named "models/myGraph.graphdb
 
 **NOTE:**
 The following example concerns a Blueprints backend.
-Because all backends works in the same way, you can replace `BlueprintsTinkerConfig` and `BlueprintsUri` by the module-specific implementations of `Config` and `UriBuilder` related to the backend you want to use. For now, it can be `MapDb***` or `BerkeleyDb***`.
+Because all backends work in the same way, you can replace `BlueprintsTinkerConfig` and `BlueprintsUri` by the module-specific implementations of `Config` and `UriBuilder` related to the backend you want to use. For now, it can be `MapDb***` or `BerkeleyDB***`.
 
 ```java
 URI uri = new BlueprintsUriFactory().createLocalUri("models/myGraph.graphdb");
