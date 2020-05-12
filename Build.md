@@ -25,6 +25,12 @@ You can download the source code of the latest release [here](https://github.com
 git clone -b master --single-branch  https://github.com/atlanmod/NeoEMF.git
 ```
 
+Configure Maven's JDK to allocate more memory:
+
+```bash
+export MAVEN_OPTS="-XX:PermSize=256m -XX:MaxPermSize=512m -XstartOnFirstThread"
+```
+
 ### Build Core Components
 
 NeoEMF core components are bundled as a set of Jar files that can be imported using the maven dependency mechanism.
