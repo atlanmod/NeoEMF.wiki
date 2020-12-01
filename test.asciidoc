@@ -1,6 +1,9 @@
+:toc:
+:sectnums:
+
 = Asciidoc File
 
-Gerson<sunye@atlanmod.or>
+Gerson<sunye@atlanmod.org>
 
 == Sub tile
 
