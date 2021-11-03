@@ -4,7 +4,7 @@ NeoEMF is an [AtlanMod][atlanmod-home] research team project that aims at handli
 
 It is based on our work on Neo4EMF, a scalable and graph-based backend for persisting EMF models.
 
-NeoEMF is a multi-backend framework developped to allow an easy integration of custom backends depending on user needs.
+NeoEMF is a multi-backend framework developed to allow an easy integration of custom backends depending on user needs.
 
 
 ## What Are the Features?
@@ -27,4 +27,4 @@ Additionally NeoEMF can be plugged with several persistence solutions and is con
 In addition, NeoEMF provides a query API to perform optimized OCL queries over models and reify the results as navigable models.
 
 
-[atlanmod-home]: http://www.emn.fr/z-info/atlanmod/index.php/Main_Page
+[atlanmod-home]: https://www.atlanmod.org
